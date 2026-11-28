@@ -201,4 +201,13 @@ Supuestos, marcados como tales (no son parte del encargo):
 - Observado: tras borrar una imagen, pedir su archivo a `/api/medios/file/...` responde 500 en vez de 404 (comportamiento de Payload, anterior al panel).
 - No se probó: guardar el carrusel ni la guía (no tienen dato de prueba posible: se publican al guardar) ni cargar un cronograma.
 
-Siguiente paso: construcción (1), en curso.
+**L16** (28/11/2026), construcción (1) terminada (`322ac27` y el commit del hook anterior):
+- `/panel/areas` y `/panel/areas/[id]` (nueve áreas, código fijo, vista previa de la rueda con el gajo; sin crear ni eliminar), `/panel/pagina-de-inicio/valores`, `/panel/clientes` (aviso y etiquetas «Nombre por confirmar» derivados del nombre real), `/panel/planes/filas` (renombrar, ordenar, agregar y quitar filas; quitar es solo del administrador). Sin cambio de esquema ni de componentes públicos.
+- Colección `caracteristicas-de-plan`: hook `beforeDelete` que borra las celdas de la fila en la misma transacción.
+- Verificador independiente: un bloqueo (un formulario viejo de «Filas de la tabla» borraba sin aviso una fila agregada por otra persona). Corregido y recomprobado: el formulario envía las filas que conocía y el servidor no escribe si hay una guardada que no conocía («Alguien cambió las filas de la tabla…», con botón para recargar). De paso, intercambiar dos nombres funciona en un guardado mediante nombres temporales dentro de la transacción.
+- Avisos anotados: un borrado masivo desde `/admin` puede dejar una fila con parte de sus celdas borradas si la base falla a mitad (se resuelve con P7); un valor nuevo aparece en el sitio al crearlo (no tiene «Visible»).
+- Verificado en producción a 1440×900 y 390×844, solo lectura: las 9 áreas con su vista previa, los 6 valores, los 11 clientes con sus dos «por confirmar», las 22 filas; sin desborde, sin imágenes rotas ni errores; el sitio público sin cambios.
+- Detalles menores vistos: en celular los nombres largos de las filas se cortan dentro del campo y la vista previa de la tabla parte «Consultar» en dos líneas.
+- Sin verificar: ninguna escritura en estas cuatro pantallas (una fila o un valor de prueba se publicarían en el sitio).
+
+Siguiente paso: construcción (2), datos del estudio y menú del sitio, en curso.
