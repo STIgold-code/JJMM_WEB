@@ -210,4 +210,13 @@ Supuestos, marcados como tales (no son parte del encargo):
 - Detalles menores vistos: en celular los nombres largos de las filas se cortan dentro del campo y la vista previa de la tabla parte «Consultar» en dos líneas.
 - Sin verificar: ninguna escritura en estas cuatro pantallas (una fila o un valor de prueba se publicarían en el sitio).
 
-Siguiente paso: construcción (2), datos del estudio y menú del sitio, en curso.
+**L17** (28/11/2026), construcción (2) terminada (`66e3d9f`):
+- `/panel/datos-del-estudio` (global `configuracion-del-sitio`: marca, contacto, redes, SEO por defecto, con vistas previas) y `/panel/menu-del-sitio` (global `navegacion`: ítems con tipo y destino; las secciones del inicio se eligen de las anclas reales). Las dos, solo para el administrador (`exigirAdministrador()` en la página y en cada acción). Sin cambio de esquema ni de componentes públicos.
+- Reglas del servidor decididas mirando el sitio: un texto obligatorio vacío, un teléfono fijo, quitar el logotipo o un ancla inexistente se bloquean (el sitio perdería cabecera, pie y botones, o se rompería); menú sin ítems y cero redes se permiten con aviso. Formulario viejo rechazado por `updatedAt`; los campos que la pantalla no edita se conservan.
+- Verificador independiente: sin bloqueos. Corregidos antes de subir dos avisos: el editor del carrusel, ya en producción, guardaba (publicaba) al subir una imagen dentro de una portada, porque el envío del diálogo de subida subía hasta el formulario de la página; y el menú aceptaba dos ítems con el mismo id en una petición armada.
+- Avisos anotados, anteriores al cambio: la regla de ruta interna acepta `/\host`, que el navegador trata como otro sitio (solo lo puede escribir el administrador); ventana de milisegundos en la comprobación de `updatedAt`.
+- Verificado en producción a 1440×900 y 390×844, solo lectura: los datos reales del estudio con sus vistas previas y los 8 ítems del menú, sin desborde, sin imágenes rotas ni errores; la cabecera y el pie públicos sin cambios.
+- Sin verificar: ningún guardado (son los datos de los que depende todo el sitio).
+- Detalle menor: la miniatura del logotipo en el selector queda algo recortada.
+
+Siguiente paso: construcción (3), secciones del inicio y textos de páginas, en curso.
