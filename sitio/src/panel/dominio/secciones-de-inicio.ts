@@ -48,14 +48,7 @@ export function reordenarSecciones<S extends SeccionGuardada>(
   return nuevas.every((seccion): seccion is S => seccion !== undefined) ? nuevas : null
 }
 
-// La página cambió desde que se abrió el formulario: guardar pisaría el cambio de otra persona.
-export function estaDesactualizada(guardada: string | null, delFormulario: string): boolean {
-  return guardada !== delFormulario
-}
-
-// Fecha de la última modificación (`updatedAt`) que el formulario devuelve al guardar.
-const PATRON_ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?(?:Z|[+-]\d{2}:\d{2})$/
-
-export function leerMarcaDeTiempo(valor: unknown): string | null {
-  return typeof valor === 'string' && PATRON_ISO.test(valor) ? valor : null
-}
+// La página cambió desde que se abrió el formulario (`estaDesactualizada`) y la fecha de la última
+// modificación que el formulario devuelve al guardar (`leerMarcaDeTiempo`): las mismas reglas que
+// las demás globales.
+export { estaDesactualizada, leerMarcaDeTiempo } from './version-de-global'

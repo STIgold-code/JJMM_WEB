@@ -2,9 +2,11 @@ import type { Rol } from '@/compartido/dominio/roles'
 
 import { RUTA_DE_AREAS } from './areas-de-servicio'
 import { RUTA_DE_CLIENTES } from './clientes'
+import { RUTA_DE_DATOS_DEL_ESTUDIO } from './datos-del-estudio'
 import type { NombreDeIcono } from './iconos'
 import { RUTA_DE_IMAGENES } from './imagenes'
 import { RUTA_DE_MENSAJES } from './mensajes'
+import { RUTA_DEL_MENU_DEL_SITIO } from './menu-del-sitio'
 import { RUTA_DE_PLANES } from './planes'
 import { RUTA_DE_LA_GUIA, RUTA_DE_LA_PAGINA_DE_INICIO, RUTA_DEL_INICIO } from './rutas-del-panel'
 import { RUTA_DE_SEDES } from './sedes'
@@ -102,8 +104,8 @@ const MENU: readonly DefinicionDeGrupo[] = [
     soloAdministrador: true,
     entradas: [
       entrada('usuarios', 'Usuarios', 'usuarios', RUTA_DE_USUARIOS),
-      entrada('configuracion', 'Datos del estudio', 'ajustes'),
-      entrada('navegacion', 'Menú del sitio', 'lista'),
+      entrada('configuracion', 'Datos del estudio', 'ajustes', RUTA_DE_DATOS_DEL_ESTUDIO),
+      entrada('navegacion', 'Menú del sitio', 'lista', RUTA_DEL_MENU_DEL_SITIO),
     ],
   },
 ]

@@ -51,7 +51,9 @@ function Contenido(props: Props & { intentarCerrar: () => void }) {
         className="flex min-h-0 flex-1 flex-col"
         onSubmit={(evento) => {
           evento.preventDefault()
-          props.alGuardar()
+          // React hace subir el envío de un formulario de un diálogo abierto desde aquí (por
+          // ejemplo, el de subir una imagen) aunque esté en un portal: ese no guarda el panel.
+          if (evento.target === evento.currentTarget) props.alGuardar()
         }}
       >
         <Cabecera {...props} alCerrar={props.intentarCerrar} />

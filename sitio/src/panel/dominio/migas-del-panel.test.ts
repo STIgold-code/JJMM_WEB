@@ -81,6 +81,17 @@ describe('migasDeRuta', () => {
     ])
   })
 
+  it('«Datos del estudio» y «Menú del sitio» cuelgan del inicio', () => {
+    expect(migasDeRuta('/panel/datos-del-estudio')).toEqual([
+      { texto: 'Inicio', ruta: RUTA_DEL_INICIO },
+      { texto: 'Datos del estudio', ruta: null },
+    ])
+    expect(migasDeRuta('/panel/menu-del-sitio')).toEqual([
+      { texto: 'Inicio', ruta: RUTA_DEL_INICIO },
+      { texto: 'Menú del sitio', ruta: null },
+    ])
+  })
+
   it('una ruta que no es del menú se queda en «Inicio»', () => {
     expect(migasDeRuta('/panel/planesx')).toEqual([{ texto: 'Inicio', ruta: null }])
   })

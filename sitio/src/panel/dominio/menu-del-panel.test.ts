@@ -42,23 +42,15 @@ describe('menuDelPanel', () => {
     expect(todas.filter((e) => e.ruta === null).map((e) => e.clave)).toEqual(['publicaciones'])
   })
 
-  it('para el administrador, además, «Usuarios» tiene ruta; el resto va sin enlace', () => {
+  it('para el administrador, además, Usuarios, Datos del estudio y Menú del sitio tienen ruta', () => {
     const todas = entradas(menuDelPanel('administrador', { mensajesNuevos: 0 }))
     expect(todas.filter((e) => e.ruta !== null)).toEqual([
       ...SECCIONES_DEL_EQUIPO,
       expect.objectContaining({ clave: 'usuarios', ruta: '/panel/usuarios' }),
+      expect.objectContaining({ clave: 'configuracion', ruta: '/panel/datos-del-estudio' }),
+      expect.objectContaining({ clave: 'navegacion', ruta: '/panel/menu-del-sitio' }),
     ])
-  })
-
-  it('las entradas solo del administrador existen para él; datos y menú siguen sin ruta', () => {
-    const administracion = entradas(menuDelPanel('administrador', { mensajesNuevos: 0 })).filter(
-      (e) => ['usuarios', 'configuracion', 'navegacion'].includes(e.clave),
-    )
-    expect(administracion).toHaveLength(3)
-    expect(administracion.filter((e) => e.ruta === null).map((e) => e.clave)).toEqual([
-      'configuracion',
-      'navegacion',
-    ])
+    expect(todas.filter((e) => e.ruta === null).map((e) => e.clave)).toEqual(['publicaciones'])
   })
 
   it('«Valores» no tiene entrada propia: se llega desde «Página de inicio»', () => {

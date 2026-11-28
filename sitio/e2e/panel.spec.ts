@@ -155,6 +155,16 @@ test.describe('Panel propio: sin sesión', () => {
     }
   })
 
+  test('/panel/datos-del-estudio y /panel/menu-del-sitio sin sesión llevan al ingreso', async ({
+    page,
+  }) => {
+    for (const ruta of ['/panel/datos-del-estudio', '/panel/menu-del-sitio']) {
+      await page.goto(ruta)
+      await expect(page).toHaveURL(RUTA_DE_INGRESO)
+      await expect(page.getByRole('heading', { level: 1, name: 'Ingresa al panel' })).toBeVisible()
+    }
+  })
+
   test('/panel/imagenes sin sesión lleva al ingreso, aunque pida una imagen', async ({ page }) => {
     await page.goto('/panel/imagenes?filtro=clientes&imagen=1')
     await expect(page).toHaveURL(RUTA_DE_INGRESO)

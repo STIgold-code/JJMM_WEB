@@ -13,9 +13,11 @@ const dibujar = (rol: 'administrador' | 'editor', mensajesNuevos: number | null 
   renderToStaticMarkup(<NavegacionDelMenu grupos={menuDelPanel(rol, { mensajesNuevos })} />)
 
 describe('NavegacionDelMenu', () => {
-  it('los enlaces son el inicio (página actual), los mensajes, los planes, las áreas, la página de inicio, las sedes, los clientes, la guía, las imágenes y, para el administrador, los usuarios', () => {
+  it('los enlaces son el inicio (página actual), los mensajes, los planes, las áreas, la página de inicio, las sedes, los clientes, la guía, las imágenes y, para el administrador, los usuarios, los datos del estudio y el menú del sitio', () => {
     const html = dibujar('administrador')
-    expect(html.match(/<a /g)).toHaveLength(10)
+    expect(html.match(/<a /g)).toHaveLength(12)
+    expect(html).toMatch(/<a [^>]*href="\/panel\/datos-del-estudio"/)
+    expect(html).toMatch(/<a [^>]*href="\/panel\/menu-del-sitio"/)
     expect(html).toMatch(/<a aria-current="page"[^>]*href="\/panel"/)
     expect(html).toMatch(/<a [^>]*href="\/panel\/mensajes"/)
     expect(html).toMatch(/<a [^>]*href="\/panel\/planes"/)
@@ -72,6 +74,8 @@ describe('NavegacionDelMenu', () => {
 
   it('el editor no ve la sección de administración', () => {
     expect(dibujar('editor')).not.toContain('Usuarios')
+    expect(dibujar('editor')).not.toContain('Datos del estudio')
+    expect(dibujar('editor')).not.toContain('Menú del sitio')
     expect(dibujar('administrador')).toContain('Usuarios')
   })
 

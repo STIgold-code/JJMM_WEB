@@ -12,6 +12,7 @@ import {
 } from '../dominio/secciones-de-inicio'
 import { conCarrusel, type SeccionDePayload } from './bloque-de-carrusel-payload'
 import { escribirDocumento } from './errores-de-payload'
+import { imagenesExistentes } from './imagenes-existentes-payload'
 import type { SesionDelPanel } from './sesion-del-panel'
 
 interface Contexto {
@@ -59,18 +60,6 @@ async function actualizar(
   return { ...escritura, campos: rutasDelCarrusel(escritura.campos, indice) }
 }
 
-async function imagenesExistentes({ payload, permisos }: Contexto, ids: readonly number[]) {
-  if (ids.length === 0) return new Set<number>()
-  const { docs } = await payload.find({
-    collection: 'medios',
-    where: { id: { in: [...ids] } },
-    select: { mimeType: true },
-    pagination: false,
-    ...permisos,
-  })
-  return new Set(docs.filter((d) => d.mimeType?.startsWith('image/')).map((d) => d.id))
-}
-
 // Adaptador de Payload de las escrituras de la página de inicio: Local API con
 // `overrideAccess: false` y el usuario de la sesión. El hook de la global invalida la caché del
 // sitio público (corre dentro de Next).
@@ -80,7 +69,7 @@ export function crearEscrituraDeLaPaginaDeInicio(
   const permisos = { overrideAccess: false, user: sesion.usuario, depth: 0 } as const
   const contexto: Contexto = { payload: sesion.payload, permisos }
   return {
-    imagenesExistentes: (ids) => imagenesExistentes(contexto, ids),
+    imagenesExistentes: (ids) => imagenesExistentes(contexto.payload, permisos, ids),
     actualizar: (cambio) => actualizar(contexto, cambio),
   }
 }

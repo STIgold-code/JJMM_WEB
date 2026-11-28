@@ -75,7 +75,9 @@ export function EdicionDelCarrusel({ guardado }: { guardado: FormularioDelCarrus
       noValidate
       onSubmit={(evento) => {
         evento.preventDefault()
-        edicion.guardar()
+        // El diálogo de subida de `SelectorDeImagen` tiene su propio formulario y su envío sube
+        // por React hasta este: sin esta comprobación, subir una imagen guardaría el carrusel.
+        if (evento.target === evento.currentTarget) edicion.guardar()
       }}
     >
       <CabeceraDeEdicion
