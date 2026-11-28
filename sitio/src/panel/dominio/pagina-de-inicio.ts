@@ -4,12 +4,13 @@ import type { NombreDeIcono } from './iconos'
 import { RUTA_DE_PLANES } from './planes'
 import type { Aviso } from './respuesta-al-mensaje'
 import { RUTA_DE_LA_PAGINA_DE_INICIO } from './rutas-del-panel'
+import { esTipoEditable, rutaDeLaSeccion } from './seccion-del-inicio'
 import { RUTA_DE_SEDES } from './sedes'
 import { RUTA_DE_VALORES } from './valores'
 
-// Página de inicio del sitio (global `pagina-de-inicio`): sus secciones en orden y, por ahora,
-// el editor del carrusel de portadas. Las demás secciones aún no tienen pantalla; las listas que
-// muestran (áreas, planes, valores, clientes, sedes) se editan en la suya.
+// Página de inicio del sitio (global `pagina-de-inicio`): sus secciones en orden, el editor del
+// carrusel de portadas y el de cada una de las demás secciones (`seccion-del-inicio.ts`). Las
+// listas que muestran (áreas, planes, valores, clientes, sedes) se editan en la suya.
 export { RUTA_DE_LA_PAGINA_DE_INICIO }
 export const RUTA_DEL_CARRUSEL = `${RUTA_DE_LA_PAGINA_DE_INICIO}/portadas`
 export const TIPO_CARRUSEL = 'carrusel-de-portadas'
@@ -103,17 +104,23 @@ const DESCONOCIDA: Descripcion = {
   detalle: () => 'El panel aún no reconoce esta sección; se conserva tal cual.',
 }
 
+// Su editor: el del carrusel o el de las demás secciones; `null` si no tiene (o no tiene id).
+function rutaDelEditor({ id, tipo }: SeccionLeida): string | null {
+  if (id === null) return null
+  if (tipo === TIPO_CARRUSEL) return rutaDelCarrusel(id)
+  return esTipoEditable(tipo) ? rutaDeLaSeccion(id) : null
+}
+
 // Nombre, detalle e ícono de una sección, como la maqueta: su título si lo tiene.
 export function resumenDeSeccion(seccion: SeccionLeida, posicion = 0): SeccionDelPanel {
   const descripcion = DESCRIPCIONES[seccion.tipo] ?? DESCONOCIDA
-  const editable = seccion.tipo === TIPO_CARRUSEL && seccion.id !== null
   return {
     clave: seccion.id ?? `posicion-${posicion}`,
     id: seccion.id,
     nombre: seccion.titulo?.trim() || descripcion.nombre,
     detalle: descripcion.detalle(seccion),
     icono: descripcion.icono,
-    editar: editable && seccion.id ? rutaDelCarrusel(seccion.id) : null,
+    editar: rutaDelEditor(seccion),
     irA: descripcion.irA ?? null,
   }
 }
@@ -122,8 +129,10 @@ export const ERROR_DESACTUALIZADA =
   'Alguien guardó cambios en la página de inicio mientras editabas. Recarga la página para ver lo último; tus cambios no se guardaron.'
 export const ERROR_SIN_CARRUSEL =
   'El carrusel ya no está en la página de inicio. Recarga la página.'
+// Payload valida todas las secciones en cada guardado: el dato que rechazó puede estar en otra
+// sección. Recargar no lo corrige, así que el texto dice dónde buscarlo.
 export const ERROR_DATOS_DE_LA_PAGINA =
-  'No se pudo guardar: la página de inicio tiene datos que no son válidos. Recarga la página e inténtalo de nuevo.'
+  'No se pudo guardar: la página de inicio tiene un dato que no es válido, en esta sección o en otra (por ejemplo, un texto obligatorio vacío). Abre cada sección desde «Página de inicio», corrígelo y vuelve a guardar.'
 
 export const AVISO_DE_ORDEN: Aviso = {
   titulo: 'Orden guardado',

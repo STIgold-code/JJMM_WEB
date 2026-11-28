@@ -9,6 +9,7 @@ import {
   type SeccionLeida,
 } from './pagina-de-inicio'
 import { RUTA_DEL_INICIO } from './rutas-del-panel'
+import { rutaDeLaSeccion } from './seccion-del-inicio'
 
 const leida = (cambios: Partial<SeccionLeida>): SeccionLeida => ({
   id: 'a1',
@@ -36,13 +37,14 @@ describe('resumenDeSeccion', () => {
     )
   })
 
-  it('las demás secciones usan su título, no se editan aún y enlazan a su lista', () => {
+  it('las demás secciones usan su título, abren su editor y enlazan a su lista', () => {
     const planes = resumenDeSeccion(leida({ id: 'p1', tipo: 'planes', titulo: 'Nuestros planes' }))
     expect(planes).toMatchObject({
       nombre: 'Nuestros planes',
-      editar: null,
+      editar: rutaDeLaSeccion('p1'),
       irA: { texto: 'Ir a Planes', ruta: '/panel/planes' },
     })
+    expect(rutaDeLaSeccion('p1')).toBe('/panel/pagina-de-inicio/seccion?seccion=p1')
     expect(resumenDeSeccion(leida({ tipo: 'quienes-somos', titulo: '', cifras: 4 }))).toMatchObject(
       {
         nombre: 'Quiénes somos',
@@ -59,7 +61,8 @@ describe('resumenDeSeccion', () => {
       ruta: '/panel/pagina-de-inicio/valores',
     })
     expect(irA('clientes')).toEqual({ texto: 'Ir a Clientes', ruta: '/panel/clientes' })
-    expect(resumenDeSeccion(leida({ tipo: 'servicios' })).editar).toBeNull()
+    expect(resumenDeSeccion(leida({ tipo: 'servicios' })).editar).toBe(rutaDeLaSeccion('a1'))
+    expect(resumenDeSeccion(leida({ tipo: 'servicios', id: null })).editar).toBeNull()
   })
 
   it('un tipo que el panel no conoce se muestra como tal y no se edita', () => {
@@ -98,6 +101,14 @@ describe('rutas', () => {
       { texto: 'Valores', ruta: null },
     ])
     expect(esRutaActual('/panel/pagina-de-inicio', '/panel/pagina-de-inicio/valores')).toBe(true)
+  })
+
+  it('el editor de una sección cuelga de «Página de inicio»', () => {
+    expect(migasDeRuta('/panel/pagina-de-inicio/seccion')).toEqual([
+      { texto: 'Inicio', ruta: RUTA_DEL_INICIO },
+      { texto: 'Página de inicio', ruta: '/panel/pagina-de-inicio' },
+      { texto: 'Sección del inicio', ruta: null },
+    ])
   })
 
   it('el carrusel se abre con el id de su sección', () => {

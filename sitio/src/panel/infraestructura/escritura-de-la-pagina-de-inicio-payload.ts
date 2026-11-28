@@ -13,6 +13,7 @@ import {
 import { conCarrusel, type SeccionDePayload } from './bloque-de-carrusel-payload'
 import { escribirDocumento } from './errores-de-payload'
 import { imagenesExistentes } from './imagenes-existentes-payload'
+import { aplicarSeccion } from './mezcla-de-bloques-de-seccion-payload'
 import type { SesionDelPanel } from './sesion-del-panel'
 
 interface Contexto {
@@ -22,18 +23,35 @@ interface Contexto {
 
 const SLUG = 'pagina-de-inicio'
 
-function seccionesNuevas(guardadas: SeccionDePayload[], cambio: CambioDelInicio) {
-  if (cambio.tipo === 'orden') return reordenarSecciones(guardadas, cambio.ids)
+type Rechazo = Exclude<ResultadoDelInicio, { estado: 'hecho' }>
+
+// Las secciones con el cambio aplicado sobre lo guardado, o por qué no se puede escribir.
+function seccionesNuevas(
+  guardadas: SeccionDePayload[],
+  cambio: CambioDelInicio,
+): SeccionDePayload[] | Rechazo {
+  if (cambio.tipo === 'orden')
+    return reordenarSecciones(guardadas, cambio.ids) ?? { estado: 'desactualizada' }
+  if (cambio.tipo === 'seccion') return aplicarSeccion(guardadas, cambio.seccion)
   const { carrusel } = cambio
-  return reemplazarSeccion(guardadas, carrusel.seccion, (s) => conCarrusel(s, carrusel))
+  const nuevas = reemplazarSeccion(guardadas, carrusel.seccion, (s) => conCarrusel(s, carrusel))
+  return nuevas ?? { estado: 'sin-seccion' }
 }
 
-const versionDelFormulario = (cambio: CambioDelInicio) =>
-  cambio.tipo === 'carrusel' ? cambio.carrusel.actualizadoEn : cambio.actualizadoEn
+function versionDelFormulario(cambio: CambioDelInicio): string {
+  if (cambio.tipo === 'carrusel') return cambio.carrusel.actualizadoEn
+  return cambio.tipo === 'seccion' ? cambio.seccion.actualizadoEn : cambio.actualizadoEn
+}
+
+// El bloque que el cambio edita (el orden no edita ninguno).
+function bloqueDelCambio(cambio: CambioDelInicio): string | null {
+  if (cambio.tipo === 'carrusel') return cambio.carrusel.seccion
+  return cambio.tipo === 'seccion' ? cambio.seccion.seccion : null
+}
 
 // Payload nombra los campos rechazados desde la global (`secciones.<i>.portadas.0.imagen`); los
-// del carrusel pasan a ser relativos al bloque. Los de otras secciones quedan como vienen.
-function rutasDelCarrusel(campos: readonly string[], indice: number): string[] {
+// del bloque editado pasan a ser relativos a él. Los de otras secciones quedan como vienen.
+function rutasDelBloque(campos: readonly string[], indice: number): string[] {
   const prefijo = `secciones.${indice}.`
   return campos.map((campo) => (campo.startsWith(prefijo) ? campo.slice(prefijo.length) : campo))
 }
@@ -49,15 +67,16 @@ async function actualizar(
   if (estaDesactualizada(pagina.updatedAt ?? null, versionDelFormulario(cambio)))
     return { estado: 'desactualizada' }
   const secciones = seccionesNuevas(pagina.secciones ?? [], cambio)
-  if (!secciones) return { estado: cambio.tipo === 'carrusel' ? 'sin-seccion' : 'desactualizada' }
+  if (!Array.isArray(secciones)) return secciones
   const escritura = await escribirDocumento(() =>
     payload.updateGlobal({ slug: SLUG, data: { secciones }, ...permisos }),
   )
   if (escritura.estado === 'hecho')
     return { estado: 'hecho', actualizadoEn: escritura.documento.updatedAt ?? '' }
-  if (escritura.estado !== 'invalido' || cambio.tipo !== 'carrusel') return escritura
-  const indice = secciones.findIndex((s) => s.id === cambio.carrusel.seccion)
-  return { ...escritura, campos: rutasDelCarrusel(escritura.campos, indice) }
+  const bloque = bloqueDelCambio(cambio)
+  if (escritura.estado !== 'invalido' || bloque === null) return escritura
+  const indice = secciones.findIndex((s) => s.id === bloque)
+  return { ...escritura, campos: rutasDelBloque(escritura.campos, indice) }
 }
 
 // Adaptador de Payload de las escrituras de la página de inicio: Local API con

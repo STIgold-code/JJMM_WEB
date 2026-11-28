@@ -165,6 +165,12 @@ test.describe('Panel propio: sin sesión', () => {
     }
   })
 
+  test('el editor de una sección del inicio sin sesión lleva al ingreso', async ({ page }) => {
+    await page.goto('/panel/pagina-de-inicio/seccion?seccion=abc123')
+    await expect(page).toHaveURL(RUTA_DE_INGRESO)
+    await expect(page.getByRole('heading', { level: 1, name: 'Ingresa al panel' })).toBeVisible()
+  })
+
   test('/panel/imagenes sin sesión lleva al ingreso, aunque pida una imagen', async ({ page }) => {
     await page.goto('/panel/imagenes?filtro=clientes&imagen=1')
     await expect(page).toHaveURL(RUTA_DE_INGRESO)

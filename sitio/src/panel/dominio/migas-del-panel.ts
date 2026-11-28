@@ -2,6 +2,7 @@ import { seccionDeLaRuta } from './menu-del-panel'
 import { RUTA_DEL_CARRUSEL } from './pagina-de-inicio'
 import { RUTA_DE_FILAS_DE_LA_TABLA } from './planes'
 import { RUTA_DEL_INICIO } from './rutas-del-panel'
+import { RUTA_DE_LA_SECCION } from './seccion-del-inicio'
 import { RUTA_DE_NUEVA_SEDE } from './sedes'
 import { RUTA_DE_MI_CUENTA } from './usuarios'
 import { RUTA_DE_VALORES } from './valores'
@@ -16,6 +17,8 @@ export interface Miga {
 const PAGINAS_CON_RUTA: Readonly<Record<string, string>> = {
   [RUTA_DE_NUEVA_SEDE]: 'Nueva sede',
   [RUTA_DEL_CARRUSEL]: 'Carrusel de portadas',
+  // La miga solo conoce la ruta (no el id de la URL); el título de la página nombra la sección.
+  [RUTA_DE_LA_SECCION]: 'Sección del inicio',
   [RUTA_DE_VALORES]: 'Valores',
   [RUTA_DE_FILAS_DE_LA_TABLA]: 'Filas de la tabla',
 }

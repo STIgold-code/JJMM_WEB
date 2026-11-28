@@ -11,6 +11,7 @@ import {
 } from '../dominio/pagina-de-inicio'
 import type { Aviso } from '../dominio/respuesta-al-mensaje'
 import { leerMarcaDeTiempo } from '../dominio/secciones-de-inicio'
+import type { SeccionValidada } from '../dominio/validacion-de-seccion'
 import {
   type CarruselValidado,
   erroresDeImagenesFaltantes,
@@ -23,17 +24,23 @@ import {
   textoDelRechazo,
 } from './resultados-de-escritura'
 
-// Escrituras de la página de inicio: el carrusel de portadas y el orden de las secciones. El
-// repositorio parte siempre de lo guardado: cambia solo eso y deja el resto de las secciones
-// intactas. Si la página cambió desde que se abrió el formulario, no escribe.
+// Escrituras de la página de inicio: el carrusel de portadas, el orden de las secciones y los
+// campos de una de las otras secciones (`guardar-seccion-del-inicio.ts`). El repositorio parte
+// siempre de lo guardado: cambia solo eso y deja el resto de las secciones intactas. Si la página
+// cambió desde que se abrió el formulario, no escribe.
 export type CambioDelInicio =
   | { tipo: 'carrusel'; carrusel: CarruselValidado }
   | { tipo: 'orden'; ids: string[]; actualizadoEn: string }
+  | { tipo: 'seccion'; seccion: SeccionValidada }
 
+// `texto-no-soportado`: la presentación guardada tiene algo que el panel no sabe escribir (no se
+// pisa). `ancla-repetida`: otra sección ya usa esa ancla. Solo los da el cambio de una sección.
 export type ResultadoDelInicio =
   | { estado: 'hecho'; actualizadoEn: string }
   | { estado: 'desactualizada' }
   | { estado: 'sin-seccion' }
+  | { estado: 'texto-no-soportado' }
+  | { estado: 'ancla-repetida' }
   | RechazoDelRepositorio
 
 export interface RepositorioDeEscrituraDelInicio {
@@ -61,6 +68,8 @@ function estadoDelResultado<E>(
     return { estado: 'guardado', aviso, actualizadoEn: resultado.actualizadoEn }
   if (resultado.estado === 'desactualizada') return error(ERROR_DESACTUALIZADA, true)
   if (resultado.estado === 'sin-seccion') return error(ERROR_SIN_CARRUSEL, true)
+  if (resultado.estado === 'texto-no-soportado' || resultado.estado === 'ancla-repetida')
+    return error(ERROR_DATOS_DE_LA_PAGINA)
   const errores = resultado.estado === 'invalido' ? erroresDeCampos(resultado.campos) : null
   if (errores) return { estado: 'invalido', errores }
   return error(textoDelRechazo(resultado, TEXTOS))
