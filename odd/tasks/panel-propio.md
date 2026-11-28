@@ -219,4 +219,15 @@ Supuestos, marcados como tales (no son parte del encargo):
 - Sin verificar: ningún guardado (son los datos de los que depende todo el sitio).
 - Detalle menor: la miniatura del logotipo en el selector queda algo recortada.
 
-Siguiente paso: construcción (3), secciones del inicio y textos de páginas, en curso.
+**L18** (28/11/2026), construcción (3) terminada (`3b58ec1`):
+- `/panel/pagina-de-inicio/seccion?seccion=<id>`: editores de las seis secciones (quiénes somos, servicios, planes, por qué elegirnos, clientes, contacto) con sus campos reales, vista previa y barra de guardado; las listas enlazan a sus pantallas. Textos de página de la guía (desde `/panel/guia`) y del blog (por ahora desde Página de inicio) en paneles laterales. Sin cambio de esquema ni de componentes públicos.
+- Guardado: el mismo escritor del carrusel, generalizado: lee la global con `depth: 0`, mezcla el formulario sobre el bloque guardado (conserva `id`, tipo y campos que el panel no conoce), deja intactos los demás bloques, rechaza un formulario viejo y escribe `secciones` una vez. Un formulario cuyo tipo no coincide con el bloque se rechaza.
+- «Quiénes somos» · presentación (campo Lexical): editor propio sin dependencias, de párrafos y negrita, que es lo que el sitio dibuja. Si lo guardado tiene algo fuera de ese subconjunto (otros nodos, formatos o claves desconocidas), no se edita: se muestra un aviso, el resto de la sección se puede guardar y la presentación queda intacta. La de producción es editable.
+- Anclas: formato y unicidad se validan; cambiar un ancla que usa el menú se permite con aviso (el enlace deja de llevar a la sección y «Menú del sitio» lo marca roto).
+- Fuera de alcance, pendiente de decisión de Gian: el panel «Cómo aparece en Google» del inicio. El sitio no lee `pagina-de-inicio.seo`; los metadatos del inicio salen de «Datos del estudio» (`metadatosDeInicio`). Recomendación: quitarlo de la maqueta; la alternativa es un cambio en el sitio público.
+- Verificador independiente: sin bloqueos. Cinco avisos corregidos antes de subir (arrastrar contenido al editor, atajos de cursiva y subrayado, nodos de texto con claves desconocidas, sección que no se podía guardar con una presentación no editable, documentación).
+- Verificado en producción a 1440×900 y 390×844, solo lectura: las seis secciones con sus datos reales y vistas previas, el editor de la presentación con el texto real, sin desborde, sin imágenes rotas ni errores; el inicio público sin cambios.
+- Sin verificar: ningún guardado, ni el comportamiento del editor de texto en un navegador real más allá de mostrarlo (pegar, arrastrar, atajos).
+- Observado: la sesión del panel vence a las dos horas (valor por defecto de Payload) y lleva al ingreso; no hay aviso previo.
+
+Siguiente paso: construcción (4), publicaciones, categorías y etiquetas, en curso.
