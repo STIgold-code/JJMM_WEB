@@ -53,14 +53,14 @@ const ACCIONES = [
 describe('acciones de la página de inicio sin sesión (S4.3)', () => {
   it.each(ACCIONES)('%s lleva al ingreso y no lee ni escribe nada', async (_, accion) => {
     conSesion(null)
-    await expect(accion()).rejects.toThrow('REDIRECCION /panel/ingreso')
+    await expect(accion()).rejects.toThrow('REDIRECCION /admin/ingreso')
     expect(dobles.findGlobal).not.toHaveBeenCalled()
     nadaSeEscribio()
   })
 
   it.each(ACCIONES)('%s tampoco escribe con una cuenta que no es del equipo', async (_, accion) => {
     conSesion({ id: 9, rol: 'otro' })
-    await expect(accion()).rejects.toThrow('REDIRECCION /panel/ingreso')
+    await expect(accion()).rejects.toThrow('REDIRECCION /admin/ingreso')
     nadaSeEscribio()
   })
 })
@@ -97,7 +97,7 @@ describe('guardarElCarrusel', () => {
         },
       ],
     })
-    expect(dobles.revalidatePath).toHaveBeenCalledWith('/panel', 'layout')
+    expect(dobles.revalidatePath).toHaveBeenCalledWith('/admin', 'layout')
   })
 
   it('el administrador guarda igual que el editor (la global es del equipo)', async () => {

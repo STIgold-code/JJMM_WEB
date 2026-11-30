@@ -1,7 +1,7 @@
 import { esAdministrador, esDelEquipo, type UsuarioConRol } from '@/compartido/dominio/roles'
 
-// Quién puede entrar al /admin de Payload. El equipo trabaja en el panel propio (/panel); el
-// /admin queda como respaldo técnico del desarrollador. La lista sale de una variable de entorno
+// Quién puede entrar a la interfaz de Payload (/motor). El equipo trabaja en el panel propio
+// (/admin); /motor queda como respaldo técnico del desarrollador. La lista sale de una variable de entorno
 // con correos separados por comas (sin distinguir mayúsculas ni espacios). Nunca se registra.
 export const VARIABLE_DE_ACCESO_TECNICO = 'CORREOS_CON_ACCESO_TECNICO'
 

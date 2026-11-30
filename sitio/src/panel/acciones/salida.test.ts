@@ -24,14 +24,14 @@ beforeEach(() => {
 describe('salirDelPanel', () => {
   it('sin sesión no escribe nada y lleva al ingreso', async () => {
     dobles.obtenerSesion.mockResolvedValue(null)
-    await expect(salirDelPanel()).rejects.toThrow('REDIRECCION /panel/ingreso')
+    await expect(salirDelPanel()).rejects.toThrow('REDIRECCION /admin/ingreso')
     expect(dobles.cerrarSesion).not.toHaveBeenCalled()
   })
 
   it('con sesión la cierra en Payload y lleva al ingreso', async () => {
     const sesion = { usuario: { id: 1 } }
     dobles.obtenerSesion.mockResolvedValue(sesion)
-    await expect(salirDelPanel()).rejects.toThrow('REDIRECCION /panel/ingreso')
+    await expect(salirDelPanel()).rejects.toThrow('REDIRECCION /admin/ingreso')
     expect(dobles.cerrarSesion).toHaveBeenCalledWith(sesion)
   })
 })

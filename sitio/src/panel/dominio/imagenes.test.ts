@@ -37,12 +37,12 @@ describe('leerConsultaDeImagenes', () => {
 
 describe('rutaDeImagenes', () => {
   it('sin nada distinto de lo predeterminado es la ruta sola', () => {
-    expect(rutaDeImagenes({ filtro: 'todas', pagina: 1 })).toBe('/panel/imagenes')
+    expect(rutaDeImagenes({ filtro: 'todas', pagina: 1 })).toBe('/admin/imagenes')
   })
 
   it('lleva solo lo que difiere', () => {
     expect(rutaDeImagenes({ filtro: 'sin-usar', busqueda: 'rueda', pagina: 2, imagen: 5 })).toBe(
-      '/panel/imagenes?filtro=sin-usar&q=rueda&pagina=2&imagen=5',
+      '/admin/imagenes?filtro=sin-usar&q=rueda&pagina=2&imagen=5',
     )
   })
 })

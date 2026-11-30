@@ -6,6 +6,7 @@ import {
   rutaDeEtiqueta,
   rutaDePublicacion,
 } from '@/modulos/blog/dominio/rutas-del-blog'
+import { RUTA_DE_INGRESO } from '@/panel/dominio/rutas-del-panel'
 
 import { REDIRECCIONES_HEREDADAS } from './redirecciones-heredadas'
 
@@ -84,6 +85,7 @@ describe('REDIRECCIONES_HEREDADAS', () => {
 
   it('cubre las demás URL públicas que el sitio anterior sirve o enlaza', () => {
     expect(buscar('/guia_clientes.html', false)?.destination).toBe('/guia')
-    expect(buscar('/login', false)?.destination).toBe('/panel/ingreso')
+    expect(buscar('/login', false)?.destination).toBe(RUTA_DE_INGRESO)
+    expect(RUTA_DE_INGRESO).toBe('/admin/ingreso')
   })
 })

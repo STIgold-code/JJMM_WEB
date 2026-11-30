@@ -5,6 +5,7 @@ import path from 'path'
 import { fileURLToPath } from 'url'
 
 // Rutas relativas sin alias: este archivo se carga antes de que existan los alias de tsconfig.
+import { REDIRECCIONES_DEL_PANEL } from './src/app/redirecciones-del-panel'
 import { REDIRECCIONES_HEREDADAS } from './src/app/redirecciones-heredadas'
 import { leerUrlDelSitio } from './src/compartido/dominio/url-del-sitio'
 
@@ -45,9 +46,10 @@ const nextConfig: NextConfig = {
       },
     ]
   },
-  // URL del sitio anterior que se conservan con 301 (S1).
+  // URL del sitio anterior que se conservan con 301 (S1) y la dirección anterior del panel
+  // propio (/panel → /admin, temporal).
   async redirects() {
-    return [...REDIRECCIONES_HEREDADAS]
+    return [...REDIRECCIONES_HEREDADAS, ...REDIRECCIONES_DEL_PANEL]
   },
   webpack: (webpackConfig) => {
     webpackConfig.resolve.extensionAlias = {

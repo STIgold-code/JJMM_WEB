@@ -31,21 +31,21 @@ describe('cifrasDelSitio', () => {
   })
 
   it('«Planes» y «Sedes activas» llevan a su sección del panel', () => {
-    expect(cifrasDelSitio(TODAS)[0]?.href).toBe('/panel/planes')
-    expect(cifrasDelSitio(TODAS)[2]?.href).toBe('/panel/sedes')
+    expect(cifrasDelSitio(TODAS)[0]?.href).toBe('/admin/planes')
+    expect(cifrasDelSitio(TODAS)[2]?.href).toBe('/admin/sedes')
   })
 
   it('«Avisos para clientes» y «Vencimientos» llevan a su parte de la guía de clientes', () => {
-    expect(cifrasDelSitio(TODAS)[4]?.href).toBe('/panel/guia#avisos')
-    expect(cifrasDelSitio(TODAS)[5]?.href).toBe('/panel/guia#vencimientos')
+    expect(cifrasDelSitio(TODAS)[4]?.href).toBe('/admin/guia#avisos')
+    expect(cifrasDelSitio(TODAS)[5]?.href).toBe('/admin/guia#vencimientos')
   })
 
   it('«Áreas de servicio» y «Clientes en el inicio» llevan a su sección del panel', () => {
-    expect(cifrasDelSitio(TODAS)[1]?.href).toBe('/panel/areas')
-    expect(cifrasDelSitio(TODAS)[3]?.href).toBe('/panel/clientes')
+    expect(cifrasDelSitio(TODAS)[1]?.href).toBe('/admin/areas')
+    expect(cifrasDelSitio(TODAS)[3]?.href).toBe('/admin/clientes')
   })
 
-  it('ninguna cifra lleva ya al /admin', () => {
-    expect(cifrasDelSitio(TODAS).filter((c) => c.href.startsWith('/admin'))).toEqual([])
+  it('ninguna cifra lleva a la interfaz de Payload (/motor)', () => {
+    expect(cifrasDelSitio(TODAS).filter((c) => c.href.startsWith('/motor'))).toEqual([])
   })
 })

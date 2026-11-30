@@ -1,4 +1,4 @@
-// Sesión del equipo (la cookie de Payload, la misma en el panel y en el /admin).
+// Sesión del equipo (la cookie de Payload, la misma en el panel y en el /motor).
 
 // Una jornada de trabajo: el valor por defecto de Payload (dos horas) cerraba la sesión a media
 // mañana. Payload lo pide en segundos y lo usa también como duración de la cookie.

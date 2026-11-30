@@ -28,7 +28,7 @@ export function peticionDeSubida({
   if (origen) headers.set('origin', origen)
   const largo = cabeceras.largo === undefined ? bytes.length + 400 : cabeceras.largo
   if (largo !== null) headers.set('content-length', String(largo))
-  return new Request('https://jjmm.pe/panel/imagenes/subir', {
+  return new Request('https://jjmm.pe/admin/imagenes/subir', {
     method: 'POST',
     headers,
     body: formulario,

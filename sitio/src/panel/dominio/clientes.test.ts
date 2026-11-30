@@ -44,7 +44,7 @@ const CLIENTES = [
 
 describe('clientes', () => {
   it('tienen su pantalla', () => {
-    expect(RUTA_DE_CLIENTES).toBe('/panel/clientes')
+    expect(RUTA_DE_CLIENTES).toBe('/admin/clientes')
   })
 
   it('un nombre «por confirmar» se reconoce en el texto, sin posiciones fijas', () => {

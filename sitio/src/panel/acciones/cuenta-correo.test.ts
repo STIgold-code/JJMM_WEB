@@ -49,7 +49,7 @@ describe('cambiarElCorreoPropio', () => {
       user: EDITOR,
       depth: 0,
     })
-    expect(dobles.revalidatePath).toHaveBeenCalledWith('/panel', 'layout')
+    expect(dobles.revalidatePath).toHaveBeenCalledWith('/admin', 'layout')
   })
 
   it('con la contraseña equivocada no cambia nada', async () => {

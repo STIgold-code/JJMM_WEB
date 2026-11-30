@@ -17,15 +17,17 @@ export function entradasDelMapa(origen: URL, rutas: readonly RutaDelMapa[]): Met
   }))
 }
 
-// Los paneles (el /admin de Payload y el panel propio) y la API quedan fuera del índice, salvo
-// los archivos de medios: las imágenes de las publicaciones se sirven desde /api/medios/file/.
+// Los paneles (el propio en /admin y el de Payload en /motor) y la API quedan fuera del índice,
+// salvo los archivos de medios: las imágenes de las publicaciones se sirven desde
+// /api/medios/file/. /panel sigue bloqueado: es la dirección anterior del panel (redirige a
+// /admin) y guarda las imágenes estáticas de los paneles.
 export function reglasDeRobots(origen: URL): MetadataRoute.Robots {
   return {
     rules: [
       {
         userAgent: '*',
         allow: ['/', '/api/medios/file/'],
-        disallow: ['/admin', '/panel', '/api'],
+        disallow: ['/admin', '/motor', '/panel', '/api'],
       },
     ],
     sitemap: urlAbsoluta(origen, '/sitemap.xml'),

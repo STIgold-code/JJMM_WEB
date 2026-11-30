@@ -44,7 +44,7 @@ describe('faltantesDelSitio', () => {
       total: 10,
       etiqueta: '0 de 10 dígitos',
       completo: false,
-      href: '/panel/guia#cronograma',
+      href: '/admin/guia#cronograma',
     })
   })
 
@@ -54,8 +54,8 @@ describe('faltantesDelSitio', () => {
   })
 
   it('las sedes llevan a su sección del panel', () => {
-    expect(faltantesDelSitio(COMPLETO)[1]?.href).toBe('/panel/sedes')
-    expect(faltantesDelSitio(COMPLETO)[2]?.href).toBe('/panel/publicaciones')
+    expect(faltantesDelSitio(COMPLETO)[1]?.href).toBe('/admin/sedes')
+    expect(faltantesDelSitio(COMPLETO)[2]?.href).toBe('/admin/publicaciones')
   })
 
   it('pide la primera publicación del blog hasta que haya una publicada', () => {

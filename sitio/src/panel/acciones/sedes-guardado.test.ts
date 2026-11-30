@@ -70,7 +70,7 @@ describe('guardarLaSede', () => {
         user: EDITOR,
       }),
     )
-    expect(dobles.revalidatePath).toHaveBeenCalledWith('/panel', 'layout')
+    expect(dobles.revalidatePath).toHaveBeenCalledWith('/admin', 'layout')
   })
 
   it('un teléfono fijo no llega a Payload', async () => {

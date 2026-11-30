@@ -42,9 +42,9 @@ describe('resumenDeSeccion', () => {
     expect(planes).toMatchObject({
       nombre: 'Nuestros planes',
       editar: rutaDeLaSeccion('p1'),
-      irA: { texto: 'Ir a Planes', ruta: '/panel/planes' },
+      irA: { texto: 'Ir a Planes', ruta: '/admin/planes' },
     })
-    expect(rutaDeLaSeccion('p1')).toBe('/panel/pagina-de-inicio/seccion?seccion=p1')
+    expect(rutaDeLaSeccion('p1')).toBe('/admin/pagina-de-inicio/seccion?seccion=p1')
     expect(resumenDeSeccion(leida({ tipo: 'quienes-somos', titulo: '', cifras: 4 }))).toMatchObject(
       {
         nombre: 'Quiénes somos',
@@ -55,12 +55,12 @@ describe('resumenDeSeccion', () => {
 
   it('«Nuestros servicios», «¿Por qué elegirnos?» y «Nuestros clientes» enlazan a su pantalla', () => {
     const irA = (tipo: string) => resumenDeSeccion(leida({ tipo })).irA
-    expect(irA('servicios')).toEqual({ texto: 'Ir a Áreas', ruta: '/panel/areas' })
+    expect(irA('servicios')).toEqual({ texto: 'Ir a Áreas', ruta: '/admin/areas' })
     expect(irA('por-que-elegirnos')).toEqual({
       texto: 'Ir a Valores',
-      ruta: '/panel/pagina-de-inicio/valores',
+      ruta: '/admin/pagina-de-inicio/valores',
     })
-    expect(irA('clientes')).toEqual({ texto: 'Ir a Clientes', ruta: '/panel/clientes' })
+    expect(irA('clientes')).toEqual({ texto: 'Ir a Clientes', ruta: '/admin/clientes' })
     expect(resumenDeSeccion(leida({ tipo: 'servicios' })).editar).toBe(rutaDeLaSeccion('a1'))
     expect(resumenDeSeccion(leida({ tipo: 'servicios', id: null })).editar).toBeNull()
   })
@@ -82,37 +82,37 @@ describe('resumenDeSeccion', () => {
 
 describe('rutas', () => {
   it('el carrusel cuelga de «Página de inicio», que queda marcada en el menú', () => {
-    expect(migasDeRuta('/panel/pagina-de-inicio')).toEqual([
+    expect(migasDeRuta('/admin/pagina-de-inicio')).toEqual([
       { texto: 'Inicio', ruta: RUTA_DEL_INICIO },
       { texto: 'Página de inicio', ruta: null },
     ])
-    expect(migasDeRuta('/panel/pagina-de-inicio/portadas')).toEqual([
+    expect(migasDeRuta('/admin/pagina-de-inicio/portadas')).toEqual([
       { texto: 'Inicio', ruta: RUTA_DEL_INICIO },
-      { texto: 'Página de inicio', ruta: '/panel/pagina-de-inicio' },
+      { texto: 'Página de inicio', ruta: '/admin/pagina-de-inicio' },
       { texto: 'Carrusel de portadas', ruta: null },
     ])
-    expect(esRutaActual('/panel/pagina-de-inicio', '/panel/pagina-de-inicio/portadas')).toBe(true)
+    expect(esRutaActual('/admin/pagina-de-inicio', '/admin/pagina-de-inicio/portadas')).toBe(true)
   })
 
   it('«Valores» cuelga de «Página de inicio», como en la maqueta, sin entrada propia en el menú', () => {
-    expect(migasDeRuta('/panel/pagina-de-inicio/valores')).toEqual([
+    expect(migasDeRuta('/admin/pagina-de-inicio/valores')).toEqual([
       { texto: 'Inicio', ruta: RUTA_DEL_INICIO },
-      { texto: 'Página de inicio', ruta: '/panel/pagina-de-inicio' },
+      { texto: 'Página de inicio', ruta: '/admin/pagina-de-inicio' },
       { texto: 'Valores', ruta: null },
     ])
-    expect(esRutaActual('/panel/pagina-de-inicio', '/panel/pagina-de-inicio/valores')).toBe(true)
+    expect(esRutaActual('/admin/pagina-de-inicio', '/admin/pagina-de-inicio/valores')).toBe(true)
   })
 
   it('el editor de una sección cuelga de «Página de inicio»', () => {
-    expect(migasDeRuta('/panel/pagina-de-inicio/seccion')).toEqual([
+    expect(migasDeRuta('/admin/pagina-de-inicio/seccion')).toEqual([
       { texto: 'Inicio', ruta: RUTA_DEL_INICIO },
-      { texto: 'Página de inicio', ruta: '/panel/pagina-de-inicio' },
+      { texto: 'Página de inicio', ruta: '/admin/pagina-de-inicio' },
       { texto: 'Sección del inicio', ruta: null },
     ])
   })
 
   it('el carrusel se abre con el id de su sección', () => {
-    expect(RUTA_DE_LA_PAGINA_DE_INICIO).toBe('/panel/pagina-de-inicio')
-    expect(rutaDelCarrusel('6745 a')).toBe('/panel/pagina-de-inicio/portadas?seccion=6745%20a')
+    expect(RUTA_DE_LA_PAGINA_DE_INICIO).toBe('/admin/pagina-de-inicio')
+    expect(rutaDelCarrusel('6745 a')).toBe('/admin/pagina-de-inicio/portadas?seccion=6745%20a')
   })
 })

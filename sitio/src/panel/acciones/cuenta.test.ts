@@ -54,7 +54,7 @@ beforeEach(() => {
 describe('«Mi cuenta» sin sesión (S4.3)', () => {
   it.each(ACCIONES)('%s lleva al ingreso y no escribe nada', async (_, accion) => {
     conSesion(null)
-    await expect(accion()).rejects.toThrow('REDIRECCION /panel/ingreso')
+    await expect(accion()).rejects.toThrow('REDIRECCION /admin/ingreso')
     nadaSeEscribio()
   })
 })
@@ -72,7 +72,7 @@ describe('guardarElNombrePropio', () => {
       user: EDITOR,
       depth: 0,
     })
-    expect(dobles.revalidatePath).toHaveBeenCalledWith('/panel', 'layout')
+    expect(dobles.revalidatePath).toHaveBeenCalledWith('/admin', 'layout')
   })
 
   it('un 400 vuelve como aviso, sin lanzar; otro error se propaga', async () => {

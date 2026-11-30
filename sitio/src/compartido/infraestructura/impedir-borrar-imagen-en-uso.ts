@@ -4,7 +4,7 @@ import { errorDeImagenEnUso } from '../dominio/usos-de-medios'
 import { leerUsosDeImagenes } from './usos-de-medios-payload'
 
 // Hook `beforeDelete` de `medios`: una imagen en uso no se borra, por ningún camino (panel,
-// /admin, también su borrado masivo, que rechaza imagen por imagen, y la API). Las llaves
+// /motor, también su borrado masivo, que rechaza imagen por imagen, y la API). Las llaves
 // foráneas a `medios` son ON DELETE SET NULL: sin esto, el borrado vaciaría en silencio campos
 // obligatorios (el logotipo, una portada) y el sitio perdería esa pieza. Lee el inventario con la
 // petición del borrado (`req`), dentro de su transacción y sin restricciones de acceso, así

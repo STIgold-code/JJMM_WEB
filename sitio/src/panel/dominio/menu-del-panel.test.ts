@@ -26,15 +26,15 @@ describe('menuDelPanel', () => {
 
   const SECCIONES_DEL_EQUIPO = [
     expect.objectContaining({ clave: 'inicio', ruta: RUTA_DEL_INICIO }),
-    expect.objectContaining({ clave: 'mensajes', ruta: '/panel/mensajes' }),
-    expect.objectContaining({ clave: 'planes', ruta: '/panel/planes' }),
-    expect.objectContaining({ clave: 'areas', ruta: '/panel/areas' }),
-    expect.objectContaining({ clave: 'pagina-de-inicio', ruta: '/panel/pagina-de-inicio' }),
-    expect.objectContaining({ clave: 'sedes', ruta: '/panel/sedes' }),
-    expect.objectContaining({ clave: 'clientes', ruta: '/panel/clientes' }),
-    expect.objectContaining({ clave: 'guia', ruta: '/panel/guia' }),
-    expect.objectContaining({ clave: 'publicaciones', ruta: '/panel/publicaciones' }),
-    expect.objectContaining({ clave: 'medios', ruta: '/panel/imagenes' }),
+    expect.objectContaining({ clave: 'mensajes', ruta: '/admin/mensajes' }),
+    expect.objectContaining({ clave: 'planes', ruta: '/admin/planes' }),
+    expect.objectContaining({ clave: 'areas', ruta: '/admin/areas' }),
+    expect.objectContaining({ clave: 'pagina-de-inicio', ruta: '/admin/pagina-de-inicio' }),
+    expect.objectContaining({ clave: 'sedes', ruta: '/admin/sedes' }),
+    expect.objectContaining({ clave: 'clientes', ruta: '/admin/clientes' }),
+    expect.objectContaining({ clave: 'guia', ruta: '/admin/guia' }),
+    expect.objectContaining({ clave: 'publicaciones', ruta: '/admin/publicaciones' }),
+    expect.objectContaining({ clave: 'medios', ruta: '/admin/imagenes' }),
   ]
 
   it('para el editor tienen ruta todas sus secciones, publicaciones incluidas', () => {
@@ -47,9 +47,9 @@ describe('menuDelPanel', () => {
     const todas = entradas(menuDelPanel('administrador', { mensajesNuevos: 0 }))
     expect(todas.filter((e) => e.ruta !== null)).toEqual([
       ...SECCIONES_DEL_EQUIPO,
-      expect.objectContaining({ clave: 'usuarios', ruta: '/panel/usuarios' }),
-      expect.objectContaining({ clave: 'configuracion', ruta: '/panel/datos-del-estudio' }),
-      expect.objectContaining({ clave: 'navegacion', ruta: '/panel/menu-del-sitio' }),
+      expect.objectContaining({ clave: 'usuarios', ruta: '/admin/usuarios' }),
+      expect.objectContaining({ clave: 'configuracion', ruta: '/admin/datos-del-estudio' }),
+      expect.objectContaining({ clave: 'navegacion', ruta: '/admin/menu-del-sitio' }),
     ])
     expect(todas.filter((e) => e.ruta === null)).toEqual([])
   })
@@ -78,12 +78,12 @@ describe('menuDelPanel', () => {
 
 describe('esRutaActual', () => {
   it('marca la sección también en sus páginas internas, salvo el inicio', () => {
-    expect(esRutaActual('/panel/planes', '/panel/planes')).toBe(true)
-    expect(esRutaActual('/panel/planes', '/panel/planes/7')).toBe(true)
-    expect(esRutaActual('/panel/planes', '/panel/planes/filas')).toBe(true)
-    expect(esRutaActual('/panel/areas', '/panel/areas/3')).toBe(true)
-    expect(esRutaActual('/panel/planes', '/panel/planesx')).toBe(false)
-    expect(esRutaActual(RUTA_DEL_INICIO, '/panel/planes')).toBe(false)
+    expect(esRutaActual('/admin/planes', '/admin/planes')).toBe(true)
+    expect(esRutaActual('/admin/planes', '/admin/planes/7')).toBe(true)
+    expect(esRutaActual('/admin/planes', '/admin/planes/filas')).toBe(true)
+    expect(esRutaActual('/admin/areas', '/admin/areas/3')).toBe(true)
+    expect(esRutaActual('/admin/planes', '/admin/planesx')).toBe(false)
+    expect(esRutaActual(RUTA_DEL_INICIO, '/admin/planes')).toBe(false)
     expect(esRutaActual(RUTA_DEL_INICIO, RUTA_DEL_INICIO)).toBe(true)
   })
 })

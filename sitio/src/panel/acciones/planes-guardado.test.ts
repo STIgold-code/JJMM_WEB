@@ -89,7 +89,7 @@ describe('guardarElPlan', () => {
       expect(opciones).toEqual(enLaTransaccion)
     expect(dobles.commitTransaction).toHaveBeenCalledWith('tx-1')
     expect(dobles.rollbackTransaction).not.toHaveBeenCalled()
-    expect(dobles.revalidatePath).toHaveBeenCalledWith('/panel', 'layout')
+    expect(dobles.revalidatePath).toHaveBeenCalledWith('/admin', 'layout')
   })
 
   it('con un monto en una celda no escribe nada y devuelve el error de esa celda', async () => {

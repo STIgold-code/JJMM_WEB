@@ -14,7 +14,7 @@ const VALOR = { id: 2, nombre: 'Compromiso', icono: 'trofeo', orden: 1 } as cons
 
 describe('valores', () => {
   it('se editan dentro de «Página de inicio»', () => {
-    expect(RUTA_DE_VALORES).toBe('/panel/pagina-de-inicio/valores')
+    expect(RUTA_DE_VALORES).toBe('/admin/pagina-de-inicio/valores')
   })
 
   it('nombra el ícono como la colección', () => {

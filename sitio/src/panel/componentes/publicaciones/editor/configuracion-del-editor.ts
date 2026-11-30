@@ -18,7 +18,7 @@ export const NODOS_DEL_EDITOR: readonly Klass<LexicalNode>[] = [
 ]
 
 // Mismo espacio de nombres en todos los editores del panel: copiar y pegar entre publicaciones
-// conserva los nodos; lo copiado de otro editor Lexical (por ejemplo, el /admin) entra como HTML.
+// conserva los nodos; lo copiado de otro editor Lexical (por ejemplo, el /motor) entra como HTML.
 export const ESPACIO_DE_NOMBRES = 'panel-jjmm-publicaciones'
 
 // Clases de Tailwind del panel para lo que dibuja Lexical dentro del área editable.

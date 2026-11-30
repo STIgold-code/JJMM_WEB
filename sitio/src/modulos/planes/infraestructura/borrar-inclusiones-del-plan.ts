@@ -3,7 +3,7 @@ import type { CollectionBeforeDeleteHook } from 'payload'
 // Al borrar un plan se borran antes sus celdas de «Qué incluye». La llave foránea de
 // `inclusiones-de-plan` deja el plan en nulo (ON DELETE SET NULL), así que sin este paso
 // quedarían celdas huérfanas. Usa la misma petición (`req`): corre dentro de la transacción del
-// borrado y, si falla, el plan tampoco se borra. Vale para el panel propio y para el /admin.
+// borrado y, si falla, el plan tampoco se borra. Vale para el panel propio y para el /motor.
 export class InclusionesSinBorrarError extends Error {
   constructor(plan: number | string) {
     super(`No se pudieron borrar las celdas de «Qué incluye» del plan ${String(plan)}.`)

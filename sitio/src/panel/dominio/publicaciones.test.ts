@@ -25,9 +25,9 @@ describe('consulta de publicaciones en la URL', () => {
   })
 
   it('arma la URL solo con lo que difiere de lo predeterminado', () => {
-    expect(rutaDePublicaciones({ filtro: 'todas', pagina: 1 })).toBe('/panel/publicaciones')
+    expect(rutaDePublicaciones({ filtro: 'todas', pagina: 1 })).toBe('/admin/publicaciones')
     expect(rutaDePublicaciones({ filtro: 'publicada', busqueda: 'cierre de mes', pagina: 2 })).toBe(
-      '/panel/publicaciones?filtro=publicada&q=cierre+de+mes&pagina=2',
+      '/admin/publicaciones?filtro=publicada&q=cierre+de+mes&pagina=2',
     )
   })
 })

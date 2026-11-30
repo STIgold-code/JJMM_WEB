@@ -51,7 +51,7 @@ export function hayCambiosEnElCronograma(
   return camposDistintos || fechas.some((fecha, indice) => fecha !== actual.fechas[indice])
 }
 
-// Un cronograma cargado desde el /admin puede estar incompleto; la guía no lo muestra.
+// Un cronograma cargado desde el /motor puede estar incompleto; la guía no lo muestra.
 export function digitosQueFaltan(fechas: readonly FechaPorDigito[]): number[] {
   return DIGITOS_DEL_RUC.filter((digito) => !fechas.some((fila) => fila.digito === digito))
 }

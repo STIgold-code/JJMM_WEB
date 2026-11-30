@@ -28,14 +28,14 @@ beforeEach(() => {
 describe('guardia del panel', () => {
   it('sin sesión lleva al ingreso y no devuelve nada', async () => {
     dobles.auth.mockResolvedValue({ user: null, permissions: PERMISOS })
-    await expect(exigirSesion()).rejects.toThrow('REDIRECCION /panel/ingreso')
-    expect(dobles.redirect).toHaveBeenCalledWith('/panel/ingreso')
+    await expect(exigirSesion()).rejects.toThrow('REDIRECCION /admin/ingreso')
+    expect(dobles.redirect).toHaveBeenCalledWith('/admin/ingreso')
   })
 
   it('una cuenta sin rol del equipo no tiene sesión en el panel', async () => {
     dobles.auth.mockResolvedValue({ user: { id: 1, rol: 'otro' }, permissions: PERMISOS })
     expect(await obtenerSesion()).toBeNull()
-    await expect(exigirSesion()).rejects.toThrow('REDIRECCION /panel/ingreso')
+    await expect(exigirSesion()).rejects.toThrow('REDIRECCION /admin/ingreso')
   })
 
   it('valida la sesión con las cabeceras de la petición (la cookie de Payload)', async () => {

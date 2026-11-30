@@ -59,14 +59,14 @@ describe('rutaDeMensajes', () => {
     expect(rutaDeMensajes({ filtro: 'nuevo', busqueda: '', pagina: 1, mensaje: null })).toBe(
       RUTA_DE_MENSAJES,
     )
-    expect(RUTA_DE_MENSAJES).toBe('/panel/mensajes')
+    expect(RUTA_DE_MENSAJES).toBe('/admin/mensajes')
   })
 
   it('pone en la URL solo lo que cambia, con la búsqueda codificada', () => {
     expect(rutaDeMensajes({ filtro: 'todos', busqueda: 'sac ñ', pagina: 2, mensaje: 7 })).toBe(
-      '/panel/mensajes?filtro=todos&q=sac+%C3%B1&pagina=2&mensaje=7',
+      '/admin/mensajes?filtro=todos&q=sac+%C3%B1&pagina=2&mensaje=7',
     )
-    expect(rutaDeMensajes({ mensaje: 5 })).toBe('/panel/mensajes?mensaje=5')
+    expect(rutaDeMensajes({ mensaje: 5 })).toBe('/admin/mensajes?mensaje=5')
   })
 
   it('ida y vuelta: lo que escribe se lee igual', () => {

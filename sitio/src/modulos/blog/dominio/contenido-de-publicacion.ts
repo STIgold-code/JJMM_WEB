@@ -15,9 +15,9 @@ import {
 // solo edita (y el servidor solo acepta) párrafos, títulos 2 y 3, listas con viñetas o
 // numeradas, citas, negrita, cursiva, enlaces, saltos de línea e imágenes de Imágenes: lo que
 // produce su barra y dibuja el sitio público. Un contenido guardado con otra cosa (por ejemplo,
-// desde el /admin antes de esta regla) se declara no soportado: el panel lo muestra sin editarlo y
+// desde el /motor antes de esta regla) se declara no soportado: el panel lo muestra sin editarlo y
 // nunca lo reescribe. La colección `publicaciones` aplica la misma regla a todo lo que se guarda
-// (`revisar-contenido-de-publicacion.ts`), así el /admin y la API tampoco guardan otra cosa.
+// (`revisar-contenido-de-publicacion.ts`), así el /motor y la API tampoco guardan otra cosa.
 export type RevisionDeContenido =
   { soportado: true; imagenes: number[] } | { soportado: false; motivo: 'no-soportado' | 'grande' }
 

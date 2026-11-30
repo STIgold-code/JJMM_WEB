@@ -50,7 +50,7 @@ describe('sin sesión o con un tipo hostil', () => {
       () => acciones.eliminarLaTaxonomia('etiqueta', 2),
     ]
     for (const intento of intentos)
-      await expect(intento()).rejects.toThrow('REDIRECCION /panel/ingreso')
+      await expect(intento()).rejects.toThrow('REDIRECCION /admin/ingreso')
     conSesion(ADMINISTRADOR)
     expect(await acciones.eliminarLaTaxonomia('usuarios', 1)).toEqual({
       ok: false,
@@ -91,6 +91,6 @@ describe('eliminar', () => {
         user: ADMINISTRADOR,
       }),
     )
-    expect(dobles.revalidatePath).toHaveBeenCalledWith('/panel', 'layout')
+    expect(dobles.revalidatePath).toHaveBeenCalledWith('/admin', 'layout')
   })
 })

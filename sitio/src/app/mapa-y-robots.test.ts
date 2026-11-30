@@ -29,7 +29,7 @@ describe('reglasDeRobots', () => {
         {
           userAgent: '*',
           allow: ['/', '/api/medios/file/'],
-          disallow: ['/admin', '/panel', '/api'],
+          disallow: ['/admin', '/motor', '/panel', '/api'],
         },
       ],
       sitemap: 'https://sigemype.com/sitemap.xml',

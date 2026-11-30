@@ -57,7 +57,7 @@ beforeEach(() => {
 describe('acciones de usuarios sin sesión (S4.3)', () => {
   it.each(ACCIONES)('%s lleva al ingreso y no lee ni escribe nada', async (_, accion) => {
     conSesion(null)
-    await expect(accion()).rejects.toThrow('REDIRECCION /panel/ingreso')
+    await expect(accion()).rejects.toThrow('REDIRECCION /admin/ingreso')
     expect(dobles.find).not.toHaveBeenCalled()
     nadaSeEscribio()
   })
@@ -89,7 +89,7 @@ describe('con la sesión del administrador', () => {
       user: ADMINISTRADOR,
       depth: 0,
     })
-    expect(dobles.revalidatePath).toHaveBeenCalledWith('/panel', 'layout')
+    expect(dobles.revalidatePath).toHaveBeenCalledWith('/admin', 'layout')
   })
 
   it('guardarElUsuario sin contraseña nueva no envía `password`', async () => {
@@ -121,7 +121,7 @@ describe('con la sesión del administrador', () => {
     expect(dobles.delete).toHaveBeenCalledWith(
       expect.objectContaining({ collection: 'usuarios', id: 3, overrideAccess: false }),
     )
-    expect(dobles.revalidatePath).toHaveBeenCalledWith('/panel', 'layout')
+    expect(dobles.revalidatePath).toHaveBeenCalledWith('/admin', 'layout')
   })
 
   it('un id inválido no llega a Payload', async () => {

@@ -38,7 +38,7 @@ describe('sin sesión', () => {
       () => acciones.eliminarLaPublicacion(5),
     ]
     for (const intento of intentos)
-      await expect(intento()).rejects.toThrow('REDIRECCION /panel/ingreso')
+      await expect(intento()).rejects.toThrow('REDIRECCION /admin/ingreso')
     nadaSeEscribio()
   })
 })
@@ -67,7 +67,7 @@ describe('guardar borrador', () => {
         }),
       }),
     )
-    expect(dobles.revalidatePath).toHaveBeenCalledWith('/panel', 'layout')
+    expect(dobles.revalidatePath).toHaveBeenCalledWith('/admin', 'layout')
   })
 
   it('sobre una publicada guarda una versión borrador y no cambia lo público', async () => {

@@ -66,7 +66,7 @@ describe('eliminarElCliente', () => {
         user: ADMINISTRADOR,
       }),
     )
-    expect(dobles.revalidatePath).toHaveBeenCalledWith('/panel', 'layout')
+    expect(dobles.revalidatePath).toHaveBeenCalledWith('/admin', 'layout')
   })
 
   it('un id inválido no llega a Payload', async () => {

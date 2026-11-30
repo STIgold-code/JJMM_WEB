@@ -12,6 +12,6 @@ import { RedirigirAlPanel } from './redirigir-al-panel'
 describe('RedirigirAlPanel', () => {
   it('lleva al panel propio en vez de dibujar la pantalla «sin autorización» de Payload', () => {
     expect(() => RedirigirAlPanel()).toThrow('NEXT_REDIRECT')
-    expect(redirect).toHaveBeenCalledWith('/panel')
+    expect(redirect).toHaveBeenCalledWith('/admin')
   })
 })

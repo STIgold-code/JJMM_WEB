@@ -53,7 +53,7 @@ describe('guardarLaSeccion sin sesión (S4.3)', () => {
     async (u) => {
       conSesion(u)
       await expect(guardarLaSeccion(FORMULARIO_DE_PLANES)).rejects.toThrow(
-        'REDIRECCION /panel/ingreso',
+        'REDIRECCION /admin/ingreso',
       )
       expect(dobles.findGlobal).not.toHaveBeenCalled()
       nadaSeEscribio()
@@ -86,7 +86,7 @@ describe('guardarLaSeccion', () => {
       textoDelBoton: 'Consultar',
       notaAlPie: null,
     })
-    expect(dobles.revalidatePath).toHaveBeenCalledWith('/panel', 'layout')
+    expect(dobles.revalidatePath).toHaveBeenCalledWith('/admin', 'layout')
   })
 
   it('«Quiénes somos» escribe las cifras y la presentación en Lexical, sin tocar lo demás', async () => {

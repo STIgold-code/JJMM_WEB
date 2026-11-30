@@ -36,7 +36,7 @@ describe('instanteDelDia y diaDelInstante', () => {
       expect(diaDelInstante(instanteDelDia(dia))).toBe(dia)
   })
 
-  it('lee como día de Lima lo que guardó el /admin (mediodía o medianoche UTC)', () => {
+  it('lee como día de Lima lo que guardó el /motor (mediodía o medianoche UTC)', () => {
     expect(diaDelInstante('2026-02-13T12:00:00.000Z')).toBe('2026-02-13')
     expect(diaDelInstante('2026-02-13T05:00:00.000Z')).toBe('2026-02-13')
   })

@@ -1,5 +1,5 @@
 /* Panel propio del estudio. Esta hoja solo la carga el layout raíz de (panel): Tailwind y su
-   preflight no llegan al sitio público (CSS Modules) ni al /admin de Payload.
+   preflight no llegan al sitio público (CSS Modules) ni al /motor de Payload.
    `source(none)`: Tailwind solo busca clases en el código del panel, no en todo el proyecto. */
 @import 'tailwindcss' source(none);
 @import 'tw-animate-css';

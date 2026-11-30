@@ -51,7 +51,7 @@ beforeEach(() => {
 describe('guardarElMenuDelSitio sin sesión o sin ser administrador', () => {
   it('sin sesión lleva al ingreso y no lee ni escribe nada', async () => {
     conSesion(null)
-    await expect(guardarElMenuDelSitio(FORMULARIO)).rejects.toThrow('REDIRECCION /panel/ingreso')
+    await expect(guardarElMenuDelSitio(FORMULARIO)).rejects.toThrow('REDIRECCION /admin/ingreso')
     expect(dobles.findGlobal).not.toHaveBeenCalled()
     nadaSeEscribio()
   })
@@ -89,7 +89,7 @@ describe('guardarElMenuDelSitio con el administrador', () => {
         imagen: null,
       },
     ])
-    expect(dobles.revalidatePath).toHaveBeenCalledWith('/panel', 'layout')
+    expect(dobles.revalidatePath).toHaveBeenCalledWith('/admin', 'layout')
   })
 
   it('un id de fila que no está guardado no se escribe (el navegador no elige ids)', async () => {

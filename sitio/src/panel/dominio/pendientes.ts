@@ -2,8 +2,8 @@ import { rutaDeMensajes } from './mensajes'
 import { rutaDeLaPublicacion } from './publicaciones'
 
 // Tabla «Pendientes» del inicio: mensajes nuevos y borradores del blog, lo más reciente
-// primero. «Ver» abre el mensaje en el panel lateral de /panel/mensajes y el borrador en su
-// edición (/panel/publicaciones/<id>).
+// primero. «Ver» abre el mensaje en el panel lateral de /admin/mensajes y el borrador en su
+// edición (/admin/publicaciones/<id>).
 export const LIMITE_DE_PENDIENTES = 8
 
 export interface MensajePendiente {

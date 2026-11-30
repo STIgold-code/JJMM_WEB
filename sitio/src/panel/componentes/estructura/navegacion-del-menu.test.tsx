@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest'
 
 import { menuDelPanel } from '../../dominio/menu-del-panel'
 
-const ruta = vi.hoisted(() => ({ actual: '/panel' }))
+const ruta = vi.hoisted(() => ({ actual: '/admin' }))
 
 vi.mock('next/navigation', () => ({ usePathname: () => ruta.actual }))
 
@@ -16,20 +16,20 @@ describe('NavegacionDelMenu', () => {
   it('los enlaces son el inicio (página actual), los mensajes, los planes, las áreas, la página de inicio, las sedes, los clientes, la guía, las publicaciones, las imágenes y, para el administrador, los usuarios, los datos del estudio y el menú del sitio', () => {
     const html = dibujar('administrador')
     expect(html.match(/<a /g)).toHaveLength(13)
-    expect(html).toMatch(/<a [^>]*href="\/panel\/publicaciones"/)
-    expect(html).toMatch(/<a [^>]*href="\/panel\/datos-del-estudio"/)
-    expect(html).toMatch(/<a [^>]*href="\/panel\/menu-del-sitio"/)
-    expect(html).toMatch(/<a aria-current="page"[^>]*href="\/panel"/)
-    expect(html).toMatch(/<a [^>]*href="\/panel\/mensajes"/)
-    expect(html).toMatch(/<a [^>]*href="\/panel\/planes"/)
-    expect(html).toMatch(/<a [^>]*href="\/panel\/areas"/)
-    expect(html).toMatch(/<a [^>]*href="\/panel\/pagina-de-inicio"/)
-    expect(html).toMatch(/<a [^>]*href="\/panel\/sedes"/)
-    expect(html).toMatch(/<a [^>]*href="\/panel\/clientes"/)
-    expect(html).toMatch(/<a [^>]*href="\/panel\/guia"/)
-    expect(html).toMatch(/<a [^>]*href="\/panel\/imagenes"/)
-    expect(html).toMatch(/<a [^>]*href="\/panel\/usuarios"/)
-    expect(html).not.toMatch(/<a aria-current="page"[^>]*href="\/panel\/mensajes"/)
+    expect(html).toMatch(/<a [^>]*href="\/admin\/publicaciones"/)
+    expect(html).toMatch(/<a [^>]*href="\/admin\/datos-del-estudio"/)
+    expect(html).toMatch(/<a [^>]*href="\/admin\/menu-del-sitio"/)
+    expect(html).toMatch(/<a aria-current="page"[^>]*href="\/admin"/)
+    expect(html).toMatch(/<a [^>]*href="\/admin\/mensajes"/)
+    expect(html).toMatch(/<a [^>]*href="\/admin\/planes"/)
+    expect(html).toMatch(/<a [^>]*href="\/admin\/areas"/)
+    expect(html).toMatch(/<a [^>]*href="\/admin\/pagina-de-inicio"/)
+    expect(html).toMatch(/<a [^>]*href="\/admin\/sedes"/)
+    expect(html).toMatch(/<a [^>]*href="\/admin\/clientes"/)
+    expect(html).toMatch(/<a [^>]*href="\/admin\/guia"/)
+    expect(html).toMatch(/<a [^>]*href="\/admin\/imagenes"/)
+    expect(html).toMatch(/<a [^>]*href="\/admin\/usuarios"/)
+    expect(html).not.toMatch(/<a aria-current="page"[^>]*href="\/admin\/mensajes"/)
     expect(dibujar('editor').match(/<a /g)).toHaveLength(10)
   })
 
@@ -41,48 +41,48 @@ describe('NavegacionDelMenu', () => {
 
   it('en la edición de una publicación y en «Categorías y etiquetas», «Publicaciones» queda marcada', () => {
     for (const actual of [
-      '/panel/publicaciones/5',
-      '/panel/publicaciones/categorias-y-etiquetas',
+      '/admin/publicaciones/5',
+      '/admin/publicaciones/categorias-y-etiquetas',
     ]) {
       ruta.actual = actual
       const html = dibujar('editor')
-      ruta.actual = '/panel'
-      expect(html).toMatch(/<a aria-current="page"[^>]*href="\/panel\/publicaciones"/)
+      ruta.actual = '/admin'
+      expect(html).toMatch(/<a aria-current="page"[^>]*href="\/admin\/publicaciones"/)
       expect(html.match(/aria-current="page"/g)).toHaveLength(1)
     }
   })
 
   it('en la edición de un área, «Áreas de servicio» queda marcada', () => {
-    ruta.actual = '/panel/areas/3'
+    ruta.actual = '/admin/areas/3'
     const html = dibujar('editor')
-    ruta.actual = '/panel'
-    expect(html).toMatch(/<a aria-current="page"[^>]*href="\/panel\/areas"/)
+    ruta.actual = '/admin'
+    expect(html).toMatch(/<a aria-current="page"[^>]*href="\/admin\/areas"/)
     expect(html.match(/aria-current="page"/g)).toHaveLength(1)
   })
 
   it('en «Valores», «Página de inicio» queda marcada; en «Filas de la tabla», «Planes»', () => {
-    ruta.actual = '/panel/pagina-de-inicio/valores'
+    ruta.actual = '/admin/pagina-de-inicio/valores'
     const valores = dibujar('editor')
-    ruta.actual = '/panel/planes/filas'
+    ruta.actual = '/admin/planes/filas'
     const filas = dibujar('editor')
-    ruta.actual = '/panel'
-    expect(valores).toMatch(/<a aria-current="page"[^>]*href="\/panel\/pagina-de-inicio"/)
-    expect(filas).toMatch(/<a aria-current="page"[^>]*href="\/panel\/planes"/)
+    ruta.actual = '/admin'
+    expect(valores).toMatch(/<a aria-current="page"[^>]*href="\/admin\/pagina-de-inicio"/)
+    expect(filas).toMatch(/<a aria-current="page"[^>]*href="\/admin\/planes"/)
   })
 
   it('en la edición de un plan, «Planes» queda marcado y el inicio no', () => {
-    ruta.actual = '/panel/planes/7'
+    ruta.actual = '/admin/planes/7'
     const html = dibujar('editor')
-    ruta.actual = '/panel'
-    expect(html).toMatch(/<a aria-current="page"[^>]*href="\/panel\/planes"/)
-    expect(html).not.toMatch(/<a aria-current="page"[^>]*href="\/panel"/)
+    ruta.actual = '/admin'
+    expect(html).toMatch(/<a aria-current="page"[^>]*href="\/admin\/planes"/)
+    expect(html).not.toMatch(/<a aria-current="page"[^>]*href="\/admin"/)
   })
 
   it('en la edición de una sede, «Sedes» queda marcado', () => {
-    ruta.actual = '/panel/sedes/2'
+    ruta.actual = '/admin/sedes/2'
     const html = dibujar('editor')
-    ruta.actual = '/panel'
-    expect(html).toMatch(/<a aria-current="page"[^>]*href="\/panel\/sedes"/)
+    ruta.actual = '/admin'
+    expect(html).toMatch(/<a aria-current="page"[^>]*href="\/admin\/sedes"/)
     expect(html.match(/aria-current="page"/g)).toHaveLength(1)
   })
 

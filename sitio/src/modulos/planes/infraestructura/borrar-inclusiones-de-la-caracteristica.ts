@@ -4,7 +4,7 @@ import type { CollectionBeforeDeleteHook } from 'payload'
 // planes. La llave foránea de `inclusiones-de-plan` deja la característica en nulo (ON DELETE SET
 // NULL), así que sin este paso quedarían celdas huérfanas. Usa la misma petición (`req`): corre
 // dentro de la transacción del borrado y, si falla, la fila tampoco se borra. Vale para el panel
-// propio y para el /admin.
+// propio y para el /motor.
 export class InclusionesDeLaFilaSinBorrarError extends Error {
   constructor(caracteristica: number | string) {
     super(`No se pudieron borrar las celdas de la fila ${String(caracteristica)} de la tabla.`)

@@ -9,7 +9,7 @@ const GUARDADO = {
   mes: 1,
   periodo: null,
   fechasPorDigito: [
-    // Lo que escribe el panel (mediodía de Lima) y lo que pudo escribir el /admin.
+    // Lo que escribe el panel (mediodía de Lima) y lo que pudo escribir el /motor.
     { digito: 0, fecha: instanteDelDia('2026-02-13') },
     { digito: 1, fecha: '2026-02-16T05:00:00.000Z' },
     { digito: 2, fecha: '2026-02-17T12:00:00.000Z' },

@@ -9,48 +9,48 @@ describe('migasDeRuta', () => {
   })
 
   it('una sección cuelga del inicio, que lleva enlace', () => {
-    expect(migasDeRuta('/panel/mensajes')).toEqual([
+    expect(migasDeRuta('/admin/mensajes')).toEqual([
       { texto: 'Inicio', ruta: RUTA_DEL_INICIO },
       { texto: 'Mensajes de contacto', ruta: null },
     ])
-    expect(migasDeRuta('/panel/guia')).toEqual([
+    expect(migasDeRuta('/admin/guia')).toEqual([
       { texto: 'Inicio', ruta: RUTA_DEL_INICIO },
       { texto: 'Guía de clientes', ruta: null },
     ])
-    expect(migasDeRuta('/panel/imagenes')).toEqual([
+    expect(migasDeRuta('/admin/imagenes')).toEqual([
       { texto: 'Inicio', ruta: RUTA_DEL_INICIO },
       { texto: 'Imágenes', ruta: null },
     ])
-    expect(migasDeRuta('/panel/clientes')).toEqual([
+    expect(migasDeRuta('/admin/clientes')).toEqual([
       { texto: 'Inicio', ruta: RUTA_DEL_INICIO },
       { texto: 'Clientes', ruta: null },
     ])
   })
 
   it('la edición de un plan cuelga de «Planes», que lleva enlace', () => {
-    expect(migasDeRuta('/panel/planes/7')).toEqual([
+    expect(migasDeRuta('/admin/planes/7')).toEqual([
       { texto: 'Inicio', ruta: RUTA_DEL_INICIO },
-      { texto: 'Planes', ruta: '/panel/planes' },
+      { texto: 'Planes', ruta: '/admin/planes' },
       { texto: 'Editar plan', ruta: null },
     ])
   })
 
   it('«Filas de la tabla» cuelga de «Planes», como en la maqueta', () => {
-    expect(migasDeRuta('/panel/planes/filas')).toEqual([
+    expect(migasDeRuta('/admin/planes/filas')).toEqual([
       { texto: 'Inicio', ruta: RUTA_DEL_INICIO },
-      { texto: 'Planes', ruta: '/panel/planes' },
+      { texto: 'Planes', ruta: '/admin/planes' },
       { texto: 'Filas de la tabla', ruta: null },
     ])
   })
 
   it('las áreas y la edición de un área', () => {
-    expect(migasDeRuta('/panel/areas')).toEqual([
+    expect(migasDeRuta('/admin/areas')).toEqual([
       { texto: 'Inicio', ruta: RUTA_DEL_INICIO },
       { texto: 'Áreas de servicio', ruta: null },
     ])
-    expect(migasDeRuta('/panel/areas/3')).toEqual([
+    expect(migasDeRuta('/admin/areas/3')).toEqual([
       { texto: 'Inicio', ruta: RUTA_DEL_INICIO },
-      { texto: 'Áreas de servicio', ruta: '/panel/areas' },
+      { texto: 'Áreas de servicio', ruta: '/admin/areas' },
       { texto: 'Editar área', ruta: null },
     ])
   })
@@ -58,35 +58,35 @@ describe('migasDeRuta', () => {
   it('la edición y la creación de una sede cuelgan de «Sedes»', () => {
     const seccion = [
       { texto: 'Inicio', ruta: RUTA_DEL_INICIO },
-      { texto: 'Sedes', ruta: '/panel/sedes' },
+      { texto: 'Sedes', ruta: '/admin/sedes' },
     ]
-    expect(migasDeRuta('/panel/sedes/2')).toEqual([
+    expect(migasDeRuta('/admin/sedes/2')).toEqual([
       ...seccion,
       { texto: 'Editar sede', ruta: null },
     ])
-    expect(migasDeRuta('/panel/sedes/nueva')).toEqual([
+    expect(migasDeRuta('/admin/sedes/nueva')).toEqual([
       ...seccion,
       { texto: 'Nueva sede', ruta: null },
     ])
   })
 
   it('«Usuarios» cuelga del inicio y «Mi cuenta», que no está en el menú, también', () => {
-    expect(migasDeRuta('/panel/usuarios')).toEqual([
+    expect(migasDeRuta('/admin/usuarios')).toEqual([
       { texto: 'Inicio', ruta: RUTA_DEL_INICIO },
       { texto: 'Usuarios', ruta: null },
     ])
-    expect(migasDeRuta('/panel/cuenta')).toEqual([
+    expect(migasDeRuta('/admin/cuenta')).toEqual([
       { texto: 'Inicio', ruta: RUTA_DEL_INICIO },
       { texto: 'Mi cuenta', ruta: null },
     ])
   })
 
   it('«Datos del estudio» y «Menú del sitio» cuelgan del inicio', () => {
-    expect(migasDeRuta('/panel/datos-del-estudio')).toEqual([
+    expect(migasDeRuta('/admin/datos-del-estudio')).toEqual([
       { texto: 'Inicio', ruta: RUTA_DEL_INICIO },
       { texto: 'Datos del estudio', ruta: null },
     ])
-    expect(migasDeRuta('/panel/menu-del-sitio')).toEqual([
+    expect(migasDeRuta('/admin/menu-del-sitio')).toEqual([
       { texto: 'Inicio', ruta: RUTA_DEL_INICIO },
       { texto: 'Menú del sitio', ruta: null },
     ])
@@ -95,27 +95,27 @@ describe('migasDeRuta', () => {
   it('la edición, la nueva y «Categorías y etiquetas» cuelgan de «Publicaciones»', () => {
     const seccion = [
       { texto: 'Inicio', ruta: RUTA_DEL_INICIO },
-      { texto: 'Publicaciones', ruta: '/panel/publicaciones' },
+      { texto: 'Publicaciones', ruta: '/admin/publicaciones' },
     ]
-    expect(migasDeRuta('/panel/publicaciones')).toEqual([
+    expect(migasDeRuta('/admin/publicaciones')).toEqual([
       { texto: 'Inicio', ruta: RUTA_DEL_INICIO },
       { texto: 'Publicaciones', ruta: null },
     ])
-    expect(migasDeRuta('/panel/publicaciones/5')).toEqual([
+    expect(migasDeRuta('/admin/publicaciones/5')).toEqual([
       ...seccion,
       { texto: 'Editar publicación', ruta: null },
     ])
-    expect(migasDeRuta('/panel/publicaciones/nueva')).toEqual([
+    expect(migasDeRuta('/admin/publicaciones/nueva')).toEqual([
       ...seccion,
       { texto: 'Nueva publicación', ruta: null },
     ])
-    expect(migasDeRuta('/panel/publicaciones/categorias-y-etiquetas')).toEqual([
+    expect(migasDeRuta('/admin/publicaciones/categorias-y-etiquetas')).toEqual([
       ...seccion,
       { texto: 'Categorías y etiquetas', ruta: null },
     ])
   })
 
   it('una ruta que no es del menú se queda en «Inicio»', () => {
-    expect(migasDeRuta('/panel/planesx')).toEqual([{ texto: 'Inicio', ruta: null }])
+    expect(migasDeRuta('/admin/planesx')).toEqual([{ texto: 'Inicio', ruta: null }])
   })
 })

@@ -64,7 +64,7 @@ beforeEach(() => {
 describe('acciones de sedes sin sesión (S4.3)', () => {
   it.each(ACCIONES_QUE_ESCRIBEN)('%s lleva al ingreso y no escribe nada', async (_, accion) => {
     conSesion(null)
-    await expect(accion()).rejects.toThrow('REDIRECCION /panel/ingreso')
+    await expect(accion()).rejects.toThrow('REDIRECCION /admin/ingreso')
     expect(dobles.find).not.toHaveBeenCalled()
     nadaSeEscribio()
   })
@@ -73,7 +73,7 @@ describe('acciones de sedes sin sesión (S4.3)', () => {
     '%s tampoco escribe con una cuenta que no es del equipo',
     async (_, accion) => {
       conSesion({ id: 9, rol: 'otro' })
-      await expect(accion()).rejects.toThrow('REDIRECCION /panel/ingreso')
+      await expect(accion()).rejects.toThrow('REDIRECCION /admin/ingreso')
       nadaSeEscribio()
     },
   )
@@ -98,7 +98,7 @@ describe('cambiarVisibilidadDeLaSede', () => {
         user: EDITOR,
       }),
     )
-    expect(dobles.revalidatePath).toHaveBeenCalledWith('/panel', 'layout')
+    expect(dobles.revalidatePath).toHaveBeenCalledWith('/admin', 'layout')
   })
 
   it('un valor que no es sí o no, o un id inválido, no llega a Payload', async () => {
@@ -125,7 +125,7 @@ describe('ordenarLasSedes', () => {
       }),
     )
     expect(dobles.commitTransaction).toHaveBeenCalledWith('tx-1')
-    expect(dobles.revalidatePath).toHaveBeenCalledWith('/panel', 'layout')
+    expect(dobles.revalidatePath).toHaveBeenCalledWith('/admin', 'layout')
   })
 
   it('una lista que no coincide con las sedes guardadas no escribe nada', async () => {

@@ -49,7 +49,7 @@ beforeEach(() => {
 describe('sin sesión', () => {
   it('ninguna acción lee ni escribe: la guardia redirige antes de tocar Payload', async () => {
     conSesion(null)
-    await expect(eliminarLaImagen(3)).rejects.toThrow('REDIRECCION /panel/ingreso')
+    await expect(eliminarLaImagen(3)).rejects.toThrow('REDIRECCION /admin/ingreso')
     await expect(guardarElTextoAlternativo(3, { alt: 'x' })).rejects.toThrow('REDIRECCION')
     await expect(listarImagenesParaElegir('', 1)).rejects.toThrow('REDIRECCION')
     nadaSeEscribio()
@@ -90,7 +90,7 @@ describe('eliminarLaImagen', () => {
         user: ADMINISTRADOR,
       }),
     )
-    expect(dobles.revalidatePath).toHaveBeenCalledWith('/panel', 'layout')
+    expect(dobles.revalidatePath).toHaveBeenCalledWith('/admin', 'layout')
   })
 
   it('un id inválido no llega a Payload', async () => {
@@ -117,7 +117,7 @@ describe('guardarElTextoAlternativo', () => {
         user: EDITOR,
       }),
     )
-    expect(dobles.revalidatePath).toHaveBeenCalledWith('/panel', 'layout')
+    expect(dobles.revalidatePath).toHaveBeenCalledWith('/admin', 'layout')
   })
 
   it('un texto vacío o un formulario sin forma no llegan a Payload', async () => {

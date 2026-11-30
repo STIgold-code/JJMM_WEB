@@ -4,8 +4,8 @@ import { normalizarParaBuscar as normalizar } from './busqueda'
 import type { Aviso } from './respuesta-al-mensaje'
 import { RUTA_DEL_INICIO } from './rutas-del-panel'
 
-// Cuentas del panel. Solo el administrador las gestiona (`/panel/usuarios`); cada persona cambia su
-// nombre y su contraseña en «Mi cuenta» (`/panel/cuenta`). La colección no guarda el último
+// Cuentas del panel. Solo el administrador las gestiona (`/admin/usuarios`); cada persona cambia su
+// nombre y su contraseña en «Mi cuenta» (`/admin/cuenta`). La colección no guarda el último
 // ingreso, así que el listado no lo muestra.
 export const RUTA_DE_USUARIOS = `${RUTA_DEL_INICIO}/usuarios`
 export const RUTA_DE_MI_CUENTA = `${RUTA_DEL_INICIO}/cuenta`

@@ -18,13 +18,13 @@ describe('filasPendientes', () => {
     expect(filas.map((f) => f.clave)).toEqual(['mensaje-2', 'borrador-7', 'mensaje-1'])
   })
 
-  it('«Ver» de un mensaje lo abre en el panel lateral de /panel/mensajes', () => {
+  it('«Ver» de un mensaje lo abre en el panel lateral de /admin/mensajes', () => {
     const [mensajeNuevo] = filasPendientes([mensaje(5, '2026-11-27T10:00:00Z')], [])
     expect(mensajeNuevo).toMatchObject({
       titulo: 'Persona 5',
       detalle: 'Constitución',
       tipo: 'Mensaje de contacto',
-      href: '/panel/mensajes?mensaje=5',
+      href: '/admin/mensajes?mensaje=5',
       etiquetaDeAccion: 'Ver el mensaje de Persona 5',
     })
   })
@@ -38,7 +38,7 @@ describe('filasPendientes', () => {
       titulo: 'Cierre del año',
       detalle: 'Borrador sin publicar',
       tipo: 'Publicación',
-      href: '/panel/publicaciones/7',
+      href: '/admin/publicaciones/7',
       etiquetaDeAccion: 'Ver el borrador «Cierre del año»',
     })
   })

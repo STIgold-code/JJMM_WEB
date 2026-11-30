@@ -42,7 +42,7 @@ describe('guardarLosDatosDelEstudio sin sesión o sin ser administrador', () => 
   it('sin sesión lleva al ingreso y no lee ni escribe nada', async () => {
     conSesion(null)
     await expect(guardarLosDatosDelEstudio(FORMULARIO)).rejects.toThrow(
-      'REDIRECCION /panel/ingreso',
+      'REDIRECCION /admin/ingreso',
     )
     expect(dobles.findGlobal).not.toHaveBeenCalled()
     nadaSeEscribio()
@@ -80,7 +80,7 @@ describe('guardarLosDatosDelEstudio con el administrador', () => {
     })
     expect(llamada.data.contacto.celularWhatsApp).toBe('922 333 444')
     expect(llamada.data.redesSociales).toEqual(FORMULARIO.redes)
-    expect(dobles.revalidatePath).toHaveBeenCalledWith('/panel', 'layout')
+    expect(dobles.revalidatePath).toHaveBeenCalledWith('/admin', 'layout')
   })
 
   it('lo que el formulario no edita no se manda: ni el id, ni las fechas, ni campos del navegador', async () => {

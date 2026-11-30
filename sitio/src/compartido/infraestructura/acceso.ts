@@ -24,7 +24,7 @@ export const publicadoOEquipo = ({ req }: ArgumentosDeAcceso): boolean | Where =
   esDelEquipo(req.user) || { _status: { equals: 'published' } }
 
 // Contenido público: cualquiera lo lee; el equipo lo crea y edita; solo el administrador lo borra
-// (como en el panel propio). Así un editor tampoco borra desde el /admin ni desde la API.
+// (como en el panel propio). Así un editor tampoco borra desde el /motor ni desde la API.
 export const ACCESO_DE_CONTENIDO = {
   read: accesoPublico,
   create: soloEquipo,

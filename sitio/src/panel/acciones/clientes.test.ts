@@ -52,7 +52,7 @@ beforeEach(() => {
 describe('acciones de clientes sin sesión (S4.3)', () => {
   it.each(ACCIONES_QUE_ESCRIBEN)('%s lleva al ingreso y no escribe nada', async (_, accion) => {
     conSesion(null)
-    await expect(accion()).rejects.toThrow('REDIRECCION /panel/ingreso')
+    await expect(accion()).rejects.toThrow('REDIRECCION /admin/ingreso')
     expect(dobles.find).not.toHaveBeenCalled()
     nadaSeEscribio()
   })
@@ -61,7 +61,7 @@ describe('acciones de clientes sin sesión (S4.3)', () => {
     '%s tampoco escribe con una cuenta ajena al equipo',
     async (_, accion) => {
       conSesion({ id: 9, rol: 'otro' })
-      await expect(accion()).rejects.toThrow('REDIRECCION /panel/ingreso')
+      await expect(accion()).rejects.toThrow('REDIRECCION /admin/ingreso')
       nadaSeEscribio()
     },
   )
@@ -80,7 +80,7 @@ describe('interruptor y orden', () => {
         user: EDITOR,
       }),
     )
-    expect(dobles.revalidatePath).toHaveBeenCalledWith('/panel', 'layout')
+    expect(dobles.revalidatePath).toHaveBeenCalledWith('/admin', 'layout')
   })
 
   it('un valor que no es sí o no, o una lista que no coincide, no llegan a Payload', async () => {

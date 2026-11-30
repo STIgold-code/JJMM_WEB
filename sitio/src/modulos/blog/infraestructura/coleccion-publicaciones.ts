@@ -32,7 +32,7 @@ export const coleccionPublicaciones: CollectionConfig = {
     delete: soloAdministradores,
   },
   versions: { drafts: true, maxPerDoc: 20 },
-  // El contenido cumple la regla del editor del panel, también en borradores y desde el /admin.
+  // El contenido cumple la regla del editor del panel, también en borradores y desde el /motor.
   hooks: { beforeChange: [revisarContenidoDePublicacion] },
   fields: [
     { name: 'titulo', label: 'Título', type: 'text', required: true },

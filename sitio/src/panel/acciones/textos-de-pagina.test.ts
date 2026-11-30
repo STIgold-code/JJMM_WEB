@@ -65,7 +65,7 @@ describe('guardarLosTextosDePagina sin sesión (S4.3)', () => {
     async (u) => {
       conSesion(u)
       await expect(guardarLosTextosDePagina(FORMULARIO)).rejects.toThrow(
-        'REDIRECCION /panel/ingreso',
+        'REDIRECCION /admin/ingreso',
       )
       expect(dobles.findGlobal).not.toHaveBeenCalled()
       nadaSeEscribio()
@@ -91,7 +91,7 @@ describe('guardarLosTextosDePagina', () => {
         seo: { titulo: null, descripcion: 'Fechas y documentos.', extraDelSeo: 'conservar' },
       },
     })
-    expect(dobles.revalidatePath).toHaveBeenCalledWith('/panel', 'layout')
+    expect(dobles.revalidatePath).toHaveBeenCalledWith('/admin', 'layout')
   })
 
   it('el blog escribe en su global y el administrador guarda igual que el editor', async () => {

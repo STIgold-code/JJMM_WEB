@@ -64,7 +64,7 @@ describe('eliminarElPlan', () => {
         user: ADMINISTRADOR,
       }),
     )
-    expect(dobles.revalidatePath).toHaveBeenCalledWith('/panel', 'layout')
+    expect(dobles.revalidatePath).toHaveBeenCalledWith('/admin', 'layout')
   })
 
   it('si la colección lo rechaza (403), avisa sin permiso en vez de romperse', async () => {
@@ -88,7 +88,7 @@ describe('crearElPlan', () => {
         user: EDITOR,
       }),
     )
-    expect(dobles.revalidatePath).toHaveBeenCalledWith('/panel', 'layout')
+    expect(dobles.revalidatePath).toHaveBeenCalledWith('/admin', 'layout')
   })
 
   it.each(['Plan S/ 99', '   '])('el nombre «%s» no llega a Payload', async (nombre) => {

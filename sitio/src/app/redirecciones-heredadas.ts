@@ -41,6 +41,7 @@ export const REDIRECCIONES_HEREDADAS: readonly Redireccion[] = [
   simple('/blog/category/:slug', '/blog/categoria/:slug'),
   simple('/blog/tag/:slug', '/blog/etiqueta/:slug'),
   simple('/guia_clientes.html', '/guia'),
-  // El acceso del equipo es el ingreso del panel propio; el /admin de Payload queda oculto.
-  simple('/login', '/panel/ingreso'),
+  // El acceso del equipo es el ingreso del panel propio (/admin). Quien guardó una de las
+  // redirecciones 301 anteriores de /login (a /admin o a /panel/ingreso) también llega ahí.
+  simple('/login', '/admin/ingreso'),
 ]

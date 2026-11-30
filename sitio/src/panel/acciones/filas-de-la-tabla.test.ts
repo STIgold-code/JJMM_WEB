@@ -51,14 +51,14 @@ beforeEach(() => {
 describe('guardarLasFilas sin sesión (S4.3)', () => {
   it('lleva al ingreso y no escribe nada', async () => {
     conSesion(null)
-    await expect(guardarLasFilas(SIN_BORRADO)).rejects.toThrow('REDIRECCION /panel/ingreso')
+    await expect(guardarLasFilas(SIN_BORRADO)).rejects.toThrow('REDIRECCION /admin/ingreso')
     expect(dobles.find).not.toHaveBeenCalled()
     nadaSeEscribio()
   })
 
   it('tampoco escribe con una cuenta ajena al equipo', async () => {
     conSesion({ id: 9, rol: 'otro' })
-    await expect(guardarLasFilas(SIN_BORRADO)).rejects.toThrow('REDIRECCION /panel/ingreso')
+    await expect(guardarLasFilas(SIN_BORRADO)).rejects.toThrow('REDIRECCION /admin/ingreso')
     nadaSeEscribio()
   })
 })
@@ -82,7 +82,7 @@ describe('guardarLasFilas', () => {
       expect.objectContaining({ data: { nombre: 'Libro Bancos mensual', orden: 1 }, ...permisos }),
     )
     expect(dobles.commitTransaction).toHaveBeenCalledWith('tx-1')
-    expect(dobles.revalidatePath).toHaveBeenCalledWith('/panel', 'layout')
+    expect(dobles.revalidatePath).toHaveBeenCalledWith('/admin', 'layout')
   })
 
   it('nunca crea celdas: una fila nueva es «No incluido» en todos los planes', async () => {

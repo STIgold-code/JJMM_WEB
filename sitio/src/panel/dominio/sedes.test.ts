@@ -13,8 +13,8 @@ import {
 } from './sedes'
 
 describe('rutas de sedes', () => {
-  it('la edición de una sede cuelga de /panel/sedes', () => {
-    expect(rutaDeLaSede(3)).toBe('/panel/sedes/3')
+  it('la edición de una sede cuelga de /admin/sedes', () => {
+    expect(rutaDeLaSede(3)).toBe('/admin/sedes/3')
   })
 })
 

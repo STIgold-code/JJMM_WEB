@@ -41,8 +41,9 @@ function NoEditable({ texto }: { texto: readonly string[] }) {
       <p className="flex items-start gap-2 rounded-md border border-pendiente-borde bg-pendiente-fondo px-3 py-2 text-sm text-pendiente">
         <Info aria-hidden="true" className="mt-0.5 size-4 flex-none" />
         Este contenido tiene algo que el editor del panel no admite (por ejemplo, un bloque creado
-        en el /admin). Se muestra sin editar y se conserva tal cual al guardar; por ahora solo el
-        desarrollador puede cambiarlo. Los demás datos de la publicación sí se pueden editar.
+        por el desarrollador). Se muestra sin editar y se conserva tal cual al guardar; por ahora
+        solo el desarrollador puede cambiarlo. Los demás datos de la publicación sí se pueden
+        editar.
       </p>
       <div
         role="group"

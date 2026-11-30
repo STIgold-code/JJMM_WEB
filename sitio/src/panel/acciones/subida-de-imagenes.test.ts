@@ -118,7 +118,7 @@ describe('atenderSubidaDeImagen: subida', () => {
       overrideAccess: false,
       user: ADMINISTRADOR,
     })
-    expect(dobles.revalidatePath).toHaveBeenCalledWith('/panel', 'layout')
+    expect(dobles.revalidatePath).toHaveBeenCalledWith('/admin', 'layout')
   })
 
   it('un 400 de Payload vuelve tipado junto al archivo, sin lanzar ni revalidar', async () => {

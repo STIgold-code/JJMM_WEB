@@ -27,7 +27,7 @@ export function instanteDelDia(dia: string): string {
   return `${dia}${MEDIODIA_DE_LIMA_EN_UTC}`
 }
 
-// Lo que guardó Payload (por el panel o por el /admin), leído como día de Lima, igual que el sitio.
+// Lo que guardó Payload (por el panel o por el /motor), leído como día de Lima, igual que el sitio.
 export function diaDelInstante(instante: string): string {
   return diaEnLima(new Date(instante))
 }

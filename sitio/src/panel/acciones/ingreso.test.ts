@@ -50,6 +50,6 @@ describe('ingresarAlPanel', () => {
     dobles.autenticar.mockResolvedValue('aceptado')
     await expect(
       ingresarAlPanel(ESTADO_INICIAL_DEL_INGRESO, formulario('a@jjmm.pe', 'clave')),
-    ).rejects.toThrow('REDIRECCION /panel')
+    ).rejects.toThrow('REDIRECCION /admin')
   })
 })

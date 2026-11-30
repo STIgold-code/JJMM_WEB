@@ -49,7 +49,7 @@ export const coleccionUsuarios: CollectionConfig = {
     },
   },
   access: {
-    // Quién entra al /admin de Payload, que es solo el respaldo técnico (`acceso-al-admin.ts`).
+    // Quién entra al /motor de Payload, que es solo el respaldo técnico (`acceso-al-admin.ts`).
     admin: accesoAlAdmin,
     read: administradorOElMismoUsuario,
     create: soloAdministradores,

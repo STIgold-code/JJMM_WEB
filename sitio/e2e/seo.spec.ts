@@ -10,6 +10,7 @@ test.describe('SEO', () => {
     expect(respuesta.status()).toBe(200)
     const texto = await respuesta.text()
     expect(texto).toContain('Disallow: /admin')
+    expect(texto).toContain('Disallow: /motor')
     expect(texto).toMatch(/Sitemap: https?:\/\/.+\/sitemap\.xml/)
   })
 

@@ -3,7 +3,7 @@ import type { Rol } from '@/compartido/dominio/roles'
 // Reglas que protegen el acceso al panel: sin un administrador nadie podría crear cuentas ni
 // cambiar el menú o los datos del estudio. El panel las aplica antes de escribir (con mensajes a
 // la medida) y la colección `usuarios` las vuelve a aplicar en sus hooks, que mandan para
-// cualquier camino: el panel, el /admin y la API.
+// cualquier camino: el panel, el /motor y la API.
 export const ERROR_ELIMINAR_TU_CUENTA = 'No puedes eliminar tu propia cuenta.'
 export const ERROR_ELIMINAR_AL_ULTIMO =
   'Es el único administrador del panel: no se puede eliminar. Nombra antes a otro administrador.'

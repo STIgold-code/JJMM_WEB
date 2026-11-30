@@ -7,7 +7,7 @@ import prettier from 'eslint-config-prettier/flat'
 const ARCHIVOS_GENERADOS = [
   'src/payload-types.ts',
   'src/payload-generated-schema.ts',
-  'src/app/(payload)/admin/importMap.js',
+  'src/app/(payload)/motor/importMap.js',
   // Migraciones que escribe `payload migrate:create`.
   'src/migrations/**',
 ]

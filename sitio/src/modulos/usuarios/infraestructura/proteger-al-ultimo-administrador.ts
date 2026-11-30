@@ -14,19 +14,19 @@ import {
 import { bloquearCambiosDeAdministradores } from './bloqueo-de-administradores-payload'
 
 // Hooks de `usuarios`: el último administrador no se elimina ni pasa a editor, lo pida quien lo
-// pida y por donde lo pida (panel, /admin, API REST o GraphQL). Todo corre en la petición de la
+// pida y por donde lo pida (panel, /motor, API REST o GraphQL). Todo corre en la petición de la
 // operación (`req`), así cuenta dentro de su transacción y, si rechaza, nada se escribe.
 //
 // Simultaneidad:
 // - Entre peticiones: el candado de `bloquearCambiosDeAdministradores` las hace una tras otra.
-// - Dentro de una misma petición (borrado masivo del /admin, que Payload hace en paralelo con
+// - Dentro de una misma petición (borrado masivo del /motor, que Payload hace en paralelo con
 //   una sola transacción): cada cuenta se anota en `context` antes de contar, y cada conteo
 //   descuenta las anotadas. Así dos borrados en paralelo nunca se aprueban viéndose uno al otro;
 //   a lo sumo se rechazan los dos y hay que repetir uno.
 const SLUG = 'usuarios'
 const CLAVE_DE_CONTEXTO = 'usuariosQueDejanDeSerAdministradores'
 
-// Error 400 con la forma de un `ValidationError` (`data.errors` con su campo), así el /admin lo
+// Error 400 con la forma de un `ValidationError` (`data.errors` con su campo), así el /motor lo
 // muestra en el rol y el panel lo traduce con su propio texto, pero con el mensaje en español.
 export class UltimoAdministradorError extends APIError {
   constructor(mensaje: string) {

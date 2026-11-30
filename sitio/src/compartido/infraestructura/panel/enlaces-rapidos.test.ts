@@ -10,7 +10,7 @@ const EQUIPO: SanitizedPermissions = {
 }
 
 describe('armarEnlacesRapidos', () => {
-  const enlaces = armarEnlacesRapidos('/admin', EQUIPO)
+  const enlaces = armarEnlacesRapidos('/motor', EQUIPO)
   const hrefDe = (clave: string) => enlaces.find((enlace) => enlace.clave === clave)?.href
 
   it('lleva a lo que más se hace, en este orden', () => {
@@ -18,19 +18,19 @@ describe('armarEnlacesRapidos', () => {
   })
 
   it('arma las rutas del panel con los slugs reales', () => {
-    expect(hrefDe('publicacion')).toBe('/admin/collections/publicaciones/create')
-    expect(hrefDe('aviso')).toBe('/admin/collections/avisos-para-clientes/create')
-    expect(hrefDe('inicio')).toBe('/admin/globals/pagina-de-inicio')
-    expect(hrefDe('imagen')).toBe('/admin/collections/medios/create')
+    expect(hrefDe('publicacion')).toBe('/motor/collections/publicaciones/create')
+    expect(hrefDe('aviso')).toBe('/motor/collections/avisos-para-clientes/create')
+    expect(hrefDe('inicio')).toBe('/motor/globals/pagina-de-inicio')
+    expect(hrefDe('imagen')).toBe('/motor/collections/medios/create')
   })
 
   it('cada acceso tiene un ícono', () => {
     expect(enlaces.every(({ icono }) => icono.length > 0)).toBe(true)
   })
 
-  it('respeta una ruta del panel distinta de /admin', () => {
-    expect(armarEnlacesRapidos('/panel', EQUIPO)[0]?.href).toBe(
-      '/panel/collections/publicaciones/create',
+  it('respeta una ruta del panel distinta de /motor', () => {
+    expect(armarEnlacesRapidos('/otra', EQUIPO)[0]?.href).toBe(
+      '/otra/collections/publicaciones/create',
     )
   })
 
@@ -39,6 +39,6 @@ describe('armarEnlacesRapidos', () => {
       collections: { publicaciones: { read: true, fields: {} } },
       globals: { 'pagina-de-inicio': { read: true, fields: {} } },
     }
-    expect(armarEnlacesRapidos('/admin', soloLectura)).toEqual([])
+    expect(armarEnlacesRapidos('/motor', soloLectura)).toEqual([])
   })
 })

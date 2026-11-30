@@ -68,7 +68,7 @@ describe('eliminarLaSede', () => {
         user: ADMINISTRADOR,
       }),
     )
-    expect(dobles.revalidatePath).toHaveBeenCalledWith('/panel', 'layout')
+    expect(dobles.revalidatePath).toHaveBeenCalledWith('/admin', 'layout')
   })
 
   it('si la colección lo rechaza (403), avisa sin permiso en vez de romperse', async () => {
@@ -98,7 +98,7 @@ describe('crearLaSede', () => {
         user: EDITOR,
       }),
     )
-    expect(dobles.revalidatePath).toHaveBeenCalledWith('/panel', 'layout')
+    expect(dobles.revalidatePath).toHaveBeenCalledWith('/admin', 'layout')
   })
 
   it('un formulario incompleto no llega a Payload', async () => {

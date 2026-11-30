@@ -19,7 +19,7 @@ El código del sitio anterior (vistas Blade de Laravel) ya no está en este repo
 
 ```bash
 pnpm -C sitio install
-pnpm -C sitio dev        # requiere PostgreSQL; sitio en /, panel en /panel (/admin: respaldo técnico)
+pnpm -C sitio dev        # requiere PostgreSQL; sitio en /, panel en /admin (/motor: respaldo técnico)
 pnpm -C sitio test
 pnpm -C sitio lint
 ```

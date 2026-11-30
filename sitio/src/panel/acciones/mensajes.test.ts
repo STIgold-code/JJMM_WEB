@@ -63,7 +63,7 @@ beforeEach(() => {
 describe('acciones de mensajes sin sesión (S4.3)', () => {
   it.each(ACCIONES_QUE_ESCRIBEN)('%s lleva al ingreso y no escribe nada', async (_, accion) => {
     conSesion(null)
-    await expect(accion()).rejects.toThrow('REDIRECCION /panel/ingreso')
+    await expect(accion()).rejects.toThrow('REDIRECCION /admin/ingreso')
     expect(dobles.update).not.toHaveBeenCalled()
     expect(dobles.delete).not.toHaveBeenCalled()
     expect(dobles.revalidatePath).not.toHaveBeenCalled()
@@ -73,7 +73,7 @@ describe('acciones de mensajes sin sesión (S4.3)', () => {
     '%s tampoco escribe con una cuenta que no es del equipo',
     async (_, accion) => {
       conSesion({ id: 9, rol: 'otro' })
-      await expect(accion()).rejects.toThrow('REDIRECCION /panel/ingreso')
+      await expect(accion()).rejects.toThrow('REDIRECCION /admin/ingreso')
       expect(dobles.update).not.toHaveBeenCalled()
       expect(dobles.delete).not.toHaveBeenCalled()
     },
@@ -94,7 +94,7 @@ describe('cambiarEstadoDelMensaje', () => {
         user: EDITOR,
       }),
     )
-    expect(dobles.revalidatePath).toHaveBeenCalledWith('/panel', 'layout')
+    expect(dobles.revalidatePath).toHaveBeenCalledWith('/admin', 'layout')
   })
 
   it('un estado que no existe no llega a Payload', async () => {
@@ -119,7 +119,7 @@ describe('eliminarElMensaje', () => {
     expect(dobles.delete).toHaveBeenCalledWith(
       expect.objectContaining({ id: 5, overrideAccess: false, user: ADMINISTRADOR }),
     )
-    expect(dobles.revalidatePath).toHaveBeenCalledWith('/panel', 'layout')
+    expect(dobles.revalidatePath).toHaveBeenCalledWith('/admin', 'layout')
   })
 
   it('si la colección lo rechaza (403), avisa sin permiso en vez de romperse', async () => {
@@ -146,7 +146,7 @@ describe('guardarContactoDelMensaje', () => {
         user: EDITOR,
       }),
     )
-    expect(dobles.revalidatePath).toHaveBeenCalledWith('/panel', 'layout')
+    expect(dobles.revalidatePath).toHaveBeenCalledWith('/admin', 'layout')
   })
 
   it('con un teléfono fijo no escribe y devuelve el error del campo', async () => {

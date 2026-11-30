@@ -76,7 +76,7 @@ describe('revalidación conectada en contenido.ts', () => {
   )
 })
 
-// Como en el panel propio: solo el administrador borra. Vale para el /admin y la API.
+// Como en el panel propio: solo el administrador borra. Vale para el /motor y la API.
 type AccesoDePrueba = (argumentos: { req: { user: Record<string, unknown> | null } }) => unknown
 
 describe('borrados', () => {

@@ -46,7 +46,7 @@ function usosDeLaSeccion(seccion: Seccion): UsoDeImagen[] {
     return uso(seccion.imagenDeLaRueda, 'inicio', 'Sección «Nuestros servicios»')
   if (seccion.blockType === 'contacto')
     return uso(seccion.canales?.fotoDelMapa, 'inicio', 'Foto del mapa de «Contáctanos»')
-  // El panel no deja insertar imágenes en la presentación, pero el editor del /admin sí.
+  // El panel no deja insertar imágenes en la presentación, pero el editor del /motor sí.
   if (seccion.blockType === 'quienes-somos')
     return idsEnTextoEnriquecido(seccion.presentacion).flatMap((medio) =>
       uso(medio, 'inicio', 'Dentro de la presentación de «Quiénes somos»'),

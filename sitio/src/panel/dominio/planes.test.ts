@@ -17,7 +17,7 @@ const inclusion = (
 
 describe('planes del panel', () => {
   it('la ruta de edición lleva el id del plan', () => {
-    expect(rutaDelPlan(7)).toBe('/panel/planes/7')
+    expect(rutaDelPlan(7)).toBe('/admin/planes/7')
   })
 
   it('cuenta como incluido lo que el sitio muestra como incluido', () => {

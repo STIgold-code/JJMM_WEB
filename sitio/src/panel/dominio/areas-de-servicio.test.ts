@@ -32,7 +32,7 @@ const AREA: AreaDelPanel = {
 
 describe('áreas de servicio', () => {
   it('cada área se edita en su página', () => {
-    expect(rutaDelArea(3)).toBe('/panel/areas/3')
+    expect(rutaDelArea(3)).toBe('/admin/areas/3')
   })
 
   it('el dato secundario dice su pestaña y cuántos puntos tiene', () => {

@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 import type { ParteDeLaGuia } from '../../dominio/guia-de-clientes'
 
 interface Props {
-  // También es el ancla de la parte (`/panel/guia#avisos`).
+  // También es el ancla de la parte (`/admin/guia#avisos`).
   parte: ParteDeLaGuia
   titulo: string
   descripcion?: string

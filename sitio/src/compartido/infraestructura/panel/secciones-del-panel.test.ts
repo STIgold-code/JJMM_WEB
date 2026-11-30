@@ -30,7 +30,7 @@ const EDITOR: SanitizedPermissions = {
 }
 
 const clavesDe = (permisos: SanitizedPermissions) =>
-  armarSecciones({ entidades: ENTIDADES, permisos, rutaDelPanel: '/admin', conteos: {} }).flatMap(
+  armarSecciones({ entidades: ENTIDADES, permisos, rutaDelPanel: '/motor', conteos: {} }).flatMap(
     ({ entradas }) => entradas.map(({ clave }) => clave),
   )
 
@@ -48,7 +48,7 @@ describe('armarSecciones', () => {
     const secciones = armarSecciones({
       entidades: ENTIDADES,
       permisos: ADMINISTRADOR,
-      rutaDelPanel: '/admin',
+      rutaDelPanel: '/motor',
       conteos: {},
     })
     expect(secciones.map(({ grupo }) => grupo)).toEqual([...ORDEN_DE_GRUPOS])
@@ -71,7 +71,7 @@ describe('armarSecciones', () => {
     const secciones = armarSecciones({
       entidades: ENTIDADES,
       permisos: EDITOR,
-      rutaDelPanel: '/admin',
+      rutaDelPanel: '/motor',
       conteos: {},
     })
     expect(secciones.map(({ grupo }) => grupo)).not.toContain('Administración')
@@ -81,17 +81,17 @@ describe('armarSecciones', () => {
     const entradas = armarSecciones({
       entidades: ENTIDADES,
       permisos: ADMINISTRADOR,
-      rutaDelPanel: '/admin',
+      rutaDelPanel: '/motor',
       conteos: { sedes: 2 },
     }).flatMap(({ entradas }) => entradas)
     const sedes = entradas.find(({ clave }) => clave === 'coleccion:sedes')
     const inicio = entradas.find(({ clave }) => clave === 'global:pagina-de-inicio')
     expect(sedes).toMatchObject({
-      href: '/admin/collections/sedes',
+      href: '/motor/collections/sedes',
       descripcion: 'Oficinas del estudio.',
       cantidad: 2,
       icono: 'ubicacion',
     })
-    expect(inicio).toMatchObject({ href: '/admin/globals/pagina-de-inicio', cantidad: null })
+    expect(inicio).toMatchObject({ href: '/motor/globals/pagina-de-inicio', cantidad: null })
   })
 })

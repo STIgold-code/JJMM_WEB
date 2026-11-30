@@ -15,7 +15,7 @@ describe('ErrorDelPanel', () => {
     const html = dibujar()
     expect(html).toContain('No pudimos mostrar esta pantalla')
     expect(html).toMatch(/<button[^>]*>.*Reintentar/)
-    expect(html).toMatch(/href="\/panel"/)
+    expect(html).toMatch(/href="\/admin"/)
   })
 
   it('no muestra el mensaje ni la traza del error', () => {
