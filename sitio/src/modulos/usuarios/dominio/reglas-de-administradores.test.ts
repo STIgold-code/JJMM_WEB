@@ -6,6 +6,8 @@ import {
   ERROR_ELIMINAR_TU_CUENTA,
   motivoParaNoCambiarElRol,
   motivoParaNoEliminar,
+  motivoParaQuitarAlUltimo,
+  quitaUnAdministrador,
 } from './reglas-de-administradores'
 
 const UN_ADMINISTRADOR = [
@@ -59,5 +61,61 @@ describe('motivoParaNoCambiarElRol', () => {
     ]
     for (const cambio of cambios)
       expect(motivoParaNoCambiarElRol(UN_ADMINISTRADOR, { ...cambio, actor: 1 })).toBeNull()
+  })
+})
+
+describe('motivoParaQuitarAlUltimo (la regla de la colección)', () => {
+  it('el último administrador no se elimina', () => {
+    expect(
+      motivoParaQuitarAlUltimo({
+        rolAntes: 'administrador',
+        rolDespues: null,
+        otrosAdministradores: 0,
+      }),
+    ).toBe(ERROR_ELIMINAR_AL_ULTIMO)
+  })
+
+  it('el último administrador no pasa a editor', () => {
+    expect(
+      motivoParaQuitarAlUltimo({
+        rolAntes: 'administrador',
+        rolDespues: 'editor',
+        otrosAdministradores: 0,
+      }),
+    ).toBe(ERROR_DEGRADAR_AL_ULTIMO)
+  })
+
+  it('con otro administrador, sí se elimina o pasa a editor', () => {
+    for (const rolDespues of [null, 'editor'])
+      expect(
+        motivoParaQuitarAlUltimo({
+          rolAntes: 'administrador',
+          rolDespues,
+          otrosAdministradores: 1,
+        }),
+      ).toBeNull()
+  })
+
+  it('un editor, un rol que no cambia o que sigue siendo administrador no tienen motivo', () => {
+    const casos = [
+      { rolAntes: 'editor', rolDespues: null },
+      { rolAntes: 'editor', rolDespues: 'administrador' },
+      { rolAntes: 'administrador', rolDespues: undefined },
+      { rolAntes: 'administrador', rolDespues: 'administrador' },
+    ]
+    for (const caso of casos)
+      expect(motivoParaQuitarAlUltimo({ ...caso, otrosAdministradores: 0 })).toBeNull()
+  })
+})
+
+describe('quitaUnAdministrador', () => {
+  it('solo cuando un administrador se elimina o deja de serlo', () => {
+    expect(quitaUnAdministrador({ rolAntes: 'administrador', rolDespues: null })).toBe(true)
+    expect(quitaUnAdministrador({ rolAntes: 'administrador', rolDespues: 'editor' })).toBe(true)
+    expect(quitaUnAdministrador({ rolAntes: 'administrador', rolDespues: undefined })).toBe(false)
+    expect(quitaUnAdministrador({ rolAntes: 'administrador', rolDespues: 'administrador' })).toBe(
+      false,
+    )
+    expect(quitaUnAdministrador({ rolAntes: 'editor', rolDespues: null })).toBe(false)
   })
 })

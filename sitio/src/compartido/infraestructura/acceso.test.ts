@@ -31,10 +31,13 @@ describe('control de acceso', () => {
     expect(soloAdministradores(con(null))).toBe(false)
   })
 
-  it('ACCESO_DE_CONTENIDO deja leer a todos y escribir solo al equipo', () => {
+  it('ACCESO_DE_CONTENIDO deja leer a todos, escribir al equipo y borrar al administrador', () => {
     expect(ACCESO_DE_CONTENIDO.read()).toBe(true)
     expect(ACCESO_DE_CONTENIDO.update(con(EDITOR))).toBe(true)
+    expect(ACCESO_DE_CONTENIDO.create(con(EDITOR))).toBe(true)
     expect(ACCESO_DE_CONTENIDO.create(con(null))).toBe(false)
+    expect(ACCESO_DE_CONTENIDO.delete(con(ADMINISTRADOR))).toBe(true)
+    expect(ACCESO_DE_CONTENIDO.delete(con(EDITOR))).toBe(false)
     expect(ACCESO_DE_CONTENIDO.delete(con(null))).toBe(false)
   })
 

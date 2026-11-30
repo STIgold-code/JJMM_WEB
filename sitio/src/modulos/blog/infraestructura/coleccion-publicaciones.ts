@@ -1,8 +1,14 @@
 import type { CollectionConfig } from 'payload'
 
-import { publicadoOEquipo, soloEquipo } from '@/compartido/infraestructura/acceso'
+import {
+  publicadoOEquipo,
+  soloAdministradores,
+  soloEquipo,
+} from '@/compartido/infraestructura/acceso'
 import { campoSeo, campoSlug } from '@/compartido/infraestructura/campos/campos-comunes'
 import { GRUPOS_DEL_PANEL } from '@/compartido/infraestructura/panel/grupos-del-panel'
+
+import { revisarContenidoDePublicacion } from './revisar-contenido-de-publicacion'
 
 // Artículos del blog. Usan borradores de Payload: el público solo lee lo publicado.
 // No hay comentarios (decisión L10).
@@ -22,9 +28,12 @@ export const coleccionPublicaciones: CollectionConfig = {
     read: publicadoOEquipo,
     create: soloEquipo,
     update: soloEquipo,
-    delete: soloEquipo,
+    // Como en el panel propio: un editor guarda y publica, solo el administrador elimina.
+    delete: soloAdministradores,
   },
   versions: { drafts: true, maxPerDoc: 20 },
+  // El contenido cumple la regla del editor del panel, también en borradores y desde el /admin.
+  hooks: { beforeChange: [revisarContenidoDePublicacion] },
   fields: [
     { name: 'titulo', label: 'Título', type: 'text', required: true },
     campoSlug('titulo'),

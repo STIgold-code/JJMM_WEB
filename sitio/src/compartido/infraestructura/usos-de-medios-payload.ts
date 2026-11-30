@@ -1,13 +1,21 @@
-import type { Payload, TypedUser } from 'payload'
+import type { Payload, PayloadRequest, TypedUser } from 'payload'
 
 import type { ConfiguracionDelSitio, Navegacion, PaginaDeInicio } from '@/payload-types'
 
-import type { LugarDeUso } from '../dominio/imagenes'
-import { idsEnTextoEnriquecido, type UsoDeImagen } from '../dominio/usos-de-imagenes'
+import { idsEnTextoEnriquecido, type LugarDeUso, type UsoDeImagen } from '../dominio/usos-de-medios'
 
+// Inventario de todo lo que apunta a una imagen de `medios`. Lo usan la biblioteca del panel (con
+// los permisos de la sesión) y el hook `impedirBorrarImagenEnUso` (sin restricciones de acceso y
+// dentro de la transacción del borrado, con su `req`). Un campo de upload nuevo que apunte a
+// `medios` se agrega aquí.
 export interface ContextoDeLectura {
   payload: Payload
-  permisos: { overrideAccess: false; user: TypedUser; depth: 0 }
+  permisos: {
+    overrideAccess: boolean
+    user?: TypedUser
+    depth: 0
+    req?: Partial<PayloadRequest>
+  }
 }
 
 type Relacion = number | { id: number } | null | undefined
@@ -38,6 +46,11 @@ function usosDeLaSeccion(seccion: Seccion): UsoDeImagen[] {
     return uso(seccion.imagenDeLaRueda, 'inicio', 'Sección «Nuestros servicios»')
   if (seccion.blockType === 'contacto')
     return uso(seccion.canales?.fotoDelMapa, 'inicio', 'Foto del mapa de «Contáctanos»')
+  // El panel no deja insertar imágenes en la presentación, pero el editor del /admin sí.
+  if (seccion.blockType === 'quienes-somos')
+    return idsEnTextoEnriquecido(seccion.presentacion).flatMap((medio) =>
+      uso(medio, 'inicio', 'Dentro de la presentación de «Quiénes somos»'),
+    )
   return []
 }
 
@@ -98,7 +111,7 @@ async function usosDelBlog({ payload, permisos }: ContextoDeLectura) {
   )
 }
 
-// Todo lo que hoy apunta a una imagen de `medios`, con los permisos de quien entra.
+// Todo lo que hoy apunta a una imagen de `medios`, con los permisos del contexto.
 export async function leerUsosDeImagenes(contexto: ContextoDeLectura): Promise<UsoDeImagen[]> {
   const partes = await Promise.all([
     usosDeLosGlobales(contexto),

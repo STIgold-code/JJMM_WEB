@@ -19,6 +19,7 @@ const COMPONENTES = {
   cabeceraDelMenu: `${PANEL}/menu-lateral#CabeceraDelMenuLateral`,
   pieDelMenu: `${VISTA}/enlace-al-sitio#EnlaceAlSitio`,
   encabezadoDeIngreso: `${VISTA}/encabezado-de-ingreso#EncabezadoDeIngreso`,
+  sinAutorizacion: `${PANEL}/redirigir-al-panel#RedirigirAlPanel`,
 } as const
 
 // Todo el panel en español para todos, sin selector de idioma.
@@ -39,7 +40,12 @@ export const ADMIN_DEL_PANEL: NonNullable<Config['admin']> = {
     beforeNavLinks: [COMPONENTES.cabeceraDelMenu],
     afterNavLinks: [COMPONENTES.pieDelMenu],
     beforeLogin: [COMPONENTES.encabezadoDeIngreso],
-    views: { dashboard: { Component: COMPONENTES.inicio } },
+    views: {
+      dashboard: { Component: COMPONENTES.inicio },
+      // Una cuenta del equipo sin acceso técnico (`access.admin` de `usuarios`) que abre el
+      // /admin no ve la pantalla «sin autorización» de Payload: vuelve a su panel.
+      unauthorized: { Component: COMPONENTES.sinAutorizacion },
+    },
   },
   meta: {
     titleSuffix: ' · Panel JJMM',

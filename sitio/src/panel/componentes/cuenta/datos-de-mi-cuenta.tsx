@@ -50,7 +50,8 @@ interface PropsDeCampos extends Props {
   alCambiar: (nombre: string) => void
 }
 
-// El correo y el rol son de solo lectura: los cambia el administrador.
+// El correo y el rol son de solo lectura aquí: el correo se cambia en «Cambiar correo» (con la
+// contraseña actual) y el rol lo cambia el administrador.
 function Campos({ nombre, correo, rol, error, alCambiar }: PropsDeCampos) {
   return (
     <div className="grid gap-4 px-5 py-5 sm:grid-cols-2">
@@ -68,7 +69,7 @@ function Campos({ nombre, correo, rol, error, alCambiar }: PropsDeCampos) {
         type="email"
         value={correo}
         readOnly
-        ayuda="Para cambiarlo, pídelo al administrador."
+        ayuda="Para cambiarlo, usa «Cambiar correo»."
       />
       <div className="grid content-start gap-[0.4rem]">
         <span className="text-sm font-semibold">Rol</span>

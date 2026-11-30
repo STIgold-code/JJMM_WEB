@@ -6,7 +6,8 @@ import { puedeEliminarImagenes } from '../dominio/imagenes'
 import type { ImagenElegida } from '../dominio/selector-de-imagen'
 import type { SubidaValidada } from '../dominio/subida-de-imagenes'
 import { validarTextoAlternativo } from '../dominio/subida-de-imagenes'
-import type { UsoDeImagen } from '../dominio/usos-de-imagenes'
+import { errorDeImagenEnUso, type UsoDeImagen } from '@/compartido/dominio/usos-de-medios'
+
 import { ERROR_SIN_PERMISO, type ResultadoDelRepositorio } from './gestionar-mensajes'
 import {
   type EstadoDelGuardado,
@@ -40,13 +41,7 @@ export const TEXTOS_DE_RECHAZO_DE_IMAGENES: TextosDeRechazo = {
   invalido: ERROR_DE_DATOS_DE_IMAGEN,
 }
 
-// Borrar una imagen en uso dejaría vacío un campo (a veces obligatorio) y rompería el sitio: la
-// base pone esa referencia en nulo sin avisar. Primero hay que reemplazarla donde se usa.
-export function errorDeImagenEnUso(usos: readonly UsoDeImagen[]): string {
-  const lugares = usos.map((uso) => uso.texto).join('; ')
-  const cuantos = usos.length === 1 ? 'un lugar' : `${usos.length} lugares`
-  return `No se puede eliminar: la imagen se usa en ${cuantos} (${lugares}). Reemplázala allí primero.`
-}
+export { errorDeImagenEnUso }
 
 export interface ErroresDeImagen {
   alt?: string
@@ -54,6 +49,20 @@ export interface ErroresDeImagen {
 }
 
 const fallo = (error: string): ResultadoDeAccionRapida => ({ ok: false, error })
+
+// La colección también rechaza (400) borrar una imagen en uso: si alguien la puso en uso entre la
+// comprobación del panel y el borrado, se vuelve a leer dónde se usa para decirlo.
+async function textoDelBorradoRechazado(
+  repositorio: RepositorioDeEscrituraDeImagenes,
+  id: number,
+  rechazo: RechazoDelRepositorio,
+): Promise<string> {
+  if (rechazo.estado === 'invalido') {
+    const usos = await repositorio.usosDe(id)
+    if (usos.length > 0) return errorDeImagenEnUso(usos)
+  }
+  return textoDelRechazo(rechazo, TEXTOS_DE_RECHAZO_DE_IMAGENES)
+}
 
 // El rol sale de la sesión del servidor, nunca del navegador.
 export async function eliminarImagen(
@@ -67,7 +76,7 @@ export async function eliminarImagen(
   if (usos.length > 0) return fallo(errorDeImagenEnUso(usos))
   const escritura = await repositorio.eliminar(id)
   if (escritura.estado !== 'hecho')
-    return fallo(textoDelRechazo(escritura, TEXTOS_DE_RECHAZO_DE_IMAGENES))
+    return fallo(await textoDelBorradoRechazado(repositorio, id, escritura))
   return {
     ok: true,
     aviso: { titulo: 'Imagen eliminada', detalle: `Se borró «${escritura.nombre}».` },

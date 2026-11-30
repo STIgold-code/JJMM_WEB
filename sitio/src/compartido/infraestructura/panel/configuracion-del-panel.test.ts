@@ -117,6 +117,12 @@ describe('panel: idioma y marca', () => {
   )
 })
 
+describe('panel: respaldo técnico', () => {
+  it('quien tiene sesión pero no acceso técnico no ve la pantalla «sin autorización» de Payload', () => {
+    expect(ADMIN_DEL_PANEL.components?.views?.unauthorized?.Component).toMatch(/#RedirigirAlPanel$/)
+  })
+})
+
 describe('panel: lo que no necesita el equipo', () => {
   it.each([...COLECCIONES, ...GLOBALES].map((entidad) => [entidad.slug, entidad] as const))(
     '%s no muestra la pestaña API',
@@ -139,6 +145,7 @@ function componentesDelPanel(): [string, unknown][] {
     ['Logo', graphics.Logo],
     ['Icon', graphics.Icon],
     ['views.dashboard', views.dashboard?.Component],
+    ['views.unauthorized', views.unauthorized?.Component],
     ['providers', componentes.providers?.[0]],
     ['beforeNavLinks', componentes.beforeNavLinks?.[0]],
     ['afterNavLinks', componentes.afterNavLinks?.[0]],

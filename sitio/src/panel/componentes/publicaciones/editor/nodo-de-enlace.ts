@@ -10,7 +10,7 @@ import {
   type Spread,
 } from 'lexical'
 
-import { abreEnPestanaNueva, tipoDeEnlace } from '../../../dominio/enlaces-del-contenido'
+import { abreEnPestanaNueva, tipoDeEnlace } from '@/modulos/blog/dominio/enlaces-del-contenido'
 
 // Enlace del contenido con la forma exacta del nodo `link` de Payload (versión 3: `fields` con
 // `linkType: 'custom'`, `url` y `newTab`, más un `id`), que es lo que valida Payload y lo que dibuja

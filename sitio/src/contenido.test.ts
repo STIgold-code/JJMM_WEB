@@ -75,3 +75,22 @@ describe('revalidación conectada en contenido.ts', () => {
     },
   )
 })
+
+// Como en el panel propio: solo el administrador borra. Vale para el /admin y la API.
+type AccesoDePrueba = (argumentos: { req: { user: Record<string, unknown> | null } }) => unknown
+
+describe('borrados', () => {
+  const EDITOR = { id: 2, rol: 'editor' }
+  const ADMINISTRADOR = { id: 1, rol: 'administrador' }
+
+  it.each(COLECCIONES.map((coleccion) => [coleccion.slug, coleccion] as const))(
+    'en %s solo borra el administrador',
+    (_slug, coleccion) => {
+      const borrar = coleccion.access?.delete as AccesoDePrueba | undefined
+      expect(borrar).toBeTypeOf('function')
+      expect(borrar?.({ req: { user: EDITOR } })).toBe(false)
+      expect(borrar?.({ req: { user: null } })).toBe(false)
+      expect(borrar?.({ req: { user: ADMINISTRADOR } })).toBe(true)
+    },
+  )
+})

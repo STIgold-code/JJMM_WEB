@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
 
-import { contenidoVacio } from './contenido-de-publicacion'
+import { contenidoVacio } from '@/modulos/blog/dominio/contenido-de-publicacion'
 import { ERROR_CONTENIDO_NO_SOPORTADO } from './envio-de-publicacion'
 import { ERROR_DE_FORMULARIO } from './formularios'
-import { CONTENIDO_COMPLETO, raiz } from './prueba/contenido-de-ejemplo'
+import { CONTENIDO_COMPLETO, raiz } from '@/modulos/blog/dominio/prueba/contenido-de-ejemplo'
 import { validarPublicacion } from './validacion-de-publicacion'
 
 const ENVIO = {

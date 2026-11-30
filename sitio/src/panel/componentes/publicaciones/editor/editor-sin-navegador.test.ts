@@ -3,8 +3,8 @@ import { $createHeadingNode } from '@lexical/rich-text'
 import { $createParagraphNode, $createTabNode, $createTextNode, $getRoot } from 'lexical'
 import { describe, expect, it } from 'vitest'
 
-import { revisarContenido } from '../../../dominio/contenido-de-publicacion'
-import { CONTENIDO_COMPLETO } from '../../../dominio/prueba/contenido-de-ejemplo'
+import { revisarContenido } from '@/modulos/blog/dominio/contenido-de-publicacion'
+import { CONTENIDO_COMPLETO } from '@/modulos/blog/dominio/prueba/contenido-de-ejemplo'
 import {
   contenidoDelEditor,
   crearEditorDePrueba,

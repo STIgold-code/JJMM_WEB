@@ -30,7 +30,8 @@ vi.mock('@/compartido/infraestructura/instancia-payload', async () => {
   return { obtenerPayload: async () => payloadDoble }
 })
 
-const { cambiarLaContrasenaPropia, guardarElNombrePropio } = await import('./cuenta')
+const { cambiarElCorreoPropio, cambiarLaContrasenaPropia, guardarElNombrePropio } =
+  await import('./cuenta')
 
 const CAMBIO = {
   actual: 'clave de antes',
@@ -41,6 +42,7 @@ const CAMBIO = {
 const ACCIONES = [
   ['guardarElNombrePropio', () => guardarElNombrePropio({ nombre: 'Carmen' })],
   ['cambiarLaContrasenaPropia', () => cambiarLaContrasenaPropia(CAMBIO)],
+  ['cambiarElCorreoPropio', () => cambiarElCorreoPropio({ correo: 'n@jjmm.pe', clave: 'x' })],
 ] as const
 
 beforeEach(() => {

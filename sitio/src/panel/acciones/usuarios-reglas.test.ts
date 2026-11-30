@@ -5,7 +5,7 @@ import {
   ERROR_DEGRADAR_AL_ULTIMO,
   ERROR_ELIMINAR_AL_ULTIMO,
   ERROR_ELIMINAR_TU_CUENTA,
-} from '../dominio/reglas-de-administradores'
+} from '@/modulos/usuarios/dominio/reglas-de-administradores'
 import {
   ADMINISTRADOR,
   conSesion,

@@ -6,10 +6,16 @@ import {
   ERROR_IMAGEN_INEXISTENTE,
   ERROR_PUBLICACION_CAMBIADA,
 } from '../aplicacion/escritura-de-publicaciones'
-import { contenidoVacio } from '../dominio/contenido-de-publicacion'
+import { contenidoVacio } from '@/modulos/blog/dominio/contenido-de-publicacion'
 import { ERROR_CONTENIDO_NO_SOPORTADO } from '../dominio/envio-de-publicacion'
 import { ERROR_DE_FORMULARIO } from '../dominio/formularios'
-import { enlace, imagen, parrafo, raiz, texto } from '../dominio/prueba/contenido-de-ejemplo'
+import {
+  enlace,
+  imagen,
+  parrafo,
+  raiz,
+  texto,
+} from '@/modulos/blog/dominio/prueba/contenido-de-ejemplo'
 import { conSesion, dobles, EDITOR, nadaSeEscribio } from './prueba/dobles-de-payload'
 import { ENVIO, prepararPublicaciones, ULTIMA_VERSION } from './prueba/publicaciones'
 

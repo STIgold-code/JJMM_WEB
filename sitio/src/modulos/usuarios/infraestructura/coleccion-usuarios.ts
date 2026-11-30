@@ -7,6 +7,13 @@ import {
 } from '@/compartido/infraestructura/acceso'
 import { GRUPOS_DEL_PANEL } from '@/compartido/infraestructura/panel/grupos-del-panel'
 
+import { cookieSoloPorHttps, DURACION_DE_LA_SESION_EN_SEGUNDOS } from '../dominio/sesion'
+import { accesoAlAdmin } from './acceso-al-admin'
+import {
+  protegerAlUltimoAdministradorAlCambiar,
+  protegerAlUltimoAdministradorAlEliminar,
+} from './proteger-al-ultimo-administrador'
+
 const SLUG = 'usuarios'
 
 // El primer usuario (creado desde la pantalla inicial del panel) queda como administrador.
@@ -30,8 +37,20 @@ export const coleccionUsuarios: CollectionConfig = {
     description:
       'Cuentas del panel. La primera cuenta que se crea es la del administrador. El administrador crea las cuentas y edita el menú y la configuración del sitio; un editor cambia el contenido y solo ve su propia cuenta.',
   },
-  auth: true,
+  // Sesión de una jornada y cookie `Secure` cuando el sitio se sirve por https (`dominio/sesion.ts`).
+  // La URL se lee con el nombre literal para que Next la incruste al compilar.
+  auth: {
+    tokenExpiration: DURACION_DE_LA_SESION_EN_SEGUNDOS,
+    cookies: {
+      secure: cookieSoloPorHttps(
+        process.env.NEXT_PUBLIC_SITE_URL,
+        process.env.NODE_ENV === 'production',
+      ),
+    },
+  },
   access: {
+    // Quién entra al /admin de Payload, que es solo el respaldo técnico (`acceso-al-admin.ts`).
+    admin: accesoAlAdmin,
     read: administradorOElMismoUsuario,
     create: soloAdministradores,
     update: administradorOElMismoUsuario,
@@ -39,7 +58,10 @@ export const coleccionUsuarios: CollectionConfig = {
     // Sin esto, Payload deja que cualquier usuario del panel desbloquee cualquier cuenta.
     unlock: soloAdministradores,
   },
-  hooks: { beforeChange: [asignarRolInicial] },
+  hooks: {
+    beforeChange: [asignarRolInicial, protegerAlUltimoAdministradorAlCambiar],
+    beforeDelete: [protegerAlUltimoAdministradorAlEliminar],
+  },
   fields: [
     { name: 'nombre', label: 'Nombre', type: 'text' },
     {

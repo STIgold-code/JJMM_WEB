@@ -1,5 +1,9 @@
 import type { Where } from 'payload'
 
+import {
+  type ContextoDeLectura,
+  leerUsosDeImagenes,
+} from '@/compartido/infraestructura/usos-de-medios-payload'
 import type { Medio } from '@/payload-types'
 
 import type {
@@ -13,7 +17,6 @@ import type { SubidaValidada } from '../dominio/subida-de-imagenes'
 import { usosPorImagen } from '../dominio/usos-de-imagenes'
 import { escribirDocumento } from './errores-de-payload'
 import type { SesionDelPanel } from './sesion-del-panel'
-import { type ContextoDeLectura, leerUsosDeImagenes } from './usos-de-imagenes-payload'
 
 const COLECCION = 'medios'
 

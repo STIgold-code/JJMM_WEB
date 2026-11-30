@@ -29,6 +29,9 @@ export default buildConfig({
   i18n: I18N_DEL_PANEL,
   collections: COLECCIONES,
   globals: GLOBALES,
+  // Nadie usa GraphQL: el sitio y el panel leen con la Local API y el /admin, con REST. Apagado,
+  // `/api/graphql` y su playground responden 404 y no exponen el esquema de las colecciones.
+  graphQL: { disable: true },
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET ?? '',
   typescript: {

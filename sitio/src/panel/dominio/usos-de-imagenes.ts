@@ -1,14 +1,11 @@
-import { normalizarParaBuscar } from './busqueda'
-import type { FiltroDeImagenes, LugarDeUso } from './imagenes'
+import type { UsoDeImagen } from '@/compartido/dominio/usos-de-medios'
 
-// Dónde se usa una imagen: cada campo de upload que apunta a `medios` (colecciones, globales y
-// bloques) y cada imagen insertada en el contenido de una publicación. Se calcula en el servidor.
-export interface UsoDeImagen {
-  medio: number
-  lugar: LugarDeUso
-  // Qué ve el equipo: «Portada 1 del carrusel», «Cliente «Cadex»».
-  texto: string
-}
+import { normalizarParaBuscar } from './busqueda'
+import type { FiltroDeImagenes } from './imagenes'
+
+// Dónde se usa una imagen (`compartido/dominio/usos-de-medios.ts`, que comparte con el hook de
+// la colección `medios`); aquí, lo que la biblioteca del panel hace con esos usos.
+export type { UsoDeImagen }
 
 export function usosPorImagen(usos: readonly UsoDeImagen[]): Map<number, UsoDeImagen[]> {
   const porImagen = new Map<number, UsoDeImagen[]>()
@@ -49,31 +46,4 @@ export function textoDeUsos(usos: readonly UsoDeImagen[] | undefined): string {
 export function esLogotipo(usos: readonly UsoDeImagen[], mime: string | null): boolean {
   if (mime === 'image/png') return true
   return usos.some((uso) => uso.lugar === 'clientes' || uso.lugar === 'marca')
-}
-
-const esObjeto = (valor: unknown): valor is Record<string, unknown> =>
-  typeof valor === 'object' && valor !== null
-
-function idDelNodo(nodo: Record<string, unknown>): number | null {
-  if (nodo.type !== 'upload' || nodo.relationTo !== 'medios') return null
-  const { value } = nodo
-  const id = esObjeto(value) ? value.id : value
-  return typeof id === 'number' && Number.isSafeInteger(id) && id > 0 ? id : null
-}
-
-// Imágenes insertadas en un texto enriquecido de Lexical (nodos `upload` de `medios`). Esas
-// referencias viven en el JSON del contenido, sin llave foránea: hay que recorrerlo.
-export function idsEnTextoEnriquecido(contenido: unknown): number[] {
-  const ids: number[] = []
-  const pendientes: unknown[] = [contenido]
-  while (pendientes.length > 0) {
-    const nodo = pendientes.pop()
-    if (Array.isArray(nodo)) pendientes.push(...nodo)
-    else if (esObjeto(nodo)) {
-      const id = idDelNodo(nodo)
-      if (id !== null) ids.push(id)
-      pendientes.push(...Object.values(nodo))
-    }
-  }
-  return sinRepetir(ids).sort((a, b) => a - b)
 }

@@ -2,7 +2,7 @@ import {
   contenidoVacio,
   revisarContenido,
   textoPlanoDelContenido,
-} from '../dominio/contenido-de-publicacion'
+} from '@/modulos/blog/dominio/contenido-de-publicacion'
 import {
   type EstadoDePublicacion,
   estadoDePublicacion,

@@ -3,7 +3,6 @@ import { RUTA_DE_CLIENTES } from './clientes'
 import { rutaDeLaParte } from './guia-de-clientes'
 import type { NombreDeIcono } from './iconos'
 import { RUTA_DE_PLANES } from './planes'
-import { listaEnAdmin } from './rutas-del-panel'
 import { RUTA_DE_SEDES } from './sedes'
 
 // «Lo que publica hoy el sitio»: cifras reales del contenido. `null` = la cuenta no puede
@@ -30,9 +29,8 @@ interface Definicion {
   conteo: keyof ConteosDelSitio
   etiqueta: string
   icono: NombreDeIcono
-  slug: string
-  // Sección del panel propio; sin ella, la cifra lleva a la lista del /admin.
-  ruta?: string
+  // Sección del panel propio donde se edita.
+  ruta: string
 }
 
 const DEFINICIONES: readonly Definicion[] = [
@@ -41,7 +39,6 @@ const DEFINICIONES: readonly Definicion[] = [
     conteo: 'planes',
     etiqueta: 'Planes',
     icono: 'capas',
-    slug: 'planes',
     ruta: RUTA_DE_PLANES,
   },
   {
@@ -49,7 +46,6 @@ const DEFINICIONES: readonly Definicion[] = [
     conteo: 'areas',
     etiqueta: 'Áreas de servicio',
     icono: 'maletin',
-    slug: 'areas-de-servicio',
     ruta: RUTA_DE_AREAS,
   },
   {
@@ -57,7 +53,6 @@ const DEFINICIONES: readonly Definicion[] = [
     conteo: 'sedesActivas',
     etiqueta: 'Sedes activas',
     icono: 'pin',
-    slug: 'sedes',
     ruta: RUTA_DE_SEDES,
   },
   {
@@ -65,7 +60,6 @@ const DEFINICIONES: readonly Definicion[] = [
     conteo: 'clientesActivos',
     etiqueta: 'Clientes en el inicio',
     icono: 'edificio',
-    slug: 'clientes',
     ruta: RUTA_DE_CLIENTES,
   },
   {
@@ -73,7 +67,6 @@ const DEFINICIONES: readonly Definicion[] = [
     conteo: 'avisosActivos',
     etiqueta: 'Avisos para clientes',
     icono: 'libro',
-    slug: 'avisos-para-clientes',
     ruta: rutaDeLaParte('avisos'),
   },
   {
@@ -81,15 +74,14 @@ const DEFINICIONES: readonly Definicion[] = [
     conteo: 'vencimientos',
     etiqueta: 'Vencimientos',
     icono: 'calendario',
-    slug: 'vencimientos',
     ruta: rutaDeLaParte('vencimientos'),
   },
 ]
 
 export function cifrasDelSitio(conteos: ConteosDelSitio): Cifra[] {
-  return DEFINICIONES.flatMap(({ clave, conteo, etiqueta, icono, slug, ruta }) => {
+  return DEFINICIONES.flatMap(({ clave, conteo, etiqueta, icono, ruta }) => {
     const cantidad = conteos[conteo]
     if (cantidad === null) return []
-    return [{ clave, etiqueta, cantidad, icono, href: ruta ?? listaEnAdmin(slug) }]
+    return [{ clave, etiqueta, cantidad, icono, href: ruta }]
   })
 }

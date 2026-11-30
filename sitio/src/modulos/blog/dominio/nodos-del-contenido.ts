@@ -1,5 +1,5 @@
 import { abreEnPestanaNueva, tipoDeEnlace } from './enlaces-del-contenido'
-import { esObjeto } from './formularios'
+import { esObjeto } from '@/compartido/dominio/objetos'
 
 // Reglas por nodo del contenido de una publicación (Lexical). Solo se acepta lo que produce el
 // editor del panel y dibuja el sitio público: cualquier otra clave, valor o tipo de nodo hace

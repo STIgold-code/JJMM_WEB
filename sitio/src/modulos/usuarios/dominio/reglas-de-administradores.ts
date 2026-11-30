@@ -1,7 +1,9 @@
 import type { Rol } from '@/compartido/dominio/roles'
 
 // Reglas que protegen el acceso al panel: sin un administrador nadie podría crear cuentas ni
-// cambiar el menú o los datos del estudio. El servidor las aplica antes de escribir.
+// cambiar el menú o los datos del estudio. El panel las aplica antes de escribir (con mensajes a
+// la medida) y la colección `usuarios` las vuelve a aplicar en sus hooks, que mandan para
+// cualquier camino: el panel, el /admin y la API.
 export const ERROR_ELIMINAR_TU_CUENTA = 'No puedes eliminar tu propia cuenta.'
 export const ERROR_ELIMINAR_AL_ULTIMO =
   'Es el único administrador del panel: no se puede eliminar. Nombra antes a otro administrador.'
@@ -36,3 +38,28 @@ export function motivoParaNoCambiarElRol(
   if (rolNuevo === 'administrador') return null
   return esElUltimoAdministrador(cuentas, objetivo) ? ERROR_DEGRADAR_AL_ULTIMO : null
 }
+
+// La misma regla vista desde la colección, que no tiene la lista: solo sabe el rol de la cuenta
+// antes y después del cambio (`null` = se elimina) y cuántos administradores más quedan.
+export interface CambioDeCuenta {
+  rolAntes: string | null | undefined
+  // `undefined` = el rol no cambia; `null` = la cuenta se elimina.
+  rolDespues: string | null | undefined
+  otrosAdministradores: number
+}
+
+export function motivoParaQuitarAlUltimo(cambio: CambioDeCuenta): string | null {
+  const { rolAntes, rolDespues, otrosAdministradores } = cambio
+  if (rolAntes !== 'administrador' || otrosAdministradores > 0) return null
+  if (rolDespues === null) return ERROR_ELIMINAR_AL_ULTIMO
+  if (rolDespues === undefined || rolDespues === 'administrador') return null
+  return ERROR_DEGRADAR_AL_ULTIMO
+}
+
+// Si la regla aplica, hay que contar los demás administradores (así la colección solo consulta
+// la base cuando hace falta).
+export const quitaUnAdministrador = ({
+  rolAntes,
+  rolDespues,
+}: Omit<CambioDeCuenta, 'otrosAdministradores'>) =>
+  rolAntes === 'administrador' && rolDespues !== undefined && rolDespues !== 'administrador'

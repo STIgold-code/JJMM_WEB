@@ -1,4 +1,4 @@
-import { CONTENIDO_COMPLETO } from '../../dominio/prueba/contenido-de-ejemplo'
+import { CONTENIDO_COMPLETO } from '@/modulos/blog/dominio/prueba/contenido-de-ejemplo'
 import { dobles, reiniciarDobles } from './dobles-de-payload'
 
 // Datos y dobles de Payload para las acciones de publicaciones, categorías y etiquetas. Las

@@ -11,7 +11,7 @@ import type {
   UltimaVersion,
 } from '../aplicacion/consultar-publicaciones'
 import type { EstadoParaGuardar } from '../aplicacion/escritura-de-publicaciones'
-import { revisarContenido } from '../dominio/contenido-de-publicacion'
+import { revisarContenido } from '@/modulos/blog/dominio/contenido-de-publicacion'
 import { aImagenElegida } from './bloque-de-carrusel-payload'
 import { listarCategorias, listarEtiquetas } from './taxonomias-payload'
 import type { SesionDelPanel } from './sesion-del-panel'

@@ -84,6 +84,6 @@ describe('REDIRECCIONES_HEREDADAS', () => {
 
   it('cubre las demás URL públicas que el sitio anterior sirve o enlaza', () => {
     expect(buscar('/guia_clientes.html', false)?.destination).toBe('/guia')
-    expect(buscar('/login', false)?.destination).toBe('/admin')
+    expect(buscar('/login', false)?.destination).toBe('/panel/ingreso')
   })
 })

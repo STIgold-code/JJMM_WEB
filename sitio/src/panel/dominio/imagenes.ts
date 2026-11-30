@@ -1,4 +1,5 @@
 import type { Rol } from '@/compartido/dominio/roles'
+import { LUGARES_DE_USO, type LugarDeUso } from '@/compartido/dominio/usos-de-medios'
 
 import { leerId } from './identificadores'
 import { RUTA_DEL_INICIO } from './rutas-del-panel'
@@ -12,8 +13,7 @@ export const RUTA_DE_SUBIDA_DE_IMAGENES = `${RUTA_DE_IMAGENES}/subir`
 export const IMAGENES_POR_PAGINA = 24
 const LARGO_MAXIMO_DE_BUSQUEDA = 100
 
-export const LUGARES_DE_USO = ['inicio', 'clientes', 'marca', 'blog'] as const
-export type LugarDeUso = (typeof LUGARES_DE_USO)[number]
+export type { LugarDeUso }
 
 export const FILTROS_DE_IMAGENES = ['todas', ...LUGARES_DE_USO, 'sin-usar'] as const
 export type FiltroDeImagenes = (typeof FILTROS_DE_IMAGENES)[number]

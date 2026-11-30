@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { ACCESO_DE_CONTENIDO } from './acceso'
+import { impedirBorrarImagenEnUso } from './impedir-borrar-imagen-en-uso'
 import { GRUPOS_DEL_PANEL } from './panel/grupos-del-panel'
 
 // Imágenes y archivos que usan todos los módulos. Con Wasabi configurado se guardan allí;
@@ -16,6 +17,8 @@ export const coleccionMedios: CollectionConfig = {
       'Imágenes que usa el sitio: portadas, logotipos, fotos del blog. Sube aquí una imagen o hazlo directamente desde el campo donde la necesites.',
   },
   access: ACCESO_DE_CONTENIDO,
+  // Una imagen en uso no se borra (las referencias quedarían en nulo sin avisar).
+  hooks: { beforeDelete: [impedirBorrarImagenEnUso] },
   fields: [
     {
       name: 'alt',

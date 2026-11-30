@@ -9,8 +9,8 @@ import {
   crearEditorDePrueba,
   escribirConLaBarra,
 } from '../componentes/publicaciones/editor/prueba/editor-sin-navegador'
-import { revisarContenido } from '../dominio/contenido-de-publicacion'
-import { idsEnTextoEnriquecido } from '../dominio/usos-de-imagenes'
+import { revisarContenido } from '@/modulos/blog/dominio/contenido-de-publicacion'
+import { idsEnTextoEnriquecido } from '@/compartido/dominio/usos-de-medios'
 
 // Lo que escribe el editor del panel, dibujado por el componente público del artículo
 // (`/blog/[slug]`), tal como lo lee el sitio: con las imágenes pobladas (`depth: 1`).

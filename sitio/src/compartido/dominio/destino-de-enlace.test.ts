@@ -21,12 +21,16 @@ describe('validarDestino', () => {
     expect(validarDestino('interna', '/')).toBeNull()
   })
 
-  it.each(['guia', '//otro-sitio.com', 'https://sigefact.pse.pe/', '/con espacio'])(
-    'rechaza «%s» como ruta interna',
-    (destino) => {
-      expect(validarDestino('interna', destino)).toMatch(/\/guia/)
-    },
-  )
+  it.each([
+    'guia',
+    '//otro-sitio.com',
+    '/\\otro-sitio.com',
+    '/guia\\..\\otro',
+    'https://sigefact.pse.pe/',
+    '/con espacio',
+  ])('rechaza «%s» como ruta interna', (destino) => {
+    expect(validarDestino('interna', destino)).toMatch(/\/guia/)
+  })
 
   it('acepta un enlace externo https', () => {
     expect(validarDestino('externa', 'https://sigefact.pse.pe/')).toBeNull()

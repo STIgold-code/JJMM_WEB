@@ -1,5 +1,9 @@
+import {
+  ERROR_DEGRADAR_AL_ULTIMO,
+  motivoParaNoCambiarElRol,
+} from '@/modulos/usuarios/dominio/reglas-de-administradores'
+
 import { leerId } from '../dominio/identificadores'
-import { motivoParaNoCambiarElRol } from '../dominio/reglas-de-administradores'
 import type { Aviso } from '../dominio/respuesta-al-mensaje'
 import { avisoDeCuentaCreada, avisoDeCuentaGuardada } from '../dominio/usuarios'
 import {
@@ -26,11 +30,13 @@ export const ERROR_TU_PROPIA_CUENTA =
   'Tu propia cuenta se cambia en «Mi cuenta», donde se pide tu contraseña actual.'
 
 // Lo que la colección rechazó (400), junto a su campo. El correo ya pasó la regla de Payload, así
-// que si la colección lo rechaza es porque otra cuenta lo usa (es único).
+// que si la colección lo rechaza es porque otra cuenta lo usa (es único). El rol ya pasó la lista
+// cerrada: si la colección lo rechaza es su regla del último administrador (otra persona quitó al
+// otro administrador entre la lectura y la escritura).
 const MENSAJES_POR_CAMPO: Readonly<Record<string, ErroresDeUsuario>> = {
   email: { correo: ERROR_DE_CORREO_REPETIDO },
   nombre: { nombre: 'Revisa el nombre.' },
-  rol: { rol: 'Revisa el rol.' },
+  rol: { rol: ERROR_DEGRADAR_AL_ULTIMO },
   password: { clave: 'Payload no aceptó esta contraseña. Prueba con otra.' },
 }
 

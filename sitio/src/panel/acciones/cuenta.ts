@@ -4,8 +4,10 @@ import { revalidatePath } from 'next/cache'
 
 import {
   cambiarMiClave,
+  cambiarMiCorreo,
   type EstadoDeMiNombre,
   type EstadoDelCambioDeClave,
+  type EstadoDelCambioDeCorreo,
   guardarMiNombre,
 } from '../aplicacion/mi-cuenta'
 import { RUTA_DEL_INICIO } from '../dominio/rutas-del-panel'
@@ -29,4 +31,16 @@ export async function cambiarLaContrasenaPropia(
 ): Promise<EstadoDelCambioDeClave> {
   const sesion = await exigirSesion()
   return cambiarMiClave(crearRepositorioDeMiCuenta(sesion), formulario)
+}
+
+// El correo actual sale de la sesión; la contraseña nunca vuelve en la respuesta.
+export async function cambiarElCorreoPropio(formulario: unknown): Promise<EstadoDelCambioDeCorreo> {
+  const sesion = await exigirSesion()
+  const estado = await cambiarMiCorreo(crearRepositorioDeMiCuenta(sesion), {
+    formulario,
+    correoActual: sesion.usuario.email,
+  })
+  // El correo se ve en el menú lateral (cuenta del pie) y en «Mi cuenta».
+  if (estado.estado === 'cambiado') revalidatePath(RUTA_DEL_INICIO, 'layout')
+  return estado
 }

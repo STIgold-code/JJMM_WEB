@@ -1,7 +1,7 @@
 import { validateUrl } from '@payloadcms/richtext-lexical'
 import { describe, expect, it } from 'vitest'
 
-import { tipoDeEnlace } from '../dominio/enlaces-del-contenido'
+import { tipoDeEnlace } from '@/modulos/blog/dominio/enlaces-del-contenido'
 
 // El campo de enlace de Payload reescribe (`encodeURIComponent`) toda dirección que no pase su
 // `validateUrl` antes de guardar: cada dirección que acepta el panel debe pasarla tal cual.

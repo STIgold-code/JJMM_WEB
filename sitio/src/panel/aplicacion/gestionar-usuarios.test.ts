@@ -4,7 +4,7 @@ import {
   ERROR_DEGRADAR_AL_ULTIMO,
   ERROR_ELIMINAR_AL_ULTIMO,
   ERROR_ELIMINAR_TU_CUENTA,
-} from '../dominio/reglas-de-administradores'
+} from '@/modulos/usuarios/dominio/reglas-de-administradores'
 import type { UsuarioDelPanel } from '../dominio/usuarios'
 import {
   ERROR_DE_CUENTA_INEXISTENTE,

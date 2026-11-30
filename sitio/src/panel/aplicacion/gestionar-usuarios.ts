@@ -1,5 +1,9 @@
+import {
+  ERROR_ELIMINAR_AL_ULTIMO,
+  motivoParaNoEliminar,
+} from '@/modulos/usuarios/dominio/reglas-de-administradores'
+
 import { leerId } from '../dominio/identificadores'
-import { motivoParaNoEliminar } from '../dominio/reglas-de-administradores'
 import { avisoDeCuentaEliminada, ordenarUsuarios, type UsuarioDelPanel } from '../dominio/usuarios'
 import type { CambiosDeCuenta, CuentaNueva } from '../dominio/validacion-de-usuario'
 import { ERROR_SIN_PERMISO, type ResultadoDelRepositorio } from './gestionar-mensajes'
@@ -27,6 +31,9 @@ export const ERROR_DE_DATOS_DE_LA_CUENTA =
 
 export function rechazoDeCuentaComoError(rechazo: RechazoDelRepositorio): string {
   if (rechazo.estado === 'no-encontrado') return ERROR_DE_CUENTA_INEXISTENTE
+  // Un borrado no tiene campos: un 400 en `rol` es la regla del último administrador de la colección.
+  if (rechazo.estado === 'invalido' && rechazo.campos.includes('rol'))
+    return ERROR_ELIMINAR_AL_ULTIMO
   if (rechazo.estado === 'prohibido') return ERROR_SIN_PERMISO
   return ERROR_DE_DATOS_DE_LA_CUENTA
 }

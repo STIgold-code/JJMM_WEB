@@ -1,8 +1,15 @@
 import { describe, expect, it, vi } from 'vitest'
 
-import { ERROR_CLAVES_DISTINTAS } from '../dominio/validacion-de-mi-cuenta'
+import { ERROR_DE_CORREO } from '../dominio/respuesta-al-mensaje'
+import {
+  ERROR_CLAVES_DISTINTAS,
+  ERROR_CORREO_IGUAL_AL_ACTUAL,
+  ERROR_SIN_CLAVE_ACTUAL,
+} from '../dominio/validacion-de-mi-cuenta'
 import {
   cambiarMiClave,
+  cambiarMiCorreo,
+  ERROR_CORREO_EN_USO,
   ERROR_AL_GUARDAR_LA_CUENTA,
   ERROR_CLAVE_ACTUAL_INCORRECTA,
   ERROR_CUENTA_BLOQUEADA,
@@ -16,6 +23,7 @@ function repositorio(verificacion: VerificacionDeClave = 'correcta') {
     guardarNombre: vi.fn<RepositorioDeMiCuenta['guardarNombre']>(async () => ({ estado: 'hecho' })),
     verificarClave: vi.fn<RepositorioDeMiCuenta['verificarClave']>(async () => verificacion),
     cambiarClave: vi.fn<RepositorioDeMiCuenta['cambiarClave']>(async () => ({ estado: 'hecho' })),
+    cambiarCorreo: vi.fn<RepositorioDeMiCuenta['cambiarCorreo']>(async () => ({ estado: 'hecho' })),
   } satisfies RepositorioDeMiCuenta
 }
 
@@ -77,5 +85,66 @@ describe('cambiarMiClave', () => {
     })
     expect(repo.verificarClave).not.toHaveBeenCalled()
     expect(repo.cambiarClave).not.toHaveBeenCalled()
+  })
+})
+
+describe('cambiarMiCorreo', () => {
+  const ACTUAL = 'gerencia@jjmm.pe'
+  const cambio = (formulario: unknown) => ({ formulario, correoActual: ACTUAL })
+
+  it('verifica la contraseña actual y guarda el correo nuevo en minúsculas', async () => {
+    const repo = repositorio()
+    const estado = await cambiarMiCorreo(
+      repo,
+      cambio({ correo: ' Nuevo@JJMM.pe ', clave: 'mi clave' }),
+    )
+    expect(estado).toMatchObject({ estado: 'cambiado', correo: 'nuevo@jjmm.pe' })
+    expect(repo.verificarClave).toHaveBeenCalledWith('mi clave')
+    expect(repo.cambiarCorreo).toHaveBeenCalledWith('nuevo@jjmm.pe')
+    expect(JSON.stringify(estado)).not.toContain('mi clave')
+  })
+
+  it('con la contraseña equivocada o la cuenta bloqueada no cambia nada', async () => {
+    const incorrecta = repositorio('incorrecta')
+    expect(await cambiarMiCorreo(incorrecta, cambio({ correo: 'n@jjmm.pe', clave: 'x' }))).toEqual({
+      estado: 'invalido',
+      errores: { clave: ERROR_CLAVE_ACTUAL_INCORRECTA },
+    })
+    const bloqueada = repositorio('bloqueada')
+    expect(await cambiarMiCorreo(bloqueada, cambio({ correo: 'n@jjmm.pe', clave: 'x' }))).toEqual({
+      estado: 'error',
+      error: ERROR_CUENTA_BLOQUEADA,
+    })
+    expect(incorrecta.cambiarCorreo).not.toHaveBeenCalled()
+    expect(bloqueada.cambiarCorreo).not.toHaveBeenCalled()
+  })
+
+  it('un correo inválido, el mismo de antes o sin contraseña no gasta un intento de ingreso', async () => {
+    const repo = repositorio()
+    expect(await cambiarMiCorreo(repo, cambio({ correo: 'sin-arroba', clave: '' }))).toEqual({
+      estado: 'invalido',
+      errores: { correo: ERROR_DE_CORREO, clave: ERROR_SIN_CLAVE_ACTUAL },
+    })
+    expect(await cambiarMiCorreo(repo, cambio({ correo: 'GERENCIA@jjmm.pe', clave: 'x' }))).toEqual(
+      {
+        estado: 'invalido',
+        errores: { correo: ERROR_CORREO_IGUAL_AL_ACTUAL },
+      },
+    )
+    expect(repo.verificarClave).not.toHaveBeenCalled()
+  })
+
+  it('un correo que ya usa otra cuenta (400 en email) vuelve al campo', async () => {
+    const repo = repositorio()
+    repo.cambiarCorreo.mockResolvedValueOnce({ estado: 'invalido', campos: ['email'] })
+    expect(await cambiarMiCorreo(repo, cambio({ correo: 'otra@jjmm.pe', clave: 'x' }))).toEqual({
+      estado: 'invalido',
+      errores: { correo: ERROR_CORREO_EN_USO },
+    })
+    repo.cambiarCorreo.mockResolvedValueOnce({ estado: 'prohibido' })
+    expect(await cambiarMiCorreo(repo, cambio({ correo: 'otra@jjmm.pe', clave: 'x' }))).toEqual({
+      estado: 'error',
+      error: ERROR_AL_GUARDAR_LA_CUENTA,
+    })
   })
 })

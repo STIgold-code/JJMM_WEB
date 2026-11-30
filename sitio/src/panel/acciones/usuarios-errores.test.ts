@@ -2,6 +2,11 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { ERROR_SIN_PERMISO } from '../aplicacion/gestionar-mensajes'
 import { ERROR_DE_DATOS_DE_LA_CUENTA } from '../aplicacion/gestionar-usuarios'
+import {
+  ERROR_DEGRADAR_AL_ULTIMO,
+  ERROR_ELIMINAR_AL_ULTIMO,
+} from '@/modulos/usuarios/dominio/reglas-de-administradores'
+
 import { ERROR_DE_CORREO_REPETIDO } from '../aplicacion/guardar-usuario'
 import {
   ADMINISTRADOR,
@@ -57,6 +62,18 @@ describe('cuando Payload rechaza los datos (400)', () => {
       estado: 'error',
       error: ERROR_DE_DATOS_DE_LA_CUENTA,
     })
+  })
+
+  it('la regla del último administrador de la colección (400 en rol) se explica, al editar y al eliminar', async () => {
+    // Otra persona quitó al otro administrador entre la lectura del panel y la escritura.
+    dobles.update.mockRejectedValueOnce(rechazo400('rol'))
+    expect(await guardarElUsuario(2, FORMULARIO)).toEqual({
+      estado: 'invalido',
+      errores: { rol: ERROR_DEGRADAR_AL_ULTIMO },
+    })
+    dobles.delete.mockRejectedValueOnce(rechazo400('rol'))
+    expect(await eliminarElUsuario(2)).toEqual({ ok: false, error: ERROR_ELIMINAR_AL_ULTIMO })
+    expect(dobles.revalidatePath).not.toHaveBeenCalled()
   })
 
   it('un 403 de la colección es «sin permiso», sin lanzar', async () => {

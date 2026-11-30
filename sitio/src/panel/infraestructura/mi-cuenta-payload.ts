@@ -26,12 +26,12 @@ async function verificarConElIngreso(
 
 // Adaptador de «Mi cuenta». La cuenta es siempre la de la sesión del servidor (`usuario.id`);
 // escribe con la Local API, `overrideAccess: false` y ese usuario, así que también rige el acceso
-// de la colección (un editor solo edita su cuenta y nunca su rol). Solo se envían `nombre` o
-// `password`, nunca el rol ni el correo.
+// de la colección (un editor solo edita su cuenta y nunca su rol). Solo se envían `nombre`,
+// `email` o `password`, nunca el rol; el correo, solo tras verificar la contraseña actual.
 export function crearRepositorioDeMiCuenta(sesion: SesionDelPanel): RepositorioDeMiCuenta {
   const { payload, usuario } = sesion
   const permisos = { overrideAccess: false, user: usuario, depth: 0 } as const
-  const actualizar = (data: { nombre: string } | { password: string }) =>
+  const actualizar = (data: { nombre: string } | { password: string } | { email: string }) =>
     escribirConPayload(() =>
       payload.update({ collection: 'usuarios', id: usuario.id, data, ...permisos }),
     )
@@ -42,5 +42,6 @@ export function crearRepositorioDeMiCuenta(sesion: SesionDelPanel): RepositorioD
     // cuenta solo la sesión de quien la cambia (`user._sid`): este navegador sigue dentro y las
     // demás sesiones se cierran.
     cambiarClave: (clave) => actualizar({ password: clave }),
+    cambiarCorreo: (correo) => actualizar({ email: correo }),
   }
 }

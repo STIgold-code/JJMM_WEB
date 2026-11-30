@@ -3,8 +3,9 @@ export const TIPOS_DE_DESTINO = ['seccion', 'interna', 'externa'] as const
 export type TipoDeDestino = (typeof TIPOS_DE_DESTINO)[number]
 
 const PATRON_SECCION = /^#[a-z0-9]+(?:-[a-z0-9]+)*$/
-// Empieza con una sola barra (dos barras serían otro dominio) y no lleva espacios.
-const PATRON_RUTA_INTERNA = /^\/(?!\/)\S*$/
+// Empieza con una sola barra (dos barras serían otro dominio) y no lleva espacios ni barras
+// invertidas: el navegador lee `/\otro.com` como `//otro.com`, es decir, otro sitio.
+const PATRON_RUTA_INTERNA = /^\/(?![/\\])[^\s\\]*$/
 
 const MENSAJES: Record<TipoDeDestino, string> = {
   seccion: 'Una sección se indica con # y su ancla en minúsculas, por ejemplo #planes.',

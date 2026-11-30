@@ -31,6 +31,7 @@ import { EncabezadoDeIngreso as EncabezadoDeIngreso_17e64ba078d9b808a480f3ecd380
 import { CabeceraDelMenuLateral as CabeceraDelMenuLateral_d052603fa560a6b7a8c983312b225dec } from '../../../compartido/infraestructura/panel/menu-lateral'
 import { ProveedorDelPanel as ProveedorDelPanel_546119a2655eb3f718d842ba84e3cbd1 } from '../../../compartido/infraestructura/panel/proveedor-del-panel'
 import { InicioDelPanel as InicioDelPanel_b8e51f6b637286da8e852f11e333063c } from '../../../compartido/infraestructura/panel/inicio-del-panel'
+import { RedirigirAlPanel as RedirigirAlPanel_935e488c0b8223658170e332af4d9c1e } from '../../../compartido/infraestructura/panel/redirigir-al-panel'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 import { S3ClientUploadHandler as S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24 } from '@payloadcms/storage-s3/client'
 
@@ -69,6 +70,7 @@ export const importMap = {
   "/compartido/infraestructura/panel/menu-lateral#CabeceraDelMenuLateral": CabeceraDelMenuLateral_d052603fa560a6b7a8c983312b225dec,
   "/compartido/infraestructura/panel/proveedor-del-panel#ProveedorDelPanel": ProveedorDelPanel_546119a2655eb3f718d842ba84e3cbd1,
   "/compartido/infraestructura/panel/inicio-del-panel#InicioDelPanel": InicioDelPanel_b8e51f6b637286da8e852f11e333063c,
+  "/compartido/infraestructura/panel/redirigir-al-panel#RedirigirAlPanel": RedirigirAlPanel_935e488c0b8223658170e332af4d9c1e,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1,
   "@payloadcms/storage-s3/client#S3ClientUploadHandler": S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24
 }

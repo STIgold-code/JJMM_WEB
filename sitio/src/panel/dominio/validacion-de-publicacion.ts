@@ -1,6 +1,9 @@
 import { esSlugValido, generarSlug } from '@/compartido/dominio/slug'
 
-import { revisarContenido, tieneTextoVisible } from './contenido-de-publicacion'
+import {
+  revisarContenido,
+  tieneTextoVisible,
+} from '@/modulos/blog/dominio/contenido-de-publicacion'
 import { instanteDeLima } from './fecha-y-hora-en-lima'
 import { ERROR_DE_FORMULARIO } from './formularios'
 import { LARGO_DE_LA_DESCRIPCION_SEO, LARGO_DEL_EXTRACTO } from './formulario-de-publicacion'

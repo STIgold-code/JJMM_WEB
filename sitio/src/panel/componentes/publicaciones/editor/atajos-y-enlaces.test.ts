@@ -7,7 +7,7 @@ import {
 } from 'lexical'
 import { describe, expect, it } from 'vitest'
 
-import { revisarContenido } from '../../../dominio/contenido-de-publicacion'
+import { revisarContenido } from '@/modulos/blog/dominio/contenido-de-publicacion'
 import { $aplicarEnlace, $enlaceDeLaSeleccion, $quitarEnlace } from './comandos-del-editor'
 import { camposDeEnlace } from './nodo-de-enlace'
 import {

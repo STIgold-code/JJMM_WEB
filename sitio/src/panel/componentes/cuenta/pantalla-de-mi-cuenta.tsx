@@ -1,4 +1,5 @@
 import { CambiarContrasena } from './cambiar-contrasena'
+import { CambiarCorreo } from './cambiar-correo'
 import { DatosDeMiCuenta } from './datos-de-mi-cuenta'
 
 interface Props {
@@ -7,8 +8,8 @@ interface Props {
   rol: string
 }
 
-// Pantalla «Mi cuenta» (presentación): los datos de la cuenta de la sesión y el cambio de
-// contraseña, en una sola columna como la maqueta aprobada.
+// Pantalla «Mi cuenta» (presentación): los datos de la cuenta de la sesión, el cambio de correo
+// y el de contraseña, en una sola columna como la maqueta aprobada.
 export function PantallaDeMiCuenta({ nombre, correo, rol }: Props) {
   return (
     <>
@@ -20,6 +21,7 @@ export function PantallaDeMiCuenta({ nombre, correo, rol }: Props) {
       </div>
       <div className="grid max-w-3xl grid-cols-[minmax(0,1fr)] gap-6">
         <DatosDeMiCuenta nombre={nombre} correo={correo} rol={rol} />
+        <CambiarCorreo />
         <CambiarContrasena correo={correo} />
       </div>
     </>

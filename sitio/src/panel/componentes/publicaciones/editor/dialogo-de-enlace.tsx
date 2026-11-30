@@ -2,7 +2,7 @@
 
 import { type FormEvent, useState } from 'react'
 
-import { errorDeEnlace } from '../../../dominio/enlaces-del-contenido'
+import { errorDeEnlace } from '@/modulos/blog/dominio/enlaces-del-contenido'
 import { Campo } from '../../comunes/campo'
 import { Button } from '../../ui/button'
 import {

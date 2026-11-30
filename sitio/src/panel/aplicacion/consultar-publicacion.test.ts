@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest'
 
-import { CONTENIDO_COMPLETO, parrafo, raiz, texto } from '../dominio/prueba/contenido-de-ejemplo'
+import {
+  CONTENIDO_COMPLETO,
+  parrafo,
+  raiz,
+  texto,
+} from '@/modulos/blog/dominio/prueba/contenido-de-ejemplo'
 import {
   obtenerEdicionDePublicacion,
   obtenerNuevaPublicacion,

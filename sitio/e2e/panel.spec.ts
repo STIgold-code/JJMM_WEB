@@ -2,9 +2,11 @@ import { expect, type Page, test } from '@playwright/test'
 
 import { infraccionesDeAccesibilidad } from './accesibilidad'
 
-// En CI la base tiene la carga inicial pero ninguna cuenta (la semilla no crea usuarios sin
-// SEMILLA_ADMIN_*), así que /admin lleva a la creación del primer usuario. Si ya existiera una
-// cuenta, llevaría al ingreso: las pruebas aceptan las dos pantallas.
+// El /admin de Payload es solo el respaldo técnico del desarrollador (el equipo usa /panel), pero
+// sin sesión sigue mostrando su pantalla de acceso. En CI la base tiene la carga inicial pero
+// ninguna cuenta (la semilla no crea usuarios sin SEMILLA_ADMIN_*), así que /admin lleva a la
+// creación del primer usuario. Si ya existiera una cuenta, llevaría al ingreso: las pruebas
+// aceptan las dos pantallas.
 const TITULO_DE_ACCESO = /^(Te damos la bienvenida|Ingresa al panel)$/
 
 function campoDeContrasena(page: Page) {
@@ -13,7 +15,7 @@ function campoDeContrasena(page: Page) {
   return { campo, boton: contenedor.getByRole('button') }
 }
 
-test.describe('Panel administrativo: pantalla de acceso', () => {
+test.describe('Respaldo técnico (/admin): pantalla de acceso', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/admin')
     await expect(page.getByRole('heading', { level: 1, name: TITULO_DE_ACCESO })).toBeVisible()
@@ -201,6 +203,18 @@ test.describe('Panel propio: sin sesión', () => {
       },
     })
     expect(respuesta.status()).toBe(401)
+  })
+
+  test('/login (la dirección del sitio anterior) lleva al ingreso del panel propio', async ({
+    page,
+  }) => {
+    const respuesta = await page.request.get('/login', { maxRedirects: 0 })
+    expect(respuesta.status()).toBe(301)
+    expect(respuesta.headers().location).toMatch(/\/panel\/ingreso$/)
+
+    await page.goto('/login')
+    await expect(page).toHaveURL(RUTA_DE_INGRESO)
+    await expect(page.getByRole('heading', { level: 1, name: 'Ingresa al panel' })).toBeVisible()
   })
 
   test('el ingreso no tiene infracciones de accesibilidad (WCAG 2.1 AA)', async ({ page }) => {
