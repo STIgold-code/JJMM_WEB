@@ -1,9 +1,11 @@
 import { cn } from 'cn'
 
-// Colores de estado con significado fijo (S2): listo (verde) y pendiente (ámbar).
+// Colores de estado con significado fijo (S2): listo (verde), pendiente (ámbar) y en curso
+// (violeta, por ejemplo un borrador).
 const TONOS = {
   listo: 'border-listo-borde bg-listo-fondo text-listo',
   pendiente: 'border-pendiente-borde bg-pendiente-fondo text-pendiente',
+  'en-curso': 'border-en-curso-borde bg-en-curso-fondo text-en-curso',
 } as const
 
 export type TonoDeInsignia = keyof typeof TONOS

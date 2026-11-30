@@ -80,8 +80,7 @@ function Tabla({ filas, ahora }: PropsDeTabla) {
   )
 }
 
-// «Ver» abre un mensaje en /panel/mensajes y un borrador en /admin, hasta que exista su pantalla
-// en el panel.
+// «Ver» abre un mensaje en /panel/mensajes y un borrador en su edición (/panel/publicaciones).
 export function TablaDePendientes({ filas, ahora }: PropsDeTabla) {
   const enlaceDeMensajes = (
     <Button asChild variant="ghost" size="sm">

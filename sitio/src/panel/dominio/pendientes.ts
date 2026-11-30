@@ -1,9 +1,9 @@
 import { rutaDeMensajes } from './mensajes'
-import { documentoEnAdmin } from './rutas-del-panel'
+import { rutaDeLaPublicacion } from './publicaciones'
 
 // Tabla «Pendientes» del inicio: mensajes nuevos y borradores del blog, lo más reciente
-// primero. «Ver» abre el mensaje en el panel lateral de /panel/mensajes; el borrador, en
-// /admin hasta que exista su pantalla en el panel.
+// primero. «Ver» abre el mensaje en el panel lateral de /panel/mensajes y el borrador en su
+// edición (/panel/publicaciones/<id>).
 export const LIMITE_DE_PENDIENTES = 8
 
 export interface MensajePendiente {
@@ -45,7 +45,7 @@ const deBorrador = ({ id, titulo, actualizado }: BorradorPendiente): FilaPendien
   detalle: 'Borrador sin publicar',
   tipo: 'Publicación',
   fecha: actualizado,
-  href: documentoEnAdmin('publicaciones', id),
+  href: rutaDeLaPublicacion(id),
   etiquetaDeAccion: `Ver el borrador «${titulo}»`,
 })
 

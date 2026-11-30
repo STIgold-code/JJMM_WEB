@@ -33,13 +33,14 @@ describe('menuDelPanel', () => {
     expect.objectContaining({ clave: 'sedes', ruta: '/panel/sedes' }),
     expect.objectContaining({ clave: 'clientes', ruta: '/panel/clientes' }),
     expect.objectContaining({ clave: 'guia', ruta: '/panel/guia' }),
+    expect.objectContaining({ clave: 'publicaciones', ruta: '/panel/publicaciones' }),
     expect.objectContaining({ clave: 'medios', ruta: '/panel/imagenes' }),
   ]
 
-  it('para el editor tienen ruta el inicio, los mensajes, los planes, las áreas, la página de inicio, las sedes, los clientes, la guía y las imágenes', () => {
+  it('para el editor tienen ruta todas sus secciones, publicaciones incluidas', () => {
     const todas = entradas(menuDelPanel('editor', { mensajesNuevos: 0 }))
     expect(todas.filter((e) => e.ruta !== null)).toEqual(SECCIONES_DEL_EQUIPO)
-    expect(todas.filter((e) => e.ruta === null).map((e) => e.clave)).toEqual(['publicaciones'])
+    expect(todas.filter((e) => e.ruta === null)).toEqual([])
   })
 
   it('para el administrador, además, Usuarios, Datos del estudio y Menú del sitio tienen ruta', () => {
@@ -50,7 +51,7 @@ describe('menuDelPanel', () => {
       expect.objectContaining({ clave: 'configuracion', ruta: '/panel/datos-del-estudio' }),
       expect.objectContaining({ clave: 'navegacion', ruta: '/panel/menu-del-sitio' }),
     ])
-    expect(todas.filter((e) => e.ruta === null).map((e) => e.clave)).toEqual(['publicaciones'])
+    expect(todas.filter((e) => e.ruta === null)).toEqual([])
   })
 
   it('«Valores» no tiene entrada propia: se llega desde «Página de inicio»', () => {

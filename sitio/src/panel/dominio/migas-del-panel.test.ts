@@ -92,6 +92,29 @@ describe('migasDeRuta', () => {
     ])
   })
 
+  it('la edición, la nueva y «Categorías y etiquetas» cuelgan de «Publicaciones»', () => {
+    const seccion = [
+      { texto: 'Inicio', ruta: RUTA_DEL_INICIO },
+      { texto: 'Publicaciones', ruta: '/panel/publicaciones' },
+    ]
+    expect(migasDeRuta('/panel/publicaciones')).toEqual([
+      { texto: 'Inicio', ruta: RUTA_DEL_INICIO },
+      { texto: 'Publicaciones', ruta: null },
+    ])
+    expect(migasDeRuta('/panel/publicaciones/5')).toEqual([
+      ...seccion,
+      { texto: 'Editar publicación', ruta: null },
+    ])
+    expect(migasDeRuta('/panel/publicaciones/nueva')).toEqual([
+      ...seccion,
+      { texto: 'Nueva publicación', ruta: null },
+    ])
+    expect(migasDeRuta('/panel/publicaciones/categorias-y-etiquetas')).toEqual([
+      ...seccion,
+      { texto: 'Categorías y etiquetas', ruta: null },
+    ])
+  })
+
   it('una ruta que no es del menú se queda en «Inicio»', () => {
     expect(migasDeRuta('/panel/planesx')).toEqual([{ texto: 'Inicio', ruta: null }])
   })

@@ -93,6 +93,9 @@
   --color-pendiente-fondo: var(--estado-pendiente-fondo);
   --color-pendiente-borde: var(--estado-pendiente-borde);
   --color-pendiente-solido: var(--estado-pendiente-solido);
+  --color-en-curso: var(--estado-en-curso);
+  --color-en-curso-fondo: var(--estado-en-curso-fondo);
+  --color-en-curso-borde: var(--estado-en-curso-borde);
   --color-listo: var(--estado-listo);
   --color-listo-fondo: var(--estado-listo-fondo);
   --color-listo-borde: var(--estado-listo-borde);

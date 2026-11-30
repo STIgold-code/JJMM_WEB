@@ -29,7 +29,7 @@ describe('filasPendientes', () => {
     })
   })
 
-  it('«Ver» de un borrador sigue abriendo el documento en /admin (sección aún sin panel)', () => {
+  it('«Ver» de un borrador abre su edición en el panel', () => {
     const [, borrador] = filasPendientes(
       [mensaje(5, '2026-11-27T10:00:00Z')],
       [{ id: 7, titulo: 'Cierre del año', actualizado: '2026-11-26T10:00:00Z' }],
@@ -38,7 +38,7 @@ describe('filasPendientes', () => {
       titulo: 'Cierre del año',
       detalle: 'Borrador sin publicar',
       tipo: 'Publicación',
-      href: '/admin/collections/publicaciones/7',
+      href: '/panel/publicaciones/7',
       etiquetaDeAccion: 'Ver el borrador «Cierre del año»',
     })
   })

@@ -13,9 +13,10 @@ const dibujar = (rol: 'administrador' | 'editor', mensajesNuevos: number | null 
   renderToStaticMarkup(<NavegacionDelMenu grupos={menuDelPanel(rol, { mensajesNuevos })} />)
 
 describe('NavegacionDelMenu', () => {
-  it('los enlaces son el inicio (página actual), los mensajes, los planes, las áreas, la página de inicio, las sedes, los clientes, la guía, las imágenes y, para el administrador, los usuarios, los datos del estudio y el menú del sitio', () => {
+  it('los enlaces son el inicio (página actual), los mensajes, los planes, las áreas, la página de inicio, las sedes, los clientes, la guía, las publicaciones, las imágenes y, para el administrador, los usuarios, los datos del estudio y el menú del sitio', () => {
     const html = dibujar('administrador')
-    expect(html.match(/<a /g)).toHaveLength(12)
+    expect(html.match(/<a /g)).toHaveLength(13)
+    expect(html).toMatch(/<a [^>]*href="\/panel\/publicaciones"/)
     expect(html).toMatch(/<a [^>]*href="\/panel\/datos-del-estudio"/)
     expect(html).toMatch(/<a [^>]*href="\/panel\/menu-del-sitio"/)
     expect(html).toMatch(/<a aria-current="page"[^>]*href="\/panel"/)
@@ -29,13 +30,26 @@ describe('NavegacionDelMenu', () => {
     expect(html).toMatch(/<a [^>]*href="\/panel\/imagenes"/)
     expect(html).toMatch(/<a [^>]*href="\/panel\/usuarios"/)
     expect(html).not.toMatch(/<a aria-current="page"[^>]*href="\/panel\/mensajes"/)
-    expect(dibujar('editor').match(/<a /g)).toHaveLength(9)
+    expect(dibujar('editor').match(/<a /g)).toHaveLength(10)
   })
 
-  it('las secciones pendientes se ven deshabilitadas con «Próximamente», sin enlace', () => {
+  it('ya no queda ninguna sección «Próximamente» ni enlaces vacíos', () => {
     const html = dibujar('administrador')
-    expect(html).toMatch(/aria-disabled="true"[^>]*>.*Publicaciones.*Próximamente/)
+    expect(html).not.toContain('Próximamente')
     expect(html).not.toContain('href="#"')
+  })
+
+  it('en la edición de una publicación y en «Categorías y etiquetas», «Publicaciones» queda marcada', () => {
+    for (const actual of [
+      '/panel/publicaciones/5',
+      '/panel/publicaciones/categorias-y-etiquetas',
+    ]) {
+      ruta.actual = actual
+      const html = dibujar('editor')
+      ruta.actual = '/panel'
+      expect(html).toMatch(/<a aria-current="page"[^>]*href="\/panel\/publicaciones"/)
+      expect(html.match(/aria-current="page"/g)).toHaveLength(1)
+    }
   })
 
   it('en la edición de un área, «Áreas de servicio» queda marcada', () => {

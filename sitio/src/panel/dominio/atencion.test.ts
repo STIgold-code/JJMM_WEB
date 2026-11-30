@@ -38,11 +38,11 @@ describe('tarjetasDeAtencion', () => {
     expect(tarjetas.map((t) => t.clave)).toEqual(['borradores'])
   })
 
-  it('los mensajes llevan a /panel/mensajes (nuevos); los borradores, a /admin; los datos, abajo', () => {
+  it('los mensajes llevan a /panel/mensajes (nuevos); los borradores, al filtro «Borradores» de las publicaciones; los datos, abajo', () => {
     const tarjetas = tarjetasDeAtencion({ mensajesNuevos: 1, borradores: 1, datosPorCompletar: 1 })
     expect(tarjetas.map((t) => t.href)).toEqual([
       '/panel/mensajes',
-      '/admin/collections/publicaciones?where[_status][equals]=draft',
+      '/panel/publicaciones?filtro=borrador',
       '#lo-que-falta',
     ])
   })

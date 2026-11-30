@@ -55,6 +55,7 @@ describe('faltantesDelSitio', () => {
 
   it('las sedes llevan a su sección del panel', () => {
     expect(faltantesDelSitio(COMPLETO)[1]?.href).toBe('/panel/sedes')
+    expect(faltantesDelSitio(COMPLETO)[2]?.href).toBe('/panel/publicaciones')
   })
 
   it('pide la primera publicación del blog hasta que haya una publicada', () => {

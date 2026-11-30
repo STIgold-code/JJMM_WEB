@@ -9,10 +9,12 @@ function esClicSimple(evento: MouseEvent): boolean {
   return !evento.defaultPrevented && evento.button === 0 && !modificado
 }
 
-// Enlace que navegaría en esta pestaña (no `_blank` ni descarga), o `null`.
+// Enlace que navegaría en esta pestaña (no `_blank` ni descarga), o `null`. Un enlace dentro de un
+// texto que se está editando (el contenido de una publicación) no navega: el clic pone el cursor.
 function enlaceDelClic(evento: MouseEvent): HTMLAnchorElement | null {
   const enlace = evento.target instanceof Element ? evento.target.closest('a[href]') : null
   if (!(enlace instanceof HTMLAnchorElement)) return null
+  if (enlace.closest('[contenteditable="true"]')) return null
   return enlace.target === '_blank' || enlace.download ? null : enlace
 }
 

@@ -1,6 +1,6 @@
 import type { NombreDeIcono } from './iconos'
 import { RUTA_DE_MENSAJES } from './mensajes'
-import { listaEnAdmin } from './rutas-del-panel'
+import { rutaDePublicaciones } from './publicaciones'
 
 // Tarjetas «Requiere atención» del inicio. Cada conteo es `null` cuando la cuenta no puede
 // leer esa colección: la tarjeta no se muestra, nunca se inventa un cero.
@@ -41,7 +41,7 @@ const DEFINICIONES: readonly Definicion[] = [
     conPendiente: 'Revísalos y publícalos cuando estén listos',
     sinPendiente: 'No hay borradores pendientes',
     icono: 'periodico',
-    href: listaEnAdmin('publicaciones', '?where[_status][equals]=draft'),
+    href: rutaDePublicaciones({ filtro: 'borrador' }),
   },
   {
     clave: 'datos',

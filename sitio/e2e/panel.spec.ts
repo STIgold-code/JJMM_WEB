@@ -171,6 +171,22 @@ test.describe('Panel propio: sin sesión', () => {
     await expect(page.getByRole('heading', { level: 1, name: 'Ingresa al panel' })).toBeVisible()
   })
 
+  test('las publicaciones, su edición, la nueva y las categorías sin sesión llevan al ingreso', async ({
+    page,
+  }) => {
+    const rutas = [
+      '/panel/publicaciones?filtro=borrador&q=igv&pagina=2',
+      '/panel/publicaciones/nueva',
+      '/panel/publicaciones/1',
+      '/panel/publicaciones/categorias-y-etiquetas',
+    ]
+    for (const ruta of rutas) {
+      await page.goto(ruta)
+      await expect(page).toHaveURL(RUTA_DE_INGRESO)
+      await expect(page.getByRole('heading', { level: 1, name: 'Ingresa al panel' })).toBeVisible()
+    }
+  })
+
   test('/panel/imagenes sin sesión lleva al ingreso, aunque pida una imagen', async ({ page }) => {
     await page.goto('/panel/imagenes?filtro=clientes&imagen=1')
     await expect(page).toHaveURL(RUTA_DE_INGRESO)

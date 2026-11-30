@@ -1,6 +1,7 @@
 import { seccionDeLaRuta } from './menu-del-panel'
 import { RUTA_DEL_CARRUSEL } from './pagina-de-inicio'
 import { RUTA_DE_FILAS_DE_LA_TABLA } from './planes'
+import { RUTA_DE_CATEGORIAS_Y_ETIQUETAS, RUTA_DE_NUEVA_PUBLICACION } from './publicaciones'
 import { RUTA_DEL_INICIO } from './rutas-del-panel'
 import { RUTA_DE_LA_SECCION } from './seccion-del-inicio'
 import { RUTA_DE_NUEVA_SEDE } from './sedes'
@@ -21,11 +22,14 @@ const PAGINAS_CON_RUTA: Readonly<Record<string, string>> = {
   [RUTA_DE_LA_SECCION]: 'Sección del inicio',
   [RUTA_DE_VALORES]: 'Valores',
   [RUTA_DE_FILAS_DE_LA_TABLA]: 'Filas de la tabla',
+  [RUTA_DE_NUEVA_PUBLICACION]: 'Nueva publicación',
+  [RUTA_DE_CATEGORIAS_Y_ETIQUETAS]: 'Categorías y etiquetas',
 }
 const PAGINAS_INTERNAS: Readonly<Record<string, string>> = {
   planes: 'Editar plan',
   sedes: 'Editar sede',
   areas: 'Editar área',
+  publicaciones: 'Editar publicación',
 }
 
 const paginaInterna = (clave: string, ruta: string): string =>

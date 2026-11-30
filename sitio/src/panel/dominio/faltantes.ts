@@ -1,5 +1,5 @@
 import { rutaDeLaParte } from './guia-de-clientes'
-import { listaEnAdmin } from './rutas-del-panel'
+import { RUTA_DE_PUBLICACIONES } from './publicaciones'
 import { RUTA_DE_SEDES } from './sedes'
 
 // «Lo que falta completar»: solo lo que se puede calcular con los datos. Lo que no se puede
@@ -79,7 +79,7 @@ function publicaciones(publicadas: number | null): Faltante[] {
       actual: Math.min(publicadas, 1),
       total: 1,
       etiqueta: publicadas === 1 ? '1 publicada' : `${publicadas} publicadas`,
-      href: listaEnAdmin('publicaciones'),
+      href: RUTA_DE_PUBLICACIONES,
     }),
   ]
 }
