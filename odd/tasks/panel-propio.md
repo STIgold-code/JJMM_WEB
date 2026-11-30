@@ -249,4 +249,14 @@ Supuestos, marcados como tales (no son parte del encargo):
 - Pendiente de Gian: aprobar el despliegue en Railway y definir `CORREOS_CON_ACCESO_TECNICO` con su correo.
 - Comprobar tras desplegar: (1) la cookie `payload-token` con `Secure`, `HttpOnly`, `SameSite=Lax` y unas 8 horas; (2) un editor que abre `/admin` llega a `/panel`, y sin sesión `/admin` muestra el ingreso de Payload; (3) `/api/graphql` responde 404 y `/login` lleva a `/panel/ingreso`; (4) con la variable definida, el correo técnico sigue entrando a `/admin`; (5) borrar una imagen en uso, degradar al único administrador y borrar como editor por la API se rechazan; (6) guardar una publicación anterior a la regla no da error.
 
-Siguiente paso: despliegue y comprobación en producción de L20; después, las pruebas de escritura pendientes con Gian (carrusel, guía, datos del estudio, menú, publicar una entrada).
+**L21** (30/11/2026), Gian aprobó el despliegue («ya aprobé el deploy, revisa») y se comprobó en producción:
+- `/api/graphql` responde 404; `/login` termina en `/panel/ingreso`; el inicio público no tiene ningún enlace a `/admin`; `/`, `/guia` y `/blog` responden 200.
+- Sesión de administrador de 8 horas; la cookie `payload-token` no se ve desde JavaScript (`HttpOnly`) y el ingreso funciona por https con la cookie segura. No se leyó el atributo `Secure` en las herramientas del navegador.
+- Las 19 rutas del panel responden 200 con sesión y ninguna menciona `/admin`; «Mi cuenta» tiene «Cambiar correo».
+- Con una cuenta de editor temporal (creada y eliminada): abrir `/admin` termina en `/panel` sin mostrar nada de Payload; `DELETE` por la API a valores y a medios responde 403; intentar cambiarse el rol por la API lo deja como editor; «Usuarios» y «Datos del estudio» muestran «Solo para el administrador».
+- Tema claro con el sistema en modo oscuro: los campos ya no salen grises.
+- CI de `a5a73ba`: tipos, lint, pruebas, compilación y Playwright pasan; solo Lighthouse del inicio público sigue en rojo (LCP, anterior al panel).
+- No se probó, por ser destructivo sobre datos reales si la regla fallara: degradar o eliminar al único administrador y borrar una imagen en uso (quedan cubiertos por pruebas automáticas y por la revisión del código).
+- Producción quedó con 1 cuenta y 21 imágenes, como antes. `CORREOS_CON_ACCESO_TECNICO` sigue pendiente: el administrador todavía entra a `/admin`.
+
+Siguiente paso: definir la variable de acceso técnico y cambiar la contraseña del administrador (Gian); después, las pruebas de escritura pendientes con Gian (carrusel, guía, datos del estudio, menú, publicar una entrada).
