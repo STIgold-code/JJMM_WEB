@@ -7,6 +7,11 @@
 @source "../../panel";
 @source "./";
 
+/* El panel tiene un solo tema, el claro. Sin esto, las clases `dark:` de las primitivas de
+   shadcn/ui siguen al sistema operativo y a quien usa Windows en oscuro le salen campos y
+   botones grises. Con esta variante solo aplicarían bajo una clase `.dark`, que no se usa. */
+@custom-variant dark (&:is(.dark *));
+
 /* Tokens de la maqueta aprobada (`mockup/panel/panel.css`), con los nombres del tema de
    shadcn/ui. Tema claro por defecto. */
 :root {
