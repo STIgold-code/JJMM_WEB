@@ -23,6 +23,9 @@
     "generate:importmap": "cross-env NODE_OPTIONS=--no-deprecation WASABI_BUCKET=importmap WASABI_REGION=importmap WASABI_ENDPOINT=https://importmap.invalid WASABI_ACCESS_KEY_ID=importmap WASABI_SECRET_ACCESS_KEY=importmap payload generate:importmap"
   },
   "dependencies": {
+    "@lexical/list": "0.50.0",
+    "@lexical/react": "0.50.0",
+    "@lexical/rich-text": "0.50.0",
     "@payloadcms/db-postgres": "3.94.2",
     "@payloadcms/next": "3.94.2",
     "@payloadcms/richtext-lexical": "3.94.2",
@@ -33,6 +36,7 @@
     "cn": "0.5.2",
     "cross-env": "7.0.3",
     "graphql": "16.15.0",
+    "lexical": "0.50.0",
     "lucide-react": "1.82.0",
     "next": "16.4.6",
     "payload": "3.94.2",

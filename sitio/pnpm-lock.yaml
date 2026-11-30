@@ -8,6 +8,15 @@ importers:
 
   .:
     dependencies:
+      '@lexical/list':
+        specifier: 0.50.0
+        version: 0.50.0(typescript@5.9.3)
+      '@lexical/react':
+        specifier: 0.50.0
+        version: 0.50.0(react-dom@19.2.9(react@19.2.9))(react@19.2.9)(typescript@5.9.3)(yjs@13.6.33)
+      '@lexical/rich-text':
+        specifier: 0.50.0
+        version: 0.50.0(typescript@5.9.3)
       '@payloadcms/db-postgres':
         specifier: 3.94.2
         version: 3.94.2(@opentelemetry/api@1.10.0)(payload@3.94.2(graphql@16.15.0)(typescript@5.9.3))
@@ -38,6 +47,9 @@ importers:
       graphql:
         specifier: 16.15.0
         version: 16.15.0
+      lexical:
+        specifier: 0.50.0
+        version: 0.50.0(typescript@5.9.3)
       lucide-react:
         specifier: 1.82.0
         version: 1.82.0(@types/react@19.2.14)(react@19.2.9)
