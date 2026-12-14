@@ -10,7 +10,7 @@ import { crearLecturaDePublicaciones } from '@/panel/infraestructura/lectura-de-
 import { exigirSesion, rolDeLaSesion } from '@/panel/infraestructura/sesion-del-panel'
 import { crearRepositorioDeTextosDePagina } from '@/panel/infraestructura/textos-de-pagina-payload'
 
-export const metadata: Metadata = { title: 'Publicaciones' }
+export const metadata: Metadata = { title: 'Blog' }
 
 interface Props {
   searchParams: Promise<Readonly<Record<string, string | string[] | undefined>>>

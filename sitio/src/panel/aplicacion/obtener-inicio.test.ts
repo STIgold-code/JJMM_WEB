@@ -16,6 +16,7 @@ const repositorio = (cambios: Partial<RepositorioDelInicio> = {}): RepositorioDe
     clientesActivos: 11,
     avisosActivos: 3,
     vencimientos: 14,
+    entradasDelBlog: 0,
   }),
   leerAvance: async () => ({
     digitosDelCronograma: 0,
@@ -34,7 +35,7 @@ describe('obtenerInicio', () => {
       ['borradores', 1],
       ['datos', 3],
     ])
-    expect(inicio.cifras).toHaveLength(6)
+    expect(inicio.cifras).toHaveLength(7)
     expect(inicio.pendientes?.map((f) => f.clave)).toEqual(['mensaje-1', 'borrador-9'])
     expect(inicio.faltantes.map((f) => f.clave)).toEqual([
       'cronograma',

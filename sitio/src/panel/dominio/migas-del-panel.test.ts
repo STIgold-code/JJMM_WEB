@@ -92,14 +92,14 @@ describe('migasDeRuta', () => {
     ])
   })
 
-  it('la edición, la nueva y «Categorías y etiquetas» cuelgan de «Publicaciones»', () => {
+  it('la edición, la nueva y «Categorías y etiquetas» cuelgan de «Blog»', () => {
     const seccion = [
       { texto: 'Inicio', ruta: RUTA_DEL_INICIO },
-      { texto: 'Publicaciones', ruta: '/admin/publicaciones' },
+      { texto: 'Blog', ruta: '/admin/publicaciones' },
     ]
     expect(migasDeRuta('/admin/publicaciones')).toEqual([
       { texto: 'Inicio', ruta: RUTA_DEL_INICIO },
-      { texto: 'Publicaciones', ruta: null },
+      { texto: 'Blog', ruta: null },
     ])
     expect(migasDeRuta('/admin/publicaciones/5')).toEqual([
       ...seccion,

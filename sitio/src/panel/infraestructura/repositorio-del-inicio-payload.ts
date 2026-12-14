@@ -52,17 +52,26 @@ async function listarBorradores(c: Contexto, limite: number): Promise<BorradorPe
 }
 
 async function contarContenido(c: Contexto): Promise<ConteosDelSitio> {
-  const [planes, areas, sedesActivas, clientesActivos, avisosActivos, vencimientos] =
+  const [planes, areas, sedesActivas, clientesActivos, avisosActivos, vencimientos, entradas] =
     await Promise.all([
-      // Solo los visibles: es lo que publica el sitio.
+      // Solo lo visible: es lo que publica el sitio (las entradas, las publicadas).
       c.contar('planes', ACTIVOS),
       c.contar('areas-de-servicio'),
       c.contar('sedes', ACTIVOS),
       c.contar('clientes', ACTIVOS),
       c.contar('avisos-para-clientes', ACTIVOS),
       c.contar('vencimientos'),
+      c.contar('publicaciones', PUBLICADAS),
     ])
-  return { planes, areas, sedesActivas, clientesActivos, avisosActivos, vencimientos }
+  return {
+    planes,
+    areas,
+    sedesActivas,
+    clientesActivos,
+    avisosActivos,
+    vencimientos,
+    entradasDelBlog: entradas,
+  }
 }
 
 // El cronograma más reciente (año y mes) es el que muestra la Guía de clientes.

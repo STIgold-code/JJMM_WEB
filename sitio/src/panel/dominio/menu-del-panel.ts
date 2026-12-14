@@ -89,6 +89,7 @@ const MENU: readonly DefinicionDeGrupo[] = [
       entrada('pagina-de-inicio', 'Página de inicio', 'diseno', RUTA_DE_LA_PAGINA_DE_INICIO),
       entrada('sedes', 'Sedes', 'pin', RUTA_DE_SEDES),
       entrada('clientes', 'Clientes', 'edificio', RUTA_DE_CLIENTES),
+      entrada('publicaciones', 'Blog', 'periodico', RUTA_DE_PUBLICACIONES),
     ],
   },
   {
@@ -96,7 +97,6 @@ const MENU: readonly DefinicionDeGrupo[] = [
     soloAdministrador: false,
     entradas: [
       entrada('guia', 'Guía de clientes', 'libro', RUTA_DE_LA_GUIA),
-      entrada('publicaciones', 'Publicaciones', 'periodico', RUTA_DE_PUBLICACIONES),
       entrada('medios', 'Imágenes', 'imagen', RUTA_DE_IMAGENES),
     ],
   },

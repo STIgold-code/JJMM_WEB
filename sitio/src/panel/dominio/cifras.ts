@@ -3,6 +3,7 @@ import { RUTA_DE_CLIENTES } from './clientes'
 import { rutaDeLaParte } from './guia-de-clientes'
 import type { NombreDeIcono } from './iconos'
 import { RUTA_DE_PLANES } from './planes'
+import { RUTA_DE_PUBLICACIONES } from './publicaciones'
 import { RUTA_DE_SEDES } from './sedes'
 
 // «Lo que publica hoy el sitio»: cifras reales del contenido. `null` = la cuenta no puede
@@ -14,6 +15,7 @@ export interface ConteosDelSitio {
   clientesActivos: number | null
   avisosActivos: number | null
   vencimientos: number | null
+  entradasDelBlog: number | null
 }
 
 export interface Cifra {
@@ -75,6 +77,13 @@ const DEFINICIONES: readonly Definicion[] = [
     etiqueta: 'Vencimientos',
     icono: 'calendario',
     ruta: rutaDeLaParte('vencimientos'),
+  },
+  {
+    clave: 'blog',
+    conteo: 'entradasDelBlog',
+    etiqueta: 'Entradas del blog',
+    icono: 'periodico',
+    ruta: RUTA_DE_PUBLICACIONES,
   },
 ]
 

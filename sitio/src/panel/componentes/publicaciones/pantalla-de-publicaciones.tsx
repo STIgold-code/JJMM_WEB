@@ -28,11 +28,11 @@ function Cabecera({ textosDelBlog }: Pick<Props, 'textosDelBlog'>) {
     <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
       <div className="grid gap-1">
         <h1 className="font-marca text-[1.75rem] leading-[1.15] font-medium tracking-[0.005em] text-balance max-sm:text-2xl">
-          Publicaciones
+          Blog
         </h1>
         <p className="max-w-[60ch] text-muted-foreground">
-          Los artículos del blog. Un borrador solo lo ve el equipo; se muestra en el sitio cuando lo
-          publicas.
+          Las entradas del blog del sitio. Un borrador solo lo ve el equipo; se muestra en el sitio
+          cuando lo publicas.
         </p>
       </div>
       <div className="flex flex-wrap gap-2">

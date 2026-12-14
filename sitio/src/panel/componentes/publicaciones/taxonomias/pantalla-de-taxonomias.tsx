@@ -54,7 +54,7 @@ export function PantallaDeTaxonomias({ datos, puedeEliminar }: Props) {
   return (
     <div className="max-w-[48rem]">
       <CabeceraDeEdicion
-        volverA={{ ruta: RUTA_DE_PUBLICACIONES, texto: 'Publicaciones' }}
+        volverA={{ ruta: RUTA_DE_PUBLICACIONES, texto: 'Blog' }}
         titulo="Categorías y etiquetas"
         bajada="Cómo se ordena el blog. Cada publicación tiene una categoría y puede tener varias etiquetas; cada una tiene su propia página en el blog."
       />

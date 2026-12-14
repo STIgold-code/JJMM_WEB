@@ -9,6 +9,7 @@ const TODAS = {
   clientesActivos: 11,
   avisosActivos: 3,
   vencimientos: 14,
+  entradasDelBlog: 5,
 }
 
 describe('cifrasDelSitio', () => {
@@ -22,12 +23,18 @@ describe('cifrasDelSitio', () => {
       ['Clientes en el inicio', 11, 'edificio'],
       ['Avisos para clientes', 3, 'libro'],
       ['Vencimientos', 14, 'calendario'],
+      ['Entradas del blog', 5, 'periodico'],
     ])
   })
 
   it('omite la cifra que la cuenta no puede leer', () => {
     const cifras = cifrasDelSitio({ ...TODAS, planes: null, vencimientos: null })
-    expect(cifras.map((c) => c.clave)).toEqual(['areas', 'sedes', 'clientes', 'avisos'])
+    expect(cifras.map((c) => c.clave)).toEqual(['areas', 'sedes', 'clientes', 'avisos', 'blog'])
+  })
+
+  it('«Entradas del blog» lleva al blog del panel, también con cero', () => {
+    const blog = cifrasDelSitio({ ...TODAS, entradasDelBlog: 0 }).find((c) => c.clave === 'blog')
+    expect(blog).toMatchObject({ cantidad: 0, href: '/admin/publicaciones' })
   })
 
   it('«Planes» y «Sedes activas» llevan a su sección del panel', () => {

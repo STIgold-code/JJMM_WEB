@@ -32,10 +32,22 @@ describe('menuDelPanel', () => {
     expect.objectContaining({ clave: 'pagina-de-inicio', ruta: '/admin/pagina-de-inicio' }),
     expect.objectContaining({ clave: 'sedes', ruta: '/admin/sedes' }),
     expect.objectContaining({ clave: 'clientes', ruta: '/admin/clientes' }),
-    expect.objectContaining({ clave: 'guia', ruta: '/admin/guia' }),
     expect.objectContaining({ clave: 'publicaciones', ruta: '/admin/publicaciones' }),
+    expect.objectContaining({ clave: 'guia', ruta: '/admin/guia' }),
     expect.objectContaining({ clave: 'medios', ruta: '/admin/imagenes' }),
   ]
+
+  it('el blog se llama «Blog» y está en «Sitio web», con lo que ve el público', () => {
+    const sitioWeb = menuDelPanel('editor', { mensajesNuevos: 0 }).find(
+      (g) => g.titulo === 'Sitio web',
+    )
+    expect(sitioWeb?.entradas.map((e) => e.texto)).toEqual([
+      'Página de inicio',
+      'Sedes',
+      'Clientes',
+      'Blog',
+    ])
+  })
 
   it('para el editor tienen ruta todas sus secciones, publicaciones incluidas', () => {
     const todas = entradas(menuDelPanel('editor', { mensajesNuevos: 0 }))
