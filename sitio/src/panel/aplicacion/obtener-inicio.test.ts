@@ -21,6 +21,7 @@ const repositorio = (cambios: Partial<RepositorioDelInicio> = {}): RepositorioDe
     digitosDelCronograma: 0,
     sedes: { activas: 2, conCelular: 2 },
     publicadas: 0,
+    introduccionDelBlog: false,
   }),
   ...cambios,
 })
@@ -31,11 +32,16 @@ describe('obtenerInicio', () => {
     expect(inicio.tarjetas.map(({ clave, cantidad }) => [clave, cantidad])).toEqual([
       ['mensajes', 2],
       ['borradores', 1],
-      ['datos', 2],
+      ['datos', 3],
     ])
     expect(inicio.cifras).toHaveLength(6)
     expect(inicio.pendientes?.map((f) => f.clave)).toEqual(['mensaje-1', 'borrador-9'])
-    expect(inicio.faltantes.map((f) => f.clave)).toEqual(['cronograma', 'sedes', 'publicaciones'])
+    expect(inicio.faltantes.map((f) => f.clave)).toEqual([
+      'cronograma',
+      'sedes',
+      'publicaciones',
+      'introduccion-del-blog',
+    ])
   })
 
   it('sin permiso para leer mensajes ni publicaciones, no muestra sus tarjetas ni la tabla', async () => {
@@ -54,7 +60,12 @@ describe('obtenerInicio', () => {
   it('si no hay nada que medir, no muestra la tarjeta «Datos por completar»', async () => {
     const inicio = await obtenerInicio(
       repositorio({
-        leerAvance: async () => ({ digitosDelCronograma: null, sedes: null, publicadas: null }),
+        leerAvance: async () => ({
+          digitosDelCronograma: null,
+          sedes: null,
+          publicadas: null,
+          introduccionDelBlog: null,
+        }),
       }),
     )
     expect(inicio.tarjetas.map((t) => t.clave)).toEqual(['mensajes', 'borradores'])

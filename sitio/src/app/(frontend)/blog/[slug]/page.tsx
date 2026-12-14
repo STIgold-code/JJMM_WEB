@@ -3,8 +3,9 @@ import { notFound } from 'next/navigation'
 
 import { ArticuloDePublicacion } from '@/modulos/blog/componentes/articulo-de-publicacion'
 import { metadatosDePublicacion } from '@/modulos/blog/componentes/metadatos-del-blog'
-import { obtenerPublicacion } from '@/modulos/blog/componentes/obtener-blog'
+import { obtenerPaginaDelBlog, obtenerPublicacion } from '@/modulos/blog/componentes/obtener-blog'
 import { PublicacionesSimilares } from '@/modulos/blog/componentes/publicaciones-similares'
+import { migasDeLaPublicacion } from '@/modulos/blog/dominio/migas-del-blog'
 
 import type { PropsConSlug } from '../parametros-de-ruta'
 import { ContenidoEnriquecido } from './contenido-enriquecido'
@@ -17,7 +18,9 @@ export async function generateMetadata({ params }: PropsConSlug): Promise<Metada
 
 // /blog/<slug>: detalle de una publicación publicada. Un borrador o un slug desconocido da 404.
 export default async function PaginaDePublicacion({ params }: PropsConSlug) {
-  const resultado = await obtenerPublicacion((await params).slug)
+  const { slug } = await params
+  // La página del blog ya la lee el JSON-LD (en caché): las migas usan el mismo título.
+  const [resultado, textos] = await Promise.all([obtenerPublicacion(slug), obtenerPaginaDelBlog()])
   if (!resultado) notFound()
   const { publicacion, similares } = resultado
   return (
@@ -27,7 +30,7 @@ export default async function PaginaDePublicacion({ params }: PropsConSlug) {
         titulo={publicacion.titulo}
         extracto={publicacion.extracto}
         imagen={publicacion.imagen}
-        categoria={publicacion.categoria}
+        migas={migasDeLaPublicacion(textos?.titulo ?? '', publicacion.categoria)}
         etiquetas={publicacion.etiquetas}
         fechaDePublicacion={publicacion.fechaDePublicacion}
       >

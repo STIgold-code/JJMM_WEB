@@ -11,6 +11,8 @@ import type {
 
 export interface ListadoDePublicaciones {
   publicaciones: readonly ResumenDePublicacion[]
+  // Publicaciones del listado en todas sus páginas.
+  total: number
   paginacion: Paginacion
 }
 
@@ -23,6 +25,6 @@ export function crearListarPublicaciones(repositorio: RepositorioListadoDePublic
     const porPagina = PUBLICACIONES_POR_PAGINA
     const { publicaciones, total } = await repositorio.listar(filtro, { pagina, porPagina })
     const paginacion = calcularPaginacion(total, pagina, porPagina)
-    return paginacion ? { publicaciones, paginacion } : null
+    return paginacion ? { publicaciones, total, paginacion } : null
   }
 }

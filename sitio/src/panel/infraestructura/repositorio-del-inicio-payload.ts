@@ -1,4 +1,4 @@
-import type { Payload } from 'payload'
+import type { GlobalSlug, Payload } from 'payload'
 
 import type { RepositorioDelInicio } from '../aplicacion/obtener-inicio'
 import type { ConteosDelSitio } from '../dominio/cifras'
@@ -14,7 +14,10 @@ const PUBLICADAS = { _status: { equals: 'published' } }
 // Más sedes que esto no tiene el estudio; el límite evita traer una lista sin tope.
 const LIMITE_DE_SEDES = 50
 
-type Contexto = ReturnType<typeof crearConsultas> & { payload: Payload }
+type Contexto = ReturnType<typeof crearConsultas> & {
+  payload: Payload
+  puedeLeerGlobal: (slug: GlobalSlug) => boolean
+}
 
 async function listarMensajesNuevos(
   c: Contexto,
@@ -86,18 +89,30 @@ async function sedesConCelular(c: Contexto): Promise<AvanceDelSitio['sedes']> {
   return { activas: docs.length, conCelular }
 }
 
+// La introducción de /blog: escrita si tiene texto. La global es de lectura pública.
+async function introduccionDelBlog(c: Contexto): Promise<boolean | null> {
+  if (!c.puedeLeerGlobal('pagina-del-blog')) return null
+  const pagina = await c.payload.findGlobal({ slug: 'pagina-del-blog', ...c.lectura })
+  return Boolean(pagina.introduccion?.trim())
+}
+
 async function leerAvance(c: Contexto): Promise<AvanceDelSitio> {
-  const [digitos, sedes, publicadas] = await Promise.all([
+  const [digitos, sedes, publicadas, introduccion] = await Promise.all([
     digitosDelCronograma(c),
     sedesConCelular(c),
     c.contar('publicaciones', PUBLICADAS),
+    introduccionDelBlog(c),
   ])
-  return { digitosDelCronograma: digitos, sedes, publicadas }
+  return { digitosDelCronograma: digitos, sedes, publicadas, introduccionDelBlog: introduccion }
 }
 
 // Adaptador de Payload del inicio del panel. Cada lectura usa los permisos de la sesión.
 export function crearRepositorioDelInicio(sesion: SesionDelPanel): RepositorioDelInicio {
-  const c: Contexto = { ...crearConsultas(sesion), payload: sesion.payload }
+  const c: Contexto = {
+    ...crearConsultas(sesion),
+    payload: sesion.payload,
+    puedeLeerGlobal: (slug) => sesion.permisos.globals?.[slug]?.read === true,
+  }
   return {
     contarMensajesNuevos: () => c.contar('mensajes-de-contacto', NUEVOS),
     contarBorradores: () => c.contar('publicaciones', BORRADORES),

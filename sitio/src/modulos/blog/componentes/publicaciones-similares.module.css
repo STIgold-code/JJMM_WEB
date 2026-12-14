@@ -1,16 +1,21 @@
+/* Misma columna que el artículo (48rem), así los bordes izquierdos coinciden. */
 .similares {
-  padding-block: 3rem 4.5rem;
-  border-top: 1px solid var(--linea);
+  max-width: calc(48rem + 2 * var(--borde));
+  padding-block: 0 4.5rem;
 }
 
 .similares h2 {
-  margin-bottom: 1.75rem;
+  padding-top: 2.5rem;
+  margin-bottom: 1.5rem;
+  border-top: 1px solid var(--linea);
   font-size: 1.8rem;
   color: var(--azul-noche);
 }
 
+/* Las columnas que caben en la columna del artículo; una sola en el celular. */
 .lista {
   display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
   gap: 1.5rem;
 }
 
@@ -20,7 +25,7 @@
   align-content: start;
 }
 
-.item img {
+.portada {
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 9;
@@ -45,10 +50,4 @@
 .fecha {
   font-size: 0.85rem;
   color: var(--tinta-suave);
-}
-
-@media (min-width: 46rem) {
-  .lista {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
 }

@@ -46,6 +46,7 @@ const repositorio = (
   listarEtiquetas: async () => [],
   imagenes: async (ids) => ids.map(IMAGEN),
   nombreDelSitio: async () => 'Estudio',
+  tituloDelBlog: async () => 'Novedades',
 })
 
 const AHORA = new Date('2026-11-28T15:00:00.000Z')
@@ -90,6 +91,7 @@ describe('obtenerNuevaPublicacion', () => {
   it('empieza vacía, como borrador sin guardar y con la fecha de ahora en Lima', async () => {
     const datos = await obtenerNuevaPublicacion(repositorio(null), AHORA)
     expect(datos.publicacion).toBeNull()
+    expect(datos.tituloDelBlog).toBe('Novedades')
     expect(datos.formulario).toMatchObject({
       titulo: '',
       fecha: '2026-11-28T10:00',

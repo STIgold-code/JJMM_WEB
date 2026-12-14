@@ -1,3 +1,5 @@
+import { accionesDelBlogVacio } from '@/modulos/blog/dominio/presentacion-del-listado'
+
 import type { Aviso } from './respuesta-al-mensaje'
 
 // «Textos de la página» de /guia (global `guia-de-clientes`) y /blog (global `pagina-del-blog`):
@@ -15,6 +17,8 @@ export interface CampoDeTextos {
   obligatorio: boolean
   maximo: number
   varias: boolean
+  // Dónde aparece en el sitio, si no es evidente.
+  ayuda?: string
 }
 
 interface DescripcionDePagina {
@@ -57,11 +61,19 @@ export const PAGINAS: Readonly<Record<PaginaConTextos, DescripcionDePagina>> = {
   blog: {
     ruta: '/blog',
     titulo: 'Textos de la página del blog',
-    descripcion: 'Lo que se ve en /blog arriba de las publicaciones.',
+    descripcion:
+      'Lo que se ve en /blog: el encabezado sobre las publicaciones y el texto cuando todavía no hay ninguna.',
     campos: [
       campo('titulo', 'Título'),
-      INTRODUCCION,
-      campo('textoSinPublicaciones', 'Texto cuando no hay publicaciones'),
+      {
+        ...INTRODUCCION,
+        ayuda: 'Opcional. Aparece en /blog debajo del título, arriba de la lista de publicaciones.',
+      },
+      {
+        ...campo('textoSinPublicaciones', 'Texto cuando no hay publicaciones'),
+        ayuda:
+          'Aparece en /blog mientras no haya publicaciones publicadas, con los botones de WhatsApp y de la guía de clientes.',
+      },
     ],
     aviso: { titulo: 'Textos guardados', detalle: 'La página /blog ya muestra los textos nuevos.' },
   },
@@ -81,6 +93,9 @@ export interface TextosDePaginaGuardados {
   // Para la vista de Google: el nombre que agrega la plantilla del título y la descripción del
   // sitio, que se usa si la página no tiene la suya ni introducción.
   google: { nombreDelSitio: string; descripcionDelSitio: string }
+  // Enlace de WhatsApp del sitio (`configuracion-del-sitio`) para la vista del blog vacío; `null`
+  // si no hay celular de WhatsApp: el sitio no dibuja ese botón.
+  whatsapp: string | null
 }
 
 export const camposDelFormulario = (pagina: PaginaConTextos): string[] => [
@@ -105,6 +120,16 @@ export function vistaDeGoogle(formulario: FormularioDeTextos, guardados: TextosD
     ruta: PAGINAS[guardados.pagina].ruta,
     titulo: nombreDelSitio ? `${titulo} | ${nombreDelSitio}` : titulo,
     descripcion: texto('seoDescripcion') || texto('introduccion') || descripcionDelSitio,
+  }
+}
+
+// Lo que muestra /blog con estos textos, con las reglas del sitio: la introducción sobre la lista
+// (sin texto, nada) y el estado vacío con sus acciones (`accionesDelBlogVacio`).
+export function vistaDelBlog(formulario: FormularioDeTextos, guardados: TextosDePaginaGuardados) {
+  return {
+    introduccion: formulario.introduccion?.trim() || null,
+    textoVacio: formulario.textoSinPublicaciones?.trim() ?? '',
+    acciones: accionesDelBlogVacio(guardados.whatsapp),
   }
 }
 

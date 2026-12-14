@@ -16,6 +16,7 @@ import { Campo } from '../comunes/campo'
 import { HojaDeEdicion } from '../comunes/hoja-de-edicion'
 import { useFormularioEnHoja } from '../comunes/use-formulario-en-hoja'
 import { VistaDeGoogle } from './vista-de-google'
+import { VistaDeLaPaginaDelBlog } from './vista-de-la-pagina-del-blog'
 
 interface Props {
   guardados: TextosDePaginaGuardados
@@ -48,7 +49,7 @@ function CamposDeLaPagina(props: PropsDeCampos & { guardados: TextosDePaginaGuar
         etiqueta={campo.etiqueta}
         rows={3}
         maxLength={campo.maximo}
-        ayuda="Opcional."
+        ayuda={campo.ayuda ?? 'Opcional.'}
         {...enlace(campo.nombre)}
       />
     ) : (
@@ -57,6 +58,7 @@ function CamposDeLaPagina(props: PropsDeCampos & { guardados: TextosDePaginaGuar
         etiqueta={campo.etiqueta}
         required={campo.obligatorio}
         maxLength={campo.maximo}
+        ayuda={campo.ayuda}
         {...enlace(campo.nombre)}
       />
     ),
@@ -122,6 +124,9 @@ export function HojaDeTextosDePagina({ guardados, alCerrar }: Props) {
       alGuardar={edicion.guardar}
     >
       <CamposDeLaPagina {...campos} />
+      {pagina === 'blog' && (
+        <VistaDeLaPaginaDelBlog formulario={edicion.formulario} guardados={guardados} />
+      )}
       <Google {...campos} />
     </HojaDeEdicion>
   )

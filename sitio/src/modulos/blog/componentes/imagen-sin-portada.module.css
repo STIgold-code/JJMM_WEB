@@ -1,0 +1,13 @@
+/* Misma proporción que las imágenes de las tarjetas (16:9). */
+.sinPortada {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: linear-gradient(135deg, var(--cielo), #d6e4f1);
+}
+
+.sinPortada img {
+  width: 36%;
+  height: auto;
+}

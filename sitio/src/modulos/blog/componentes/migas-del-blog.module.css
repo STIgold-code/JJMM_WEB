@@ -1,0 +1,41 @@
+.migas ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.1rem 0.5rem;
+  font-size: 0.95rem;
+  color: var(--tinta-suave);
+}
+
+.migas li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* El separador es decorativo: el texto alternativo vacío evita que se lea. */
+.migas li + li::before {
+  content: '›';
+  content: '›' / '';
+  font-size: 1.15em;
+  line-height: 1;
+}
+
+.migas a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  font-weight: 600;
+  color: var(--azul);
+  text-decoration: none;
+}
+
+.migas a:hover {
+  color: var(--azul-hondo);
+  text-decoration: underline;
+}
+
+.migas [aria-current] {
+  font-weight: 600;
+  color: var(--tinta);
+}

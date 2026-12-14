@@ -2,8 +2,9 @@ import { expect, test } from '@playwright/test'
 
 import { infraccionesDeAccesibilidad } from './accesibilidad'
 
-// Requiere la base con la carga inicial (`pnpm semilla`), que guarda la página del blog.
-// Las publicaciones no forman parte de la semilla: estas pruebas no dependen de que existan.
+// Requiere la base con la carga inicial (`pnpm semilla`), que guarda la página del blog y los
+// datos del estudio. Las publicaciones no forman parte de la semilla: el listado muestra su
+// estado vacío y estas pruebas no dependen de que existan publicaciones.
 
 test.describe('Blog', () => {
   test('el listado responde con su encabezado principal', async ({ page }) => {
@@ -11,6 +12,21 @@ test.describe('Blog', () => {
 
     expect(respuesta?.status()).toBe(200)
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  })
+
+  test('sin publicaciones ofrece escribir por WhatsApp y ver la guía de clientes', async ({
+    page,
+  }) => {
+    await page.goto('/blog')
+    const principal = page.getByRole('main')
+
+    const whatsapp = principal.getByRole('link', { name: 'Escríbenos por WhatsApp' })
+    await expect(whatsapp).toBeVisible()
+    await expect(whatsapp).toHaveAttribute('href', /^https:\/\/wa\.me\/519\d{8}(\?text=.+)?$/)
+
+    const guia = principal.getByRole('link', { name: 'Ver la guía de clientes' })
+    await expect(guia).toBeVisible()
+    await expect(guia).toHaveAttribute('href', '/guia')
   })
 
   test('el listado no tiene infracciones de accesibilidad WCAG 2.1 AA', async ({ page }) => {

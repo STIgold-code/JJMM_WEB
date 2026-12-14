@@ -6,13 +6,15 @@ import { propsDeRevelado } from '@/compartido/componentes/revelado/props-de-reve
 import type { ResumenDePublicacion } from '../dominio/publicacion'
 import { rutaDePublicacion } from '../dominio/rutas-del-blog'
 import { FechaDePublicacion } from './fecha-de-publicacion'
+import { ImagenSinPortada } from './imagen-sin-portada'
 import estilos from './publicaciones-similares.module.css'
 
 interface PropsPublicacionesSimilares {
   publicaciones: readonly ResumenDePublicacion[]
 }
 
-// Otras publicaciones de la misma categoría. Sin ninguna, la sección no se dibuja.
+// Otras publicaciones de la misma categoría, en la columna del artículo. Sin ninguna, la sección
+// no se dibuja.
 export function PublicacionesSimilares({ publicaciones }: PropsPublicacionesSimilares) {
   if (publicaciones.length === 0) return null
   return (
@@ -23,13 +25,16 @@ export function PublicacionesSimilares({ publicaciones }: PropsPublicacionesSimi
           <li key={slug} {...propsDeRevelado({ retraso: indice * 0.15, clase: estilos.item })}>
             {imagen ? (
               <Image
+                className={estilos.portada}
                 src={imagen.url}
                 alt=""
                 width={imagen.ancho}
                 height={imagen.alto}
-                sizes="(min-width: 46rem) 14rem, 100vw"
+                sizes="(min-width: 52rem) 15rem, 100vw"
               />
-            ) : null}
+            ) : (
+              <ImagenSinPortada clase={estilos.portada} />
+            )}
             <h3>
               <Link href={rutaDePublicacion(slug)}>{titulo}</Link>
             </h3>

@@ -3,13 +3,19 @@ import { notFound } from 'next/navigation'
 
 import { ListadoDelBlog } from '@/modulos/blog/componentes/listado-del-blog'
 import { metadatosDeListado } from '@/modulos/blog/componentes/metadatos-del-blog'
-import { listarPorCategoria, obtenerPaginaDelBlog } from '@/modulos/blog/componentes/obtener-blog'
+import {
+  listarPorCategoria,
+  obtenerAccionesDelBlogVacio,
+  obtenerPaginaDelBlog,
+} from '@/modulos/blog/componentes/obtener-blog'
+import { migasDelListado } from '@/modulos/blog/dominio/migas-del-blog'
 import { leerNumeroDePagina } from '@/modulos/blog/dominio/paginacion'
 import { rutaDeCategoria } from '@/modulos/blog/dominio/rutas-del-blog'
 
 import type { PropsDeListadoConSlug } from '../../parametros-de-ruta'
 
-const ANTETITULO = 'Categoría'
+// Prefijo del título de la pestaña y de Google («Categoría: Tributación»).
+const PREFIJO_DEL_TITULO = 'Categoría'
 
 async function leerRuta({ params, searchParams }: PropsDeListadoConSlug) {
   const [{ slug }, busqueda] = await Promise.all([params, searchParams])
@@ -23,7 +29,7 @@ export async function generateMetadata(props: PropsDeListadoConSlug): Promise<Me
   const { nombre } = resultado.categoria
   const rutaBase = rutaDeCategoria(resultado.categoria.slug)
   return metadatosDeListado({
-    titulo: `${ANTETITULO}: ${nombre}`,
+    titulo: `${PREFIJO_DEL_TITULO}: ${nombre}`,
     descripcion: null,
     rutaBase,
     pagina,
@@ -34,19 +40,22 @@ export async function generateMetadata(props: PropsDeListadoConSlug): Promise<Me
 export default async function PaginaDeCategoria(props: PropsDeListadoConSlug) {
   const { slug, pagina } = await leerRuta(props)
   if (!pagina) notFound()
-  const [textos, resultado] = await Promise.all([
+  const [textos, resultado, acciones] = await Promise.all([
     obtenerPaginaDelBlog(),
     listarPorCategoria(slug, pagina),
+    obtenerAccionesDelBlogVacio(),
   ])
   if (!textos || !resultado) notFound()
+  const { categoria, listado } = resultado
   return (
     <ListadoDelBlog
-      titulo={resultado.categoria.nombre}
-      antetitulo={ANTETITULO}
+      titulo={categoria.nombre}
+      migas={migasDelListado(textos.titulo, categoria.nombre)}
       introduccion={null}
-      textoVacio={textos.textoSinPublicaciones}
-      listado={resultado.listado}
-      rutaBase={rutaDeCategoria(resultado.categoria.slug)}
+      vacio={{ texto: textos.textoSinPublicaciones, acciones }}
+      listado={listado}
+      contexto={{ tipo: 'categoria', slug: categoria.slug }}
+      rutaBase={rutaDeCategoria(categoria.slug)}
     />
   )
 }

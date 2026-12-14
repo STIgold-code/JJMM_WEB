@@ -1,39 +1,38 @@
 import Image from 'next/image'
-import Link from 'next/link'
 import type { ReactNode } from 'react'
 
 import type { Imagen } from '@/compartido/dominio/imagen'
 
-import type { Categoria, Etiqueta } from '../dominio/publicacion'
-import { rutaDeCategoria } from '../dominio/rutas-del-blog'
+import type { MigaVisible } from '../dominio/migas-del-blog'
+import type { Etiqueta } from '../dominio/publicacion'
 import estilos from './articulo-de-publicacion.module.css'
 import { EtiquetasDePublicacion } from './etiquetas-de-publicacion'
 import { FechaDePublicacion } from './fecha-de-publicacion'
+import { MigasDelBlog } from './migas-del-blog'
 
 interface PropsArticuloDePublicacion {
   titulo: string
   extracto: string
   imagen: Imagen | null
-  categoria: Categoria | null
+  // «Blog › Categoría» sobre el título (`migasDeLaPublicacion`): la vuelta al blog.
+  migas: readonly MigaVisible[]
   etiquetas: readonly Etiqueta[]
   fechaDePublicacion: string
   // Contenido enriquecido ya dibujado por la ruta.
   children: ReactNode
 }
 
-// Detalle de una publicación: encabezado, imagen principal y contenido.
+// Detalle de una publicación: migas, encabezado, imagen principal y contenido.
 export function ArticuloDePublicacion(props: PropsArticuloDePublicacion) {
-  const { titulo, extracto, imagen, categoria, etiquetas, fechaDePublicacion, children } = props
+  const { titulo, extracto, imagen, migas, etiquetas, fechaDePublicacion, children } = props
   return (
     <article className={`${estilos.articulo} contenedor`}>
       <header className={estilos.encabezado}>
+        <MigasDelBlog migas={migas} />
+        <h1>{titulo}</h1>
         <p className={estilos.datos}>
-          {categoria ? (
-            <Link href={rutaDeCategoria(categoria.slug)}>{categoria.nombre}</Link>
-          ) : null}
           <FechaDePublicacion valor={fechaDePublicacion} />
         </p>
-        <h1>{titulo}</h1>
         <p className={estilos.extracto}>{extracto}</p>
         <EtiquetasDePublicacion etiquetas={etiquetas} />
       </header>

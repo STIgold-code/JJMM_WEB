@@ -54,10 +54,10 @@ describe('el contenido del editor en el sitio público', () => {
     )
   })
 
-  it('los enlaces a otros sitios abren en otra pestaña con rel seguro; los del sitio, no', () => {
+  it('los enlaces a otros sitios abren en otra pestaña con rel seguro y lo anuncian; los del sitio, no', () => {
     const { html } = dibujarLoEscrito()
     expect(html).toContain(
-      '<a href="https://www.sunat.gob.pe/" rel="noopener noreferrer" target="_blank">Enlace</a>',
+      '<a href="https://www.sunat.gob.pe/" target="_blank" rel="noopener noreferrer">Enlace<span class="oculto"> (se abre en una pestaña nueva)</span></a>',
     )
     expect(html).toContain('<a href="/guia">Enlace</a>')
     expect(html).toContain('<a href="mailto:contacto@jjmm.pe">Enlace</a>')

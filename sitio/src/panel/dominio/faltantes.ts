@@ -9,10 +9,12 @@ export interface AvanceDelSitio {
   digitosDelCronograma: number | null
   sedes: { activas: number; conCelular: number } | null
   publicadas: number | null
+  // Si la introducción de `pagina-del-blog` tiene texto (`null`: no se puede leer la global).
+  introduccionDelBlog: boolean | null
 }
 
 export interface Faltante {
-  clave: 'cronograma' | 'sedes' | 'publicaciones'
+  clave: 'cronograma' | 'sedes' | 'publicaciones' | 'introduccion-del-blog'
   texto: string
   actual: number
   total: number
@@ -84,11 +86,27 @@ function publicaciones(publicadas: number | null): Faltante[] {
   ]
 }
 
+// Se escribe en «Textos de la página», desde Publicaciones.
+function introduccionDelBlog(escrita: boolean | null): Faltante[] {
+  if (escrita === null) return []
+  return [
+    faltante({
+      clave: 'introduccion-del-blog',
+      texto: 'Escribir la introducción del blog',
+      actual: escrita ? 1 : 0,
+      total: 1,
+      etiqueta: escrita ? 'Escrita' : 'Sin escribir',
+      href: RUTA_DE_PUBLICACIONES,
+    }),
+  ]
+}
+
 export function faltantesDelSitio(avance: AvanceDelSitio): Faltante[] {
   return [
     ...cronograma(avance.digitosDelCronograma),
     ...sedes(avance.sedes),
     ...publicaciones(avance.publicadas),
+    ...introduccionDelBlog(avance.introduccionDelBlog),
   ]
 }
 

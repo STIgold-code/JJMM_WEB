@@ -2,7 +2,17 @@
   padding-block: 3rem 4.5rem;
 }
 
+/* Sin publicaciones, en escritorio la sección llena la pantalla menos la barra, la cabecera y
+   el pie (unos 29rem juntos): el pie no deja una franja en blanco debajo. */
+@media (min-width: 64rem) {
+  .sinPublicaciones {
+    min-height: max(24rem, calc(100svh - 29rem));
+  }
+}
+
 .encabezado {
+  display: grid;
+  gap: 0.4rem;
   max-width: 46rem;
   margin-bottom: 2.5rem;
 }
@@ -12,32 +22,23 @@
   color: var(--azul-noche);
 }
 
-.antetitulo {
-  margin-bottom: 0.4rem;
-  font-family: var(--titulo);
+.cantidad {
   font-size: 0.95rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--azul);
+  color: var(--tinta-suave);
 }
 
+/* La introducción del panel es un área de texto: se respetan sus saltos de línea. */
 .introduccion {
-  margin-top: 0.9rem;
+  margin-top: 0.5rem;
   font-size: 1.1rem;
   color: var(--tinta-suave);
+  white-space: pre-line;
+  text-wrap: pretty;
 }
 
 .rejilla {
   display: grid;
   gap: 1.75rem;
-}
-
-.vacio {
-  padding: 2rem;
-  border-radius: 0.9rem;
-  background: var(--gris);
-  text-align: center;
-  color: var(--tinta-suave);
 }
 
 .paginacion {

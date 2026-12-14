@@ -33,7 +33,22 @@ describe('faltantesDelSitio', () => {
     digitosDelCronograma: 10,
     sedes: { activas: 2, conCelular: 2 },
     publicadas: 3,
+    introduccionDelBlog: true,
   }
+
+  it('pide escribir la introducción del blog hasta que la página del blog la tenga', () => {
+    const sinEscribir = faltantesDelSitio({ ...COMPLETO, introduccionDelBlog: false })[3]
+    expect(sinEscribir).toMatchObject({
+      clave: 'introduccion-del-blog',
+      texto: 'Escribir la introducción del blog',
+      actual: 0,
+      total: 1,
+      etiqueta: 'Sin escribir',
+      completo: false,
+      href: '/admin/publicaciones',
+    })
+    expect(faltantesDelSitio(COMPLETO)[3]).toMatchObject({ etiqueta: 'Escrita', completo: true })
+  })
 
   it('arma el cronograma de SUNAT sobre 10 dígitos', () => {
     const [cronograma] = faltantesDelSitio({ ...COMPLETO, digitosDelCronograma: 0 })
@@ -70,6 +85,7 @@ describe('faltantesDelSitio', () => {
       digitosDelCronograma: null,
       sedes: { activas: 0, conCelular: 0 },
       publicadas: 1,
+      introduccionDelBlog: null,
     })
     expect(faltantes.map((f) => f.clave)).toEqual(['publicaciones'])
   })

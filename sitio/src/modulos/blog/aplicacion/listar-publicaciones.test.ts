@@ -25,6 +25,7 @@ describe('crearListarPublicaciones', () => {
       anterior: 2,
       siguiente: null,
     })
+    expect(listado?.total).toBe(20)
   })
 
   it('sin publicaciones devuelve la primera página vacía', async () => {
@@ -32,6 +33,7 @@ describe('crearListarPublicaciones', () => {
 
     expect(listado).toEqual({
       publicaciones: [],
+      total: 0,
       paginacion: { pagina: 1, totalDePaginas: 1, anterior: null, siguiente: null },
     })
   })

@@ -129,12 +129,17 @@ export function crearLecturaDePublicaciones(
     listarCategorias: () => listarCategorias(payload, permisos),
     listarEtiquetas: () => listarEtiquetas(payload, permisos),
     imagenes: (ids) => imagenes(payload, permisos, ids),
-    nombreDelSitio: async () => {
-      const configuracion = await payload.findGlobal({
-        slug: 'configuracion-del-sitio',
-        ...permisos,
-      })
-      return configuracion.marca?.nombreComercial ?? ''
-    },
+    ...textosDelSitio(payload, permisos),
+  }
+}
+
+// Nombre del estudio (vista de Google) y título del blog (migas de la vista previa).
+function textosDelSitio(payload: Payload, permisos: Permisos) {
+  return {
+    nombreDelSitio: async () =>
+      (await payload.findGlobal({ slug: 'configuracion-del-sitio', ...permisos })).marca
+        ?.nombreComercial ?? '',
+    tituloDelBlog: async () =>
+      (await payload.findGlobal({ slug: 'pagina-del-blog', ...permisos })).titulo ?? '',
   }
 }

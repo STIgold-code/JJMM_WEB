@@ -1,3 +1,6 @@
+import { esCelularPeruano } from '@/compartido/dominio/celular'
+import { enlaceDeWhatsApp } from '@/compartido/dominio/enlaces-de-contacto'
+
 import type { ResultadoDeGlobal } from '../aplicacion/escritura-de-globales'
 import type { RepositorioDeTextosDePagina } from '../aplicacion/guardar-textos-de-pagina'
 import {
@@ -60,7 +63,7 @@ export function crearRepositorioDeTextosDePagina(sesion: SesionDelPanel) {
 }
 
 // Lo guardado como textos del formulario y, para la vista de Google, el nombre y la descripción
-// del sitio (`configuracion-del-sitio`, de lectura pública).
+// del sitio (`configuracion-del-sitio`, de lectura pública), y su WhatsApp para la vista del blog.
 async function leer(
   { payload }: SesionDelPanel,
   permisos: Permisos,
@@ -85,5 +88,15 @@ async function leer(
       nombreDelSitio: textoDe(configuracion.marca?.nombreComercial),
       descripcionDelSitio: textoDe(configuracion.seo?.descripcion),
     },
+    whatsapp: enlaceDeWhatsAppDelSitio(configuracion.contacto),
   }
+}
+
+// El mismo enlace que arma el sitio (`enlaceDeWhatsApp`); sin un celular válido, ninguno.
+function enlaceDeWhatsAppDelSitio(
+  contacto: { celularWhatsApp?: string | null; mensajeWhatsApp?: string | null } | undefined,
+): string | null {
+  const celular = textoDe(contacto?.celularWhatsApp)
+  if (!esCelularPeruano(celular)) return null
+  return enlaceDeWhatsApp(celular, textoDe(contacto?.mensajeWhatsApp)).href
 }

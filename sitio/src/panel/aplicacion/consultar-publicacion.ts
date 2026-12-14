@@ -38,6 +38,8 @@ export interface RepositorioDeEdicionDePublicaciones {
   listarEtiquetas(): Promise<EtiquetaDelPanel[]>
   imagenes(ids: readonly number[]): Promise<ImagenElegida[]>
   nombreDelSitio(): Promise<string>
+  // Título de `pagina-del-blog`: la primera miga de la vista previa, como en el sitio.
+  tituloDelBlog(): Promise<string>
 }
 
 // Lo que necesita la pantalla de edición (o de una publicación nueva, con `publicacion` nula).
@@ -60,6 +62,7 @@ export interface DatosDeEdicionDePublicacion {
   // Imágenes del contenido, para mostrarlas en el editor.
   imagenesDelContenido: ImagenElegida[]
   nombreDelSitio: string
+  tituloDelBlog: string
 }
 
 const FORMULARIO_NUEVO = (ahora: Date): FormularioDePublicacion => ({
@@ -99,12 +102,13 @@ function formularioDe(
 }
 
 async function comunes(repositorio: RepositorioDeEdicionDePublicaciones) {
-  const [categorias, etiquetas, nombreDelSitio] = await Promise.all([
+  const [categorias, etiquetas, nombreDelSitio, tituloDelBlog] = await Promise.all([
     repositorio.listarCategorias(),
     repositorio.listarEtiquetas(),
     repositorio.nombreDelSitio(),
+    repositorio.tituloDelBlog(),
   ])
-  return { categorias, etiquetas, nombreDelSitio }
+  return { categorias, etiquetas, nombreDelSitio, tituloDelBlog }
 }
 
 export async function obtenerNuevaPublicacion(

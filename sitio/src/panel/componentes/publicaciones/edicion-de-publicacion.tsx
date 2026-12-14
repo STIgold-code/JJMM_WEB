@@ -150,6 +150,7 @@ export function EdicionDePublicacion(props: Props) {
         categorias={props.datos.categorias}
         etiquetas={props.datos.etiquetas}
         imagenes={imagenes.imagenes}
+        tituloDelBlog={props.datos.tituloDelBlog}
       />
     </form>
   )

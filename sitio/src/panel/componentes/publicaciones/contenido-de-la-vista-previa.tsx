@@ -1,12 +1,14 @@
 import Image from 'next/image'
 import type { ReactNode } from 'react'
 
+import { AVISO_DE_PESTANA_NUEVA } from '@/modulos/blog/dominio/enlaces-del-contenido'
+
 import { esObjeto } from '../../dominio/formularios'
 import type { ImagenElegida } from '../../dominio/selector-de-imagen'
 
 // Vista previa del contenido (versión del panel: el artículo del sitio depende de su CSS). Dibuja
-// solo los nodos que admite el editor, como los dibuja el sitio: `<a>` con `target` y `rel` si
-// abre otra pestaña, listas, citas, títulos e imágenes.
+// solo los nodos que admite el editor, como los dibuja el sitio: `<a>` con `target`, `rel` y el
+// aviso oculto si abre otra pestaña, listas, citas, títulos e imágenes.
 type Nodo = Record<string, unknown>
 
 const hijos = (nodo: Nodo): Nodo[] =>
@@ -32,6 +34,7 @@ function Enlace({ nodo }: { nodo: Nodo }) {
       className="text-[#1d629c] underline"
     >
       <EnLinea nodos={hijos(nodo)} />
+      {nueva && <span className="sr-only">{AVISO_DE_PESTANA_NUEVA}</span>}
     </a>
   )
 }

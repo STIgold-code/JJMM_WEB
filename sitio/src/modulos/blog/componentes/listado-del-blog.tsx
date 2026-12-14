@@ -1,29 +1,59 @@
 import type { ListadoDePublicaciones } from '../aplicacion/listar-publicaciones'
+import { type MigaVisible, textoDeCantidad } from '../dominio/migas-del-blog'
+import type { ContextoDeListado } from '../dominio/presentacion-del-listado'
+import type { VacioDelBlog } from './estado-vacio-del-blog'
 import { ListaDePublicaciones } from './lista-de-publicaciones'
 import estilos from './listado-del-blog.module.css'
+import { MigasDelBlog } from './migas-del-blog'
 import { PaginacionDelBlog } from './paginacion-del-blog'
 
 interface PropsListadoDelBlog {
   titulo: string
-  // Rótulo sobre el título, por ejemplo «Categoría» en /blog/categoria/<slug>.
-  antetitulo?: string
+  // Migas sobre el título («Blog › Nombre») en /blog/categoria/<slug> y /blog/etiqueta/<slug>.
+  migas?: readonly MigaVisible[]
   introduccion: string | null
-  textoVacio: string
+  vacio: VacioDelBlog
   listado: ListadoDePublicaciones
+  contexto: ContextoDeListado
   rutaBase: string
+}
+
+type PropsDelEncabezado = Pick<PropsListadoDelBlog, 'titulo' | 'migas' | 'introduccion'> & {
+  // Línea bajo el título con cuántas publicaciones hay (solo en categorías y etiquetas).
+  cantidad: string | null
+}
+
+function Encabezado({ titulo, migas, introduccion, cantidad }: PropsDelEncabezado) {
+  return (
+    <header className={estilos.encabezado}>
+      {migas ? <MigasDelBlog migas={migas} /> : null}
+      <h1 id="titulo-del-listado">{titulo}</h1>
+      {cantidad ? <p className={estilos.cantidad}>{cantidad}</p> : null}
+      {introduccion ? <p className={estilos.introduccion}>{introduccion}</p> : null}
+    </header>
+  )
 }
 
 // Página de listado: encabezado, tarjetas y paginación. Sirve a /blog, categoría y etiqueta.
 export function ListadoDelBlog(props: PropsListadoDelBlog) {
-  const { titulo, antetitulo, introduccion, textoVacio, listado, rutaBase } = props
+  const { listado, contexto, vacio, rutaBase } = props
+  const sinPublicaciones = listado.publicaciones.length === 0
+  const clase = sinPublicaciones
+    ? `${estilos.listado} ${estilos.sinPublicaciones}`
+    : estilos.listado
   return (
-    <section className={`${estilos.listado} contenedor`} aria-labelledby="titulo-del-listado">
-      <header className={estilos.encabezado}>
-        {antetitulo ? <p className={estilos.antetitulo}>{antetitulo}</p> : null}
-        <h1 id="titulo-del-listado">{titulo}</h1>
-        {introduccion ? <p className={estilos.introduccion}>{introduccion}</p> : null}
-      </header>
-      <ListaDePublicaciones publicaciones={listado.publicaciones} textoVacio={textoVacio} />
+    <section className={`${clase} contenedor`} aria-labelledby="titulo-del-listado">
+      <Encabezado
+        titulo={props.titulo}
+        migas={props.migas}
+        introduccion={props.introduccion}
+        cantidad={contexto.tipo === 'todas' ? null : textoDeCantidad(listado.total)}
+      />
+      <ListaDePublicaciones
+        publicaciones={listado.publicaciones}
+        contexto={contexto}
+        vacio={vacio}
+      />
       <PaginacionDelBlog paginacion={listado.paginacion} rutaBase={rutaBase} />
     </section>
   )

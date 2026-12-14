@@ -3,13 +3,19 @@ import { notFound } from 'next/navigation'
 
 import { ListadoDelBlog } from '@/modulos/blog/componentes/listado-del-blog'
 import { metadatosDeListado } from '@/modulos/blog/componentes/metadatos-del-blog'
-import { listarPorEtiqueta, obtenerPaginaDelBlog } from '@/modulos/blog/componentes/obtener-blog'
+import {
+  listarPorEtiqueta,
+  obtenerAccionesDelBlogVacio,
+  obtenerPaginaDelBlog,
+} from '@/modulos/blog/componentes/obtener-blog'
+import { migasDelListado } from '@/modulos/blog/dominio/migas-del-blog'
 import { leerNumeroDePagina } from '@/modulos/blog/dominio/paginacion'
 import { rutaDeEtiqueta } from '@/modulos/blog/dominio/rutas-del-blog'
 
 import type { PropsDeListadoConSlug } from '../../parametros-de-ruta'
 
-const ANTETITULO = 'Etiqueta'
+// Prefijo del título de la pestaña y de Google («Etiqueta: SUNAT»).
+const PREFIJO_DEL_TITULO = 'Etiqueta'
 
 async function leerRuta({ params, searchParams }: PropsDeListadoConSlug) {
   const [{ slug }, busqueda] = await Promise.all([params, searchParams])
@@ -23,7 +29,7 @@ export async function generateMetadata(props: PropsDeListadoConSlug): Promise<Me
   const { nombre } = resultado.etiqueta
   const rutaBase = rutaDeEtiqueta(resultado.etiqueta.slug)
   return metadatosDeListado({
-    titulo: `${ANTETITULO}: ${nombre}`,
+    titulo: `${PREFIJO_DEL_TITULO}: ${nombre}`,
     descripcion: null,
     rutaBase,
     pagina,
@@ -34,19 +40,22 @@ export async function generateMetadata(props: PropsDeListadoConSlug): Promise<Me
 export default async function PaginaDeEtiqueta(props: PropsDeListadoConSlug) {
   const { slug, pagina } = await leerRuta(props)
   if (!pagina) notFound()
-  const [textos, resultado] = await Promise.all([
+  const [textos, resultado, acciones] = await Promise.all([
     obtenerPaginaDelBlog(),
     listarPorEtiqueta(slug, pagina),
+    obtenerAccionesDelBlogVacio(),
   ])
   if (!textos || !resultado) notFound()
+  const { etiqueta, listado } = resultado
   return (
     <ListadoDelBlog
-      titulo={resultado.etiqueta.nombre}
-      antetitulo={ANTETITULO}
+      titulo={etiqueta.nombre}
+      migas={migasDelListado(textos.titulo, etiqueta.nombre)}
       introduccion={null}
-      textoVacio={textos.textoSinPublicaciones}
-      listado={resultado.listado}
-      rutaBase={rutaDeEtiqueta(resultado.etiqueta.slug)}
+      vacio={{ texto: textos.textoSinPublicaciones, acciones }}
+      listado={listado}
+      contexto={{ tipo: 'etiqueta', slug: etiqueta.slug }}
+      rutaBase={rutaDeEtiqueta(etiqueta.slug)}
     />
   )
 }

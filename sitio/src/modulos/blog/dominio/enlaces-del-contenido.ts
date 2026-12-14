@@ -32,6 +32,9 @@ export function tipoDeEnlace(url: string): TipoDeEnlace | null {
 // Lo que el sitio público hace con `newTab`: `target="_blank"` y `rel="noopener noreferrer"`.
 export const abreEnPestanaNueva = (tipo: TipoDeEnlace): boolean => tipo === 'externo'
 
+// Texto oculto que anuncia la pestaña nueva a quien usa un lector de pantalla (como el menú).
+export const AVISO_DE_PESTANA_NUEVA = ' (se abre en una pestaña nueva)'
+
 export const ERROR_DE_ENLACE =
   'Usa una página de otro sitio (https://…), una de este sitio (/guia), un correo (mailto:…) o un celular (tel:951965242).'
 

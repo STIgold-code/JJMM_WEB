@@ -3,11 +3,18 @@ import { notFound } from 'next/navigation'
 
 import { ListadoDelBlog } from '@/modulos/blog/componentes/listado-del-blog'
 import { metadatosDelBlog } from '@/modulos/blog/componentes/metadatos-del-blog'
-import { listarPublicaciones, obtenerPaginaDelBlog } from '@/modulos/blog/componentes/obtener-blog'
+import {
+  listarPublicaciones,
+  obtenerAccionesDelBlogVacio,
+  obtenerPaginaDelBlog,
+} from '@/modulos/blog/componentes/obtener-blog'
 import { leerNumeroDePagina } from '@/modulos/blog/dominio/paginacion'
+import type { ContextoDeListado } from '@/modulos/blog/dominio/presentacion-del-listado'
 import { RUTA_DEL_BLOG } from '@/modulos/blog/dominio/rutas-del-blog'
 
 import type { PropsDeListado } from './parametros-de-ruta'
+
+const TODAS: ContextoDeListado = { tipo: 'todas' }
 
 export async function generateMetadata({ searchParams }: PropsDeListado): Promise<Metadata> {
   const pagina = leerNumeroDePagina((await searchParams).pagina)
@@ -19,17 +26,19 @@ export async function generateMetadata({ searchParams }: PropsDeListado): Promis
 export default async function PaginaDelBlog({ searchParams }: PropsDeListado) {
   const pagina = leerNumeroDePagina((await searchParams).pagina)
   if (!pagina) notFound()
-  const [textos, listado] = await Promise.all([
+  const [textos, listado, acciones] = await Promise.all([
     obtenerPaginaDelBlog(),
-    listarPublicaciones({ tipo: 'todas' }, pagina),
+    listarPublicaciones(TODAS, pagina),
+    obtenerAccionesDelBlogVacio(),
   ])
   if (!textos || !listado) notFound()
   return (
     <ListadoDelBlog
       titulo={textos.titulo}
       introduccion={textos.introduccion}
-      textoVacio={textos.textoSinPublicaciones}
+      vacio={{ texto: textos.textoSinPublicaciones, acciones }}
       listado={listado}
+      contexto={TODAS}
       rutaBase={RUTA_DEL_BLOG}
     />
   )
