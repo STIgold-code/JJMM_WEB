@@ -52,13 +52,13 @@ function Zona(props: Props & { alElegirArchivo: (archivos: File[]) => void }) {
   return (
     <ZonaParaSoltar
       alSoltar={props.alElegirArchivo}
-      className="grid grid-cols-[9rem_minmax(0,1fr)] items-center gap-4 max-sm:grid-cols-[minmax(0,1fr)]"
+      className="grid grid-cols-[minmax(0,1fr)] items-center gap-4 @md:grid-cols-[9rem_minmax(0,1fr)]"
     >
       <MiniaturaDeImagen
         url={valor?.url ?? null}
         alt={valor ? `Imagen actual: ${valor.alt}` : 'Sin imagen'}
-        sizes="(max-width: 640px) 100vw, 9rem"
-        className="h-24 rounded-md max-sm:h-36"
+        sizes="(max-width: 640px) 100vw, 28rem"
+        className="aspect-video h-auto w-full rounded-md @md:aspect-auto @md:h-24"
       />
       <div className="grid min-w-0 gap-[0.4rem] text-sm">
         <strong className="truncate">{valor ? valor.nombre : 'Sin imagen'}</strong>
@@ -74,7 +74,9 @@ function Zona(props: Props & { alElegirArchivo: (archivos: File[]) => void }) {
 
 // Campo de imagen del panel (maqueta «Portadas»): miniatura actual, «Subir imagen» (o soltar un
 // archivo), «Elegir de Imágenes» y, si el campo es opcional, «Quitar». No sabe de Payload: sube
-// por el manejador del panel y lee la biblioteca con una acción de servidor.
+// por el manejador del panel y lee la biblioteca con una acción de servidor. Se adapta al ancho
+// de su contenedor (`@container`), no al de la pantalla: en una columna o un panel lateral
+// angosto apila la miniatura sobre el texto y los botones.
 export function SelectorDeImagen(props: Props) {
   const { id, etiqueta, alCambiar, error } = props
   const archivo = useArchivoElegido()
@@ -85,7 +87,7 @@ export function SelectorDeImagen(props: Props) {
       role="group"
       aria-labelledby={`${id}-etiqueta`}
       aria-describedby={describe}
-      className="grid gap-[0.4rem]"
+      className="@container grid gap-[0.4rem]"
     >
       <span id={`${id}-etiqueta`} className="text-sm font-semibold">
         {etiqueta}
