@@ -5,6 +5,11 @@ import path from 'path'
 import { fileURLToPath } from 'url'
 
 // Rutas relativas sin alias: este archivo se carga antes de que existan los alias de tsconfig.
+import {
+  cabecerasDeIndexacion,
+  leerDireccionOficial,
+  redireccionesALaDireccionOficial,
+} from './src/app/direccion-oficial'
 import { REDIRECCIONES_DEL_PANEL } from './src/app/redirecciones-del-panel'
 import { REDIRECCIONES_HEREDADAS } from './src/app/redirecciones-heredadas'
 import { leerUrlDelSitio } from './src/compartido/dominio/url-del-sitio'
@@ -22,6 +27,8 @@ const FASES_DE_PRODUCCION = new Set([PHASE_PRODUCTION_BUILD, PHASE_PRODUCTION_SE
 // el JavaScript van en `/_next/static` con hash y Next ya los sirve `immutable` por un año.
 const CACHE_DE_MEDIOS = 'public, max-age=3600, stale-while-revalidate=86400'
 
+const direccionOficial = () => leerDireccionOficial(process.env.NEXT_PUBLIC_SITE_URL)
+
 const nextConfig: NextConfig = {
   images: {
     // AVIF primero (más liviano); WebP para los navegadores sin AVIF.
@@ -38,18 +45,26 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  // Con la dirección provisional de Railway como oficial, además, todo el sitio pide no
+  // indexarse (`direccion-oficial.ts`).
   async headers() {
     return [
       {
         source: '/api/medios/file/:archivo*',
         headers: [{ key: 'Cache-Control', value: CACHE_DE_MEDIOS }],
       },
+      ...cabecerasDeIndexacion(direccionOficial()),
     ]
   },
-  // URL del sitio anterior que se conservan con 301 (S1) y la dirección anterior del panel
-  // propio (/panel → /admin, temporal).
+  // Primero, con el dominio propio, la dirección de Railway lleva al dominio. Después, las URL
+  // del sitio anterior que se conservan con 301 (S1) y la dirección anterior del panel propio
+  // (/panel → /admin, temporal).
   async redirects() {
-    return [...REDIRECCIONES_HEREDADAS, ...REDIRECCIONES_DEL_PANEL]
+    return [
+      ...redireccionesALaDireccionOficial(direccionOficial()),
+      ...REDIRECCIONES_HEREDADAS,
+      ...REDIRECCIONES_DEL_PANEL,
+    ]
   },
   webpack: (webpackConfig) => {
     webpackConfig.resolve.extensionAlias = {
