@@ -33,6 +33,7 @@ describe('menuDelPanel', () => {
     expect.objectContaining({ clave: 'sedes', ruta: '/admin/sedes' }),
     expect.objectContaining({ clave: 'clientes', ruta: '/admin/clientes' }),
     expect.objectContaining({ clave: 'publicaciones', ruta: '/admin/publicaciones' }),
+    expect.objectContaining({ clave: 'codigo-de-producto', ruta: '/admin/codigo-de-producto' }),
     expect.objectContaining({ clave: 'guia', ruta: '/admin/guia' }),
     expect.objectContaining({ clave: 'medios', ruta: '/admin/imagenes' }),
   ]
@@ -46,7 +47,21 @@ describe('menuDelPanel', () => {
       'Sedes',
       'Clientes',
       'Blog',
+      'Buscador de códigos',
     ])
+  })
+
+  it('«Buscador de códigos» va debajo de «Blog», para todo el equipo', () => {
+    for (const rol of ['editor', 'administrador'] as const) {
+      const buscador = entradas(menuDelPanel(rol, { mensajesNuevos: 0 })).find(
+        (e) => e.clave === 'codigo-de-producto',
+      )
+      expect(buscador).toMatchObject({
+        texto: 'Buscador de códigos',
+        icono: 'codigo-de-barras',
+        ruta: '/admin/codigo-de-producto',
+      })
+    }
   })
 
   it('para el editor tienen ruta todas sus secciones, publicaciones incluidas', () => {

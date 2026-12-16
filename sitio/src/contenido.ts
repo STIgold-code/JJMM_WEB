@@ -14,6 +14,7 @@ import { coleccionEtiquetas } from './modulos/blog/infraestructura/coleccion-eti
 import { coleccionPublicaciones } from './modulos/blog/infraestructura/coleccion-publicaciones'
 import { globalPaginaDelBlog } from './modulos/blog/infraestructura/global-pagina-del-blog'
 import { coleccionClientes } from './modulos/clientes/infraestructura/coleccion-clientes'
+import { coleccionEquivalenciasDeProducto } from './modulos/codigo-de-producto/infraestructura/coleccion-equivalencias-de-producto'
 import { coleccionMensajesDeContacto } from './modulos/contacto/infraestructura/coleccion-mensajes-de-contacto'
 import { globalNavegacion } from './modulos/navegacion/infraestructura/global-navegacion'
 import { coleccionValores } from './modulos/nosotros/infraestructura/coleccion-valores'
@@ -52,6 +53,7 @@ export const COLECCIONES: CollectionConfig[] = [
   conRevalidacion(coleccionPublicaciones),
   conRevalidacion(coleccionCategorias),
   conRevalidacion(coleccionEtiquetas),
+  conRevalidacion(coleccionEquivalenciasDeProducto),
   coleccionMensajesDeContacto,
   conRevalidacion(coleccionSedes),
   conRevalidacion(coleccionMedios),

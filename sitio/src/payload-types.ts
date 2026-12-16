@@ -79,6 +79,7 @@ export interface Config {
     publicaciones: Publicacione;
     categorias: Categoria;
     etiquetas: Etiqueta;
+    'equivalencias-de-producto': EquivalenciaDeProducto;
     'mensajes-de-contacto': MensajesDeContacto;
     sedes: Sede;
     medios: Medio;
@@ -102,6 +103,7 @@ export interface Config {
     publicaciones: PublicacionesSelect<false> | PublicacionesSelect<true>;
     categorias: CategoriasSelect<false> | CategoriasSelect<true>;
     etiquetas: EtiquetasSelect<false> | EtiquetasSelect<true>;
+    'equivalencias-de-producto': EquivalenciasDeProductoSelect<false> | EquivalenciasDeProductoSelect<true>;
     'mensajes-de-contacto': MensajesDeContactoSelect<false> | MensajesDeContactoSelect<true>;
     sedes: SedesSelect<false> | SedesSelect<true>;
     medios: MediosSelect<false> | MediosSelect<true>;
@@ -499,6 +501,26 @@ export interface Etiqueta {
   createdAt: string;
 }
 /**
+ * Palabras de uso diario («gaseosa») unidas al término con que el catálogo de SUNAT registra ese producto («refrescos»). Las usa el buscador del código de producto.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "equivalencias-de-producto".
+ */
+export interface EquivalenciaDeProducto {
+  id: number;
+  /**
+   * Como la escribe la gente, por ejemplo «gaseosa». Se guarda en minúsculas.
+   */
+  palabra: string;
+  /**
+   * Como lo registra el catálogo, por ejemplo «refrescos».
+   */
+  termino: string;
+  palabraNormalizada?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * Mensajes que llegan desde el formulario «Contáctanos» del sitio, los más recientes primero. Cuando respondas uno, anota el celular o el correo de la persona y cámbialo a «Atendido».
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -672,6 +694,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'etiquetas';
         value: number | Etiqueta;
+      } | null)
+    | ({
+        relationTo: 'equivalencias-de-producto';
+        value: number | EquivalenciaDeProducto;
       } | null)
     | ({
         relationTo: 'mensajes-de-contacto';
@@ -904,6 +930,17 @@ export interface EtiquetasSelect<T extends boolean = true> {
   nombre?: T;
   slug?: T;
   color?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "equivalencias-de-producto_select".
+ */
+export interface EquivalenciasDeProductoSelect<T extends boolean = true> {
+  palabra?: T;
+  termino?: T;
+  palabraNormalizada?: T;
   updatedAt?: T;
   createdAt?: T;
 }

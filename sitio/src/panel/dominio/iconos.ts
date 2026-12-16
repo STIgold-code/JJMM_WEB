@@ -10,6 +10,7 @@ export type NombreDeIcono =
   | 'edificio'
   | 'libro'
   | 'periodico'
+  | 'codigo-de-barras'
   | 'imagen'
   | 'usuarios'
   | 'ajustes'

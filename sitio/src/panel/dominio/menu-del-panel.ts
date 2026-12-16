@@ -3,6 +3,7 @@ import type { Rol } from '@/compartido/dominio/roles'
 import { RUTA_DE_AREAS } from './areas-de-servicio'
 import { RUTA_DE_CLIENTES } from './clientes'
 import { RUTA_DE_DATOS_DEL_ESTUDIO } from './datos-del-estudio'
+import { RUTA_DE_EQUIVALENCIAS } from './equivalencias'
 import type { NombreDeIcono } from './iconos'
 import { RUTA_DE_IMAGENES } from './imagenes'
 import { RUTA_DE_MENSAJES } from './mensajes'
@@ -90,6 +91,12 @@ const MENU: readonly DefinicionDeGrupo[] = [
       entrada('sedes', 'Sedes', 'pin', RUTA_DE_SEDES),
       entrada('clientes', 'Clientes', 'edificio', RUTA_DE_CLIENTES),
       entrada('publicaciones', 'Blog', 'periodico', RUTA_DE_PUBLICACIONES),
+      entrada(
+        'codigo-de-producto',
+        'Buscador de códigos',
+        'codigo-de-barras',
+        RUTA_DE_EQUIVALENCIAS,
+      ),
     ],
   },
   {

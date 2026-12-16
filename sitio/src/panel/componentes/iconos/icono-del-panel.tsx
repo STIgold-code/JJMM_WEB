@@ -1,5 +1,6 @@
 import { cn } from 'cn'
 import {
+  Barcode,
   BookOpen,
   Briefcase,
   Building2,
@@ -32,6 +33,7 @@ const ICONOS: Readonly<Record<NombreDeIcono, LucideIcon>> = {
   edificio: Building2,
   libro: BookOpen,
   periodico: Newspaper,
+  'codigo-de-barras': Barcode,
   imagen: Image,
   usuarios: Users,
   ajustes: Settings,

@@ -13,10 +13,11 @@ const dibujar = (rol: 'administrador' | 'editor', mensajesNuevos: number | null 
   renderToStaticMarkup(<NavegacionDelMenu grupos={menuDelPanel(rol, { mensajesNuevos })} />)
 
 describe('NavegacionDelMenu', () => {
-  it('los enlaces son el inicio (página actual), los mensajes, los planes, las áreas, la página de inicio, las sedes, los clientes, la guía, las publicaciones, las imágenes y, para el administrador, los usuarios, los datos del estudio y el menú del sitio', () => {
+  it('los enlaces son el inicio (página actual), los mensajes, los planes, las áreas, la página de inicio, las sedes, los clientes, la guía, las publicaciones, el buscador de códigos, las imágenes y, para el administrador, los usuarios, los datos del estudio y el menú del sitio', () => {
     const html = dibujar('administrador')
-    expect(html.match(/<a /g)).toHaveLength(13)
+    expect(html.match(/<a /g)).toHaveLength(14)
     expect(html).toMatch(/<a [^>]*href="\/admin\/publicaciones"/)
+    expect(html).toMatch(/<a [^>]*href="\/admin\/codigo-de-producto"/)
     expect(html).toMatch(/<a [^>]*href="\/admin\/datos-del-estudio"/)
     expect(html).toMatch(/<a [^>]*href="\/admin\/menu-del-sitio"/)
     expect(html).toMatch(/<a aria-current="page"[^>]*href="\/admin"/)
@@ -30,7 +31,7 @@ describe('NavegacionDelMenu', () => {
     expect(html).toMatch(/<a [^>]*href="\/admin\/imagenes"/)
     expect(html).toMatch(/<a [^>]*href="\/admin\/usuarios"/)
     expect(html).not.toMatch(/<a aria-current="page"[^>]*href="\/admin\/mensajes"/)
-    expect(dibujar('editor').match(/<a /g)).toHaveLength(10)
+    expect(dibujar('editor').match(/<a /g)).toHaveLength(11)
   })
 
   it('ya no queda ninguna sección «Próximamente» ni enlaces vacíos', () => {

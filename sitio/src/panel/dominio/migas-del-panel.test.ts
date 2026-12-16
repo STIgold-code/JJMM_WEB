@@ -115,6 +115,13 @@ describe('migasDeRuta', () => {
     ])
   })
 
+  it('«Buscador de códigos» cuelga del inicio', () => {
+    expect(migasDeRuta('/admin/codigo-de-producto')).toEqual([
+      { texto: 'Inicio', ruta: RUTA_DEL_INICIO },
+      { texto: 'Buscador de códigos', ruta: null },
+    ])
+  })
+
   it('una ruta que no es del menú se queda en «Inicio»', () => {
     expect(migasDeRuta('/admin/planesx')).toEqual([{ texto: 'Inicio', ruta: null }])
   })
