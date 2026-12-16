@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Maqueta · Buscador del código de producto SUNAT · JJMM</title>
+<style>
+@font-face{font-family:"Oswald";font-weight:200 700;font-display:swap;src:url("fonts/oswald-latin.woff2") format("woff2")}
+@font-face{font-family:"Open Sans";font-weight:300 800;font-display:swap;src:url("fonts/open-sans-latin.woff2") format("woff2")}
+
+:root{
+  --azul:#1d629c;--azul-hondo:#154771;--azul-noche:#0f3354;--cielo:#eaf1f8;
+  --amarillo:#feee00;--amarillo-hondo:#e6d600;--gris:#f4f6f9;--linea:#dbe3ec;
+  --blanco:#fff;--tinta:#1f2d3d;--tinta-suave:#4b5b6d;--sobre-azul:#dbe8f5;
+  --whatsapp:#25d366;--sobre-whatsapp:#0b2e17;
+  --titulo:"Oswald","Arial Narrow",sans-serif;--texto:"Open Sans",system-ui,sans-serif;
+  --ancho:73rem;--lectura:54rem;--borde:clamp(1rem,4vw,2.5rem);
+  --salida:cubic-bezier(.16,1,.3,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scrollbar-color:var(--azul) var(--gris)}
+body{margin:0;font-family:var(--texto);font-size:1.0625rem;line-height:1.65;color:var(--tinta);background:var(--blanco)}
+::selection{background:var(--amarillo);color:var(--azul-noche)}
+img,svg{max-width:100%;display:block}
+a{color:var(--azul);text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--azul);outline-offset:3px;border-radius:4px}
+.oscuro :focus-visible{outline-color:var(--amarillo)}
+h1,h2,h3{font-family:var(--titulo);font-weight:600;line-height:1.12;margin:0;text-wrap:balance;letter-spacing:.01em}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+button{font:inherit;color:inherit}
+.contenedor{max-width:var(--ancho);margin-inline:auto;padding-inline:var(--borde)}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.icono{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cifra{font-family:var(--titulo);font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.05em}
+
+.boton{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:3.1rem;padding:.7rem 1.5rem;border-radius:2rem;border:2px solid transparent;font-family:var(--titulo);font-weight:600;font-size:1.05rem;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background-color .25s var(--salida),color .25s var(--salida),transform .25s var(--salida),box-shadow .25s var(--salida)}
+.boton:hover{transform:translateY(-2px)}
+.boton:active{transform:none}
+.boton-contacto{background:var(--amarillo);color:var(--azul-noche);box-shadow:0 6px 16px rgb(10 25 45 / .18)}
+.boton-contacto:hover{background:var(--amarillo-hondo)}
+.boton-azul{background:var(--azul);color:var(--blanco)}
+.boton-azul:hover{background:var(--azul-hondo)}
+.boton-borde{border-color:var(--azul);color:var(--azul-hondo);background:var(--blanco)}
+.boton-borde:hover{background:var(--cielo)}
+.boton-whatsapp{background:var(--whatsapp);color:var(--sobre-whatsapp)}
+
+/* Franja de maqueta: no forma parte del diseño */
+.maqueta{background:var(--tinta);color:var(--blanco);font-size:.85rem;padding:.45rem var(--borde);text-align:center}
+.maqueta strong{color:var(--amarillo)}
+
+/* Cabecera del sitio, resumida */
+.cabecera{background:var(--blanco);border-bottom:1px solid var(--linea)}
+.cabecera .fila{display:flex;align-items:center;gap:1.5rem;min-height:5.25rem}
+.marca{margin-right:auto}
+.marca img{height:3.7rem;width:auto}
+.menu{display:none;gap:1.6rem;font-family:var(--titulo);font-size:1.05rem;letter-spacing:.04em;text-transform:uppercase}
+.menu a{color:var(--azul-noche);text-decoration:none;padding-block:.4rem;border-bottom:3px solid transparent}
+.menu a:hover{color:var(--azul)}
+.menu a[aria-current]{border-bottom-color:var(--amarillo)}
+@media (min-width:60rem){.menu{display:flex}}
+
+/* Encabezado con el buscador */
+.encabezado{background:linear-gradient(120deg,var(--azul-noche),var(--azul-hondo) 55%,var(--azul));color:var(--sobre-azul);padding-block:clamp(2rem,6vw,3.75rem) clamp(2.25rem,6vw,4rem);border-bottom:4px solid var(--amarillo)}
+.migas{display:flex;flex-wrap:wrap;gap:.4rem;font-size:.9rem;margin-bottom:1.1rem}
+.migas a{color:var(--sobre-azul)}
+.migas [aria-current]{color:var(--blanco);font-weight:600}
+.encabezado h1{font-size:clamp(2.1rem,6vw,3.4rem);color:var(--blanco)}
+.introduccion{max-width:40rem;margin-top:1rem;font-size:1.1rem}
+.buscador{position:relative;margin-top:1.75rem;max-width:44rem}
+.buscador .lupa{position:absolute;left:1.25rem;top:50%;translate:0 -50%;color:var(--azul);width:1.4rem;height:1.4rem;pointer-events:none}
+.buscador input{width:100%;height:3.9rem;padding:0 3.6rem 0 3.5rem;border:2px solid transparent;border-radius:2rem;background:var(--blanco);color:var(--tinta);font:inherit;font-size:1.15rem;caret-color:var(--azul);box-shadow:0 10px 28px rgb(0 0 0 / .28)}
+.buscador input::placeholder{color:#5b6b7d}
+.buscador input:focus-visible{outline:3px solid var(--amarillo);outline-offset:3px;border-radius:2rem}
+.buscador input::-webkit-search-cancel-button{display:none}
+.limpiar{position:absolute;right:.6rem;top:50%;translate:0 -50%;display:grid;place-items:center;width:2.75rem;height:2.75rem;border:0;border-radius:50%;background:none;color:var(--tinta-suave);cursor:pointer}
+.limpiar:hover{background:var(--cielo);color:var(--azul-noche)}
+.limpiar[hidden]{display:none}
+.ejemplos{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:1rem;font-size:.95rem}
+.ejemplos button{min-height:2.25rem;padding:.2rem .9rem;border:1px solid rgb(219 232 245 / .5);border-radius:2rem;background:rgb(15 51 84 / .35);color:var(--blanco);cursor:pointer;transition:background-color .2s var(--salida),border-color .2s var(--salida)}
+.ejemplos button:hover{background:var(--blanco);color:var(--azul-noche);border-color:var(--blanco)}
+
+/* Vista: resultados o explorador */
+.vista{padding-block:2rem 3.5rem;min-height:26rem}
+.barra{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.5rem 1.5rem;margin-bottom:.75rem}
+.barra h2{font-size:1.6rem;color:var(--azul-noche)}
+.conteo{color:var(--tinta-suave);font-size:.95rem}
+.enlace{border:0;background:none;padding:0;color:var(--azul);text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+.enlace:hover{color:var(--azul-noche)}
+
+.ruta{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .5rem;margin-bottom:1rem;font-size:.95rem;color:var(--tinta-suave)}
+.ruta svg{width:.9rem;height:.9rem}
+
+.lista{border-top:1px solid var(--linea)}
+.fila-producto{border-bottom:1px solid var(--linea)}
+.fila-producto.abierta{background:var(--gris)}
+.cabeza{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.5rem}
+.abrir{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:.35rem 1.25rem;width:100%;padding:.85rem .5rem;border:0;background:none;text-align:left;cursor:pointer;border-radius:.4rem}
+.abrir:hover{background:var(--cielo)}
+.abrir .cifra{font-size:1.35rem;color:var(--azul-hondo)}
+.nombre{font-weight:600;overflow-wrap:anywhere}
+.nombre mark{background:var(--amarillo);color:var(--azul-noche);border-radius:.2em;padding:0 .1em}
+.camino{grid-column:2;font-size:.875rem;color:var(--tinta-suave);overflow-wrap:anywhere}
+.copiar{display:inline-flex;align-items:center;gap:.4rem;min-height:2.75rem;padding:.3rem 1rem;margin-right:.5rem;border:2px solid var(--azul);border-radius:2rem;background:var(--blanco);color:var(--azul-hondo);font-family:var(--titulo);font-weight:600;letter-spacing:.05em;text-transform:uppercase;font-size:.95rem;cursor:pointer;transition:background-color .2s var(--salida),color .2s var(--salida)}
+.copiar:hover{background:var(--azul);color:var(--blanco)}
+.copiar.listo{background:var(--azul-noche);border-color:var(--azul-noche);color:var(--amarillo)}
+@media (max-width:38rem){
+  .abrir{grid-template-columns:minmax(0,1fr);gap:.1rem}
+  .camino{grid-column:1}
+  .copiar span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .copiar{padding:.3rem .8rem}
+}
+
+/* Anatomía del código */
+.detalle{padding:.25rem .5rem 1.4rem}
+.anatomia{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+@media (min-width:48rem){.anatomia{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.nivel{display:grid;align-content:start;gap:.15rem;width:100%;height:100%;padding:.8rem .9rem;border:1px solid var(--linea);border-radius:.75rem;background:var(--blanco);text-align:left;animation:entrar .5s var(--salida) both;animation-delay:calc(var(--i) * 60ms)}
+button.nivel{cursor:pointer;transition:border-color .2s var(--salida),box-shadow .2s var(--salida)}
+button.nivel:hover{border-color:var(--azul);box-shadow:0 6px 16px rgb(15 51 84 / .12)}
+.nivel .par{font-family:var(--titulo);font-weight:600;font-size:2.1rem;line-height:1;color:var(--azul);font-variant-numeric:tabular-nums}
+.nivel .par small{font-size:1em;color:#a9b8c8}
+.nivel .rotulo{font-family:var(--titulo);font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-suave)}
+.nivel .que{font-size:.95rem;line-height:1.35;overflow-wrap:anywhere}
+.nivel.final{background:var(--azul-noche);border-color:var(--azul-noche);color:var(--blanco)}
+.nivel.final .par{color:var(--amarillo)}
+.nivel.final .par small{color:#6f8db0}
+.nivel.final .rotulo{color:var(--sobre-azul)}
+@keyframes entrar{from{opacity:0;translate:0 .5rem}}
+.alterno{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin-top:1rem;font-size:.95rem;color:var(--tinta-suave)}
+.alterno .cifra{color:var(--azul-hondo);font-size:1.1rem}
+
+/* Explorador por niveles */
+.niveles{display:grid;border-top:1px solid var(--linea)}
+@media (min-width:52rem){.niveles.dos{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2rem}}
+.item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:1rem;width:100%;padding:.8rem .5rem;border:0;border-bottom:1px solid var(--linea);background:none;text-align:left;cursor:pointer;border-radius:.4rem}
+.item:hover{background:var(--cielo)}
+.item .cifra{font-size:1.2rem;color:var(--azul-hondo);min-width:2ch}
+.item .cuantos{display:block;font-size:.85rem;color:var(--tinta-suave)}
+.item svg{color:var(--azul);width:1.1rem;height:1.1rem}
+.clase-actual{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin-bottom:1rem;padding:.9rem 1.1rem;border-radius:.75rem;background:var(--cielo)}
+.clase-actual .cifra{font-size:1.35rem;color:var(--azul-noche)}
+.clase-actual p{flex:1 1 16rem;font-size:.95rem}
+
+.equivale{margin-bottom:1rem;padding:.8rem 1.1rem;border-radius:.75rem;background:var(--cielo);font-size:.98rem}
+.vacio{padding:2.5rem 1rem;border:1px dashed var(--linea);border-radius:.9rem;text-align:center}
+.vacio h3{font-size:1.5rem;color:var(--azul-noche)}
+.vacio p{max-width:34rem;margin:.6rem auto 1.4rem;color:var(--tinta-suave)}
+.vacio .acciones,.mas{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem}
+.mas{margin-top:1.75rem}
+
+/* Cómo se lee el código */
+.guia{background:var(--gris);padding-block:3.5rem}
+.guia h2{font-size:clamp(1.7rem,4vw,2.2rem);color:var(--azul-noche)}
+.guia .entrada{max-width:44rem;margin-top:.8rem;color:var(--tinta-suave)}
+.guia .anatomia{margin-top:1.75rem}
+.guia .nivel{animation:none}
+.guia .acciones{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+.fuente{margin-top:1.5rem;font-size:.9rem;color:var(--tinta-suave);max-width:46rem}
+
+/* Cierre y pie */
+.cierre{background:var(--azul-noche);color:var(--sobre-azul);padding-block:3rem}
+.cierre .fila{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.25rem 2rem}
+.cierre h2{font-size:clamp(1.6rem,4vw,2rem);color:var(--blanco)}
+.cierre p{max-width:36rem;margin-top:.5rem}
+.pie{background:#0b2740;color:var(--sobre-azul);padding-block:1.5rem;font-size:.9rem}
+
+.aviso{position:fixed;left:50%;bottom:1.5rem;translate:-50% 0;z-index:80;padding:.7rem 1.25rem;border-radius:2rem;background:var(--azul-noche);color:var(--blanco);box-shadow:0 10px 28px rgb(0 0 0 / .3);font-size:.95rem;opacity:0;pointer-events:none;transition:opacity .25s var(--salida),translate .25s var(--salida)}
+.aviso.visible{opacity:1;translate:-50% -.5rem}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<p class="maqueta"><strong>Maqueta.</strong> Los códigos son reales (catálogo UNSPSC versión 14, de tu Excel). La descarga en Excel y los enlaces del menú no están activos.</p>
+
+<header class="cabecera">
+  <div class="contenedor fila">
+    <a class="marca" href="#"><img src="img/logo-jjmm.png" alt="JJMM, Mariñas &amp; Asociados, Estudio Contable: inicio" width="223" height="125"></a>
+    <nav class="menu" aria-label="Principal">
+      <a href="#">Inicio</a>
+      <a href="#">Guía de clientes</a>
+      <a href="#" aria-current="true">Blog</a>
+      <a href="#">Contáctanos</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="encabezado oscuro">
+    <div class="contenedor">
+      <nav class="migas" aria-label="Ruta de navegación">
+        <a href="#">Blog</a><span aria-hidden="true">›</span><span aria-current="page">Código de producto SUNAT</span>
+      </nav>
+      <h1>Encuentra el código de producto SUNAT</h1>
+      <p class="introduccion">Escribe lo que vendes o un código y copia el número de 8 dígitos que va en tu factura o boleta electrónica.</p>
+
+      <form class="buscador" role="search" id="formulario">
+        <label class="oculto" for="consulta">Nombre del producto o código</label>
+        <svg class="icono lupa" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="consulta" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Por ejemplo: gaseosa, cemento, 50202306">
+        <button class="limpiar" type="button" id="limpiar" hidden>
+          <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          <span class="oculto">Borrar la búsqueda</span>
+        </button>
+      </form>
+      <div class="ejemplos">
+        <span id="rotulo-ejemplos">Prueba con:</span>
+        <button type="button" data-ejemplo="gaseosa">gaseosa</button>
+        <button type="button" data-ejemplo="arroz">arroz</button>
+        <button type="button" data-ejemplo="servicios de contabilidad">servicios de contabilidad</button>
+        <button type="button" data-ejemplo="laptop">laptop</button>
+        <button type="button" data-ejemplo="5020">5020</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="vista" aria-labelledby="titulo-vista">
+    <div class="contenedor" id="vista"></div>
+    <p class="oculto" role="status" aria-live="polite" id="estado"></p>
+  </section>
+
+  <section class="guia" aria-labelledby="titulo-guia">
+    <div class="contenedor">
+      <h2 id="titulo-guia">Cómo se lee el código</h2>
+      <p class="entrada">Los 8 dígitos se leen de dos en dos. Cada par afina el anterior: del rubro general al producto exacto. Si tu producto no aparece, sube un nivel y usa el código de su clase.</p>
+      <ol class="anatomia" id="ejemplo-guia"></ol>
+      <div class="acciones">
+        <a class="boton boton-azul" href="#">Leer la guía completa</a>
+        <button class="boton boton-borde" type="button" id="descargar">
+          <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
+          Descargar en Excel
+        </button>
+      </div>
+      <p class="fuente" id="fuente"></p>
+    </div>
+  </section>
+
+  <section class="cierre oscuro" aria-labelledby="titulo-cierre">
+    <div class="contenedor fila">
+      <div>
+        <h2 id="titulo-cierre">¿No encuentras tu producto?</h2>
+        <p>Cuéntanos qué vendes y te decimos qué código le corresponde.</p>
+      </div>
+      <a class="boton boton-whatsapp" href="https://wa.me/51951965242?text=Hola%2C%20necesito%20ayuda%20con%20el%20c%C3%B3digo%20de%20producto%20SUNAT" rel="noopener">
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.3 18.6L4 20z"/></svg>
+        Escríbenos por WhatsApp
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="pie"><div class="contenedor">Estudio Contable JJMM S.A.C. · 951 965 242 · 952 249 102</div></footer>
+
+<p class="aviso" id="aviso" aria-hidden="true"></p>
+
+<script src="catalogo-unspsc.js"></script>
+<script>
+(() => {
+  'use strict';
+  const D = window.CATALOGO;
+  const vista = document.getElementById('vista');
+  const campo = document.getElementById('consulta');
+  const limpiar = document.getElementById('limpiar');
+  const estado = document.getElementById('estado');
+  const aviso = document.getElementById('aviso');
+  const PASO = 25;
+  const ROTULOS = ['Segmento', 'Familia', 'Clase', 'Producto'];
+
+  const normalizar = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const escapar = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const numero = (n) => n.toLocaleString('es-PE');
+  const plural = (n, uno, varios) => `${numero(n)} ${n === 1 ? uno : varios}`;
+
+  // Productos en tres listas paralelas: código, nombre y nombre sin acentos.
+  const codigos = [], nombres = [], normas = [];
+  const porClase = new Map(), clasesDe = new Map(), familiasDe = new Map();
+  for (const linea of D.productos.split('\n')) {
+    const corte = linea.indexOf('\t');
+    const codigo = linea.slice(0, corte);
+    const nombre = linea.slice(corte + 1).normalize('NFC');
+    const i = codigos.push(codigo) - 1;
+    nombres.push(nombre);
+    normas.push(normalizar(nombre));
+    const clase = codigo.slice(0, 6);
+    if (!porClase.has(clase)) porClase.set(clase, []);
+    porClase.get(clase).push(i);
+  }
+  const agrupar = (claves, largo, destino) => {
+    for (const clave of claves) {
+      const padre = clave.slice(0, largo);
+      if (!destino.has(padre)) destino.set(padre, []);
+      destino.get(padre).push(clave);
+    }
+  };
+  agrupar(Object.keys(D.clases).sort(), 4, clasesDe);
+  agrupar(Object.keys(D.familias).sort(), 2, familiasDe);
+
+  const st = { q: '', ruta: '', abierto: '', limite: PASO };
+
+  const nombreDeNivel = (clave) =>
+    clave.length === 2 ? D.segmentos[clave] : clave.length === 4 ? D.familias[clave] : D.clases[clave];
+  const codigoCompleto = (clave) => clave.padEnd(8, '0');
+  const flecha = '<svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+  const iconoCopiar = '<svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
+
+  function resaltar(nombre, fichas) {
+    const norma = normalizar(nombre);
+    if (!fichas.length || norma.length !== nombre.length) return escapar(nombre);
+    const marcas = new Array(nombre.length).fill(false);
+    for (const ficha of fichas) {
+      for (let desde = norma.indexOf(ficha); desde !== -1; desde = norma.indexOf(ficha, desde + 1)) {
+        marcas.fill(true, desde, desde + ficha.length);
+      }
+    }
+    let html = '', dentro = false;
+    for (let i = 0; i < nombre.length; i++) {
+      if (marcas[i] !== dentro) { html += dentro ? '</mark>' : '<mark>'; dentro = marcas[i]; }
+      html += escapar(nombre[i]);
+    }
+    return html + (dentro ? '</mark>' : '');
+  }
+
+  function anatomia(codigo, nombreFinal, navegable) {
+    const claves = [codigo.slice(0, 2), codigo.slice(0, 4), codigo.slice(0, 6)];
+    const partes = claves.map((clave, n) => {
+      const par = `<small>${clave.slice(0, -2)}</small>${clave.slice(-2)}`;
+      const cuerpo = `<span class="par">${par}</span><span class="rotulo">${ROTULOS[n]}</span><span class="que">${escapar(nombreDeNivel(clave) || '')}</span>`;
+      return navegable
+        ? `<li><button class="nivel" type="button" style="--i:${n}" data-ir="${clave}" aria-label="${ROTULOS[n]} ${clave}: ${escapar(nombreDeNivel(clave) || '')}. Ver todo lo que contiene">${cuerpo}</button></li>`
+        : `<li><div class="nivel" style="--i:${n}">${cuerpo}</div></li>`;
+    });
+    partes.push(`<li><div class="nivel final" style="--i:3"><span class="par"><small>${codigo.slice(0, 6)}</small>${codigo.slice(6)}</span><span class="rotulo">Producto</span><span class="que">${escapar(nombreFinal)}</span></div></li>`);
+    return partes.join('');
+  }
+
+  function filaProducto(i, fichas) {
+    const codigo = codigos[i];
+    const abierta = st.abierto === codigo;
+    const clase = codigo.slice(0, 6);
+    const camino = `${D.segmentos[codigo.slice(0, 2)]} › ${D.clases[clase]}`;
+    const detalle = abierta
+      ? `<div class="detalle" id="detalle-${codigo}">
+           <ol class="anatomia">${anatomia(codigo, nombres[i], true)}</ol>
+           <p class="alterno">¿No es exactamente tu producto? Usa el código de la clase:
+             <span class="cifra">${codigoCompleto(clase)}</span>
+             <button class="copiar" type="button" data-copiar="${codigoCompleto(clase)}">${iconoCopiar}<span>Copiar</span></button>
+           </p>
+         </div>`
+      : '';
+    return `<li class="fila-producto${abierta ? ' abierta' : ''}">
+      <div class="cabeza">
+        <button class="abrir" type="button" data-abrir="${codigo}" aria-expanded="${abierta}"${abierta ? ` aria-controls="detalle-${codigo}"` : ''}>
+          <span class="cifra">${codigo}</span>
+          <span class="nombre">${resaltar(nombres[i], fichas)}</span>
+          <span class="camino">${escapar(camino)}</span>
+        </button>
+        <button class="copiar" type="button" data-copiar="${codigo}" aria-label="Copiar el código ${codigo}">${iconoCopiar}<span>Copiar</span></button>
+      </div>${detalle}
+    </li>`;
+  }
+
+  function buscar(q) {
+    const texto = normalizar(q.trim());
+    if (/^\d+$/.test(texto)) {
+      const indices = [];
+      for (let i = 0; i < codigos.length; i++) if (codigos[i].startsWith(texto)) indices.push(i);
+      return { indices, fichas: [] };
+    }
+    const fichas = texto.split(/\s+/).filter(Boolean);
+    const hallados = [];
+    for (let i = 0; i < normas.length; i++) {
+      const n = normas[i];
+      let puntos = 0, falla = false;
+      for (const f of fichas) {
+        const en = n.indexOf(f);
+        if (en === -1) { falla = true; break; }
+        puntos += en === 0 ? 3 : n[en - 1] === ' ' ? 2 : 0;
+      }
+      if (falla) continue;
+      if (n.startsWith(texto)) puntos += 4;
+      hallados.push([i, puntos * 1000 - n.length]);
+    }
+    hallados.sort((a, b) => b[1] - a[1] || a[0] - b[0]);
+    return { indices: hallados.map((h) => h[0]), fichas };
+  }
+
+  // Un código o prefijo que nombra un nivel entero: 50, 5020, 502023 o 50202300.
+  function nivelExacto(q) {
+    const t = q.trim();
+    if (!/^\d+$/.test(t)) return '';
+    const clave = t.length === 8 ? t.replace(/(00)+$/, '') : t;
+    return [2, 4, 6].includes(clave.length) && nombreDeNivel(clave) ? clave : '';
+  }
+
+  function botonMas(total) {
+    if (total <= st.limite) return '';
+    const faltan = Math.min(PASO, total - st.limite);
+    return `<div class="mas"><button class="boton boton-borde" type="button" data-mas>Mostrar ${faltan} más</button></div>`;
+  }
+
+  // De ejemplo: palabras de uso diario y el nombre con que el catálogo las registra.
+  const EQUIVALENCIAS = {
+    gaseosa: 'refrescos', gaseosas: 'refrescos', laptop: 'computadores notebook', laptops: 'computadores notebook',
+    celular: 'teléfonos móviles', celulares: 'teléfonos móviles', zapatilla: 'calzado', zapatillas: 'calzado',
+  };
+
+  function vistaDeResultados() {
+    const escrito = st.q.trim();
+    const oficial = EQUIVALENCIAS[normalizar(escrito)];
+    let { indices, fichas } = buscar(escrito);
+    let equivale = '';
+    if (oficial && !indices.length) {
+      ({ indices, fichas } = buscar(oficial));
+      equivale = `<p class="equivale">El catálogo no usa la palabra «${escapar(escrito)}». Te mostramos <strong>«${escapar(oficial)}»</strong>, que es como lo registra.</p>`;
+    } else if (oficial) {
+      equivale = `<p class="equivale">¿Buscabas <button class="enlace" type="button" data-ejemplo="${escapar(oficial)}">${escapar(oficial)}</button>? Así registra el catálogo lo que solemos llamar «${escapar(escrito)}».</p>`;
+    }
+    const nivel = nivelExacto(st.q);
+    const atajo = equivale + (nivel
+      ? `<div class="clase-actual"><span class="cifra">${codigoCompleto(nivel)}</span><p><strong>${escapar(nombreDeNivel(nivel))}</strong></p><button class="enlace" type="button" data-ir="${nivel}">Ver todo lo que contiene</button></div>`
+      : '');
+    if (!indices.length) {
+      estado.textContent = `Sin resultados para ${st.q}.`;
+      return `${atajo}<div class="vacio">
+        <h2 class="oculto" id="titulo-vista">Resultados</h2>
+        <h3>No encontramos «${escapar(st.q.trim())}»</h3>
+        <p>El catálogo usa nombres genéricos, no marcas. Prueba con una palabra más general («bebida» en vez del nombre comercial) o recorre el catálogo por rubro.</p>
+        <div class="acciones">
+          <button class="boton boton-azul" type="button" data-ir="">Explorar por rubro</button>
+          <a class="boton boton-borde" href="https://wa.me/51951965242" rel="noopener">Preguntar por WhatsApp</a>
+        </div></div>`;
+    }
+    estado.textContent = `${plural(indices.length, 'resultado', 'resultados')} para ${st.q}.`;
+    const visibles = indices.slice(0, st.limite);
+    return `<div class="barra">
+        <h2 id="titulo-vista">Resultados</h2>
+        <p class="conteo">${plural(indices.length, 'código', 'códigos')} · se muestran ${numero(visibles.length)}</p>
+      </div>${atajo}
+      <ul class="lista">${visibles.map((i) => filaProducto(i, fichas)).join('')}</ul>${botonMas(indices.length)}`;
+  }
+
+  function rutaDelExplorador() {
+    if (!st.ruta) return '';
+    const pasos = ['<button class="enlace" type="button" data-ir="">Todo el catálogo</button>'];
+    for (const largo of [2, 4, 6]) {
+      if (st.ruta.length < largo) break;
+      const clave = st.ruta.slice(0, largo);
+      const texto = `${clave} · ${escapar(nombreDeNivel(clave))}`;
+      pasos.push(st.ruta.length === largo ? `<span aria-current="true"><strong>${texto}</strong></span>` : `<button class="enlace" type="button" data-ir="${clave}">${texto}</button>`);
+    }
+    return `<nav class="ruta" aria-label="Nivel del catálogo">${pasos.join(flecha)}</nav>`;
+  }
+
+  function itemDeNivel(clave, cuantos) {
+    return `<li><button class="item" type="button" data-ir="${clave}">
+      <span class="cifra">${clave}</span>
+      <span><strong>${escapar(nombreDeNivel(clave))}</strong><span class="cuantos">${cuantos}</span></span>${flecha}
+    </button></li>`;
+  }
+
+  function vistaDelExplorador() {
+    const r = st.ruta;
+    estado.textContent = '';
+    if (r.length === 6) {
+      const indices = porClase.get(r) || [];
+      return `${rutaDelExplorador()}
+        <div class="barra"><h2 id="titulo-vista">${escapar(D.clases[r])}</h2><p class="conteo">${plural(indices.length, 'producto', 'productos')}</p></div>
+        <div class="clase-actual"><span class="cifra">${codigoCompleto(r)}</span><p>Código de la clase. Sirve cuando ninguno de sus productos describe exactamente lo que vendes.</p>
+          <button class="copiar" type="button" data-copiar="${codigoCompleto(r)}">${iconoCopiar}<span>Copiar</span></button></div>
+        <ul class="lista">${indices.slice(0, st.limite).map((i) => filaProducto(i, [])).join('')}</ul>${botonMas(indices.length)}`;
+    }
+    if (r.length === 4) {
+      const hijas = clasesDe.get(r) || [];
+      return `${rutaDelExplorador()}
+        <div class="barra"><h2 id="titulo-vista">${escapar(D.familias[r])}</h2><p class="conteo">${plural(hijas.length, 'clase', 'clases')}</p></div>
+        <ul class="niveles dos">${hijas.map((c) => itemDeNivel(c, plural((porClase.get(c) || []).length, 'producto', 'productos'))).join('')}</ul>`;
+    }
+    if (r.length === 2) {
+      const hijas = familiasDe.get(r) || [];
+      return `${rutaDelExplorador()}
+        <div class="barra"><h2 id="titulo-vista">${escapar(D.segmentos[r])}</h2><p class="conteo">${plural(hijas.length, 'familia', 'familias')}</p></div>
+        <ul class="niveles dos">${hijas.map((f) => itemDeNivel(f, plural((clasesDe.get(f) || []).length, 'clase', 'clases'))).join('')}</ul>`;
+    }
+    const segmentos = Object.keys(D.segmentos).sort();
+    return `<div class="barra"><h2 id="titulo-vista">Explora por rubro</h2><p class="conteo">${plural(segmentos.length, 'segmento', 'segmentos')} · ${numero(codigos.length)} productos</p></div>
+      <ul class="niveles dos">${segmentos.map((s) => itemDeNivel(s, plural((familiasDe.get(s) || []).length, 'familia', 'familias'))).join('')}</ul>`;
+  }
+
+  function dibujar() {
+    vista.innerHTML = st.q.trim() ? vistaDeResultados() : vistaDelExplorador();
+    limpiar.hidden = !st.q;
+    const url = new URL(location.href);
+    url.search = '';
+    if (st.q.trim()) url.searchParams.set('q', st.q.trim());
+    else if (st.ruta) url.searchParams.set('nivel', st.ruta);
+    history.replaceState(null, '', url);
+  }
+
+  function irA(ruta) {
+    Object.assign(st, { q: '', ruta, abierto: '', limite: PASO });
+    campo.value = '';
+    dibujar();
+    vista.scrollIntoView({ block: 'start' });
+    const titulo = document.getElementById('titulo-vista');
+    if (titulo) { titulo.tabIndex = -1; titulo.focus({ preventScroll: true }); }
+  }
+
+  let temporizador = 0;
+  function avisar(texto) {
+    aviso.textContent = texto;
+    estado.textContent = texto;
+    aviso.classList.add('visible');
+    clearTimeout(temporizador);
+    temporizador = setTimeout(() => aviso.classList.remove('visible'), 2200);
+  }
+
+  async function copiar(codigo, boton) {
+    try {
+      await navigator.clipboard.writeText(codigo);
+    } catch {
+      const auxiliar = Object.assign(document.createElement('textarea'), { value: codigo });
+      document.body.append(auxiliar);
+      auxiliar.select();
+      document.execCommand('copy');
+      auxiliar.remove();
+    }
+    boton.classList.add('listo');
+    const rotulo = boton.querySelector('span');
+    if (rotulo) rotulo.textContent = 'Copiado';
+    avisar(`Código ${codigo} copiado`);
+    setTimeout(() => { boton.classList.remove('listo'); if (rotulo) rotulo.textContent = 'Copiar'; }, 2200);
+  }
+
+  let espera = 0;
+  campo.addEventListener('input', () => {
+    clearTimeout(espera);
+    espera = setTimeout(() => {
+      Object.assign(st, { q: campo.value, abierto: '', limite: PASO });
+      dibujar();
+    }, 120);
+  });
+  document.getElementById('formulario').addEventListener('submit', (e) => e.preventDefault());
+  limpiar.addEventListener('click', () => { irA(st.ruta); campo.focus(); });
+
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.ejemplo) {
+      campo.value = b.dataset.ejemplo;
+      Object.assign(st, { q: campo.value, abierto: '', limite: PASO });
+      dibujar();
+      campo.focus();
+    } else if (b.dataset.copiar) {
+      copiar(b.dataset.copiar, b);
+    } else if (b.dataset.abrir) {
+      st.abierto = st.abierto === b.dataset.abrir ? '' : b.dataset.abrir;
+      const codigo = b.dataset.abrir;
+      dibujar();
+      vista.querySelector(`[data-abrir="${codigo}"]`)?.focus();
+    } else if ('ir' in b.dataset) {
+      irA(b.dataset.ir);
+    } else if ('mas' in b.dataset) {
+      const antes = st.limite;
+      st.limite += PASO;
+      dibujar();
+      vista.querySelectorAll('.abrir')[antes]?.focus();
+    } else if (b.id === 'descargar') {
+      avisar('En la maqueta la descarga no está activa');
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === '/' && document.activeElement !== campo) { e.preventDefault(); campo.focus(); }
+    if (e.key === 'Escape' && document.activeElement === campo && campo.value) irA(st.ruta);
+  });
+
+  document.getElementById('ejemplo-guia').innerHTML = anatomia('50202306', nombres[codigos.indexOf('50202306')] || '', false);
+  document.getElementById('fuente').textContent =
+    `Fuente: catálogo UNSPSC versión 14, el estándar que SUNAT usa como código de producto (Catálogo N.° 25). ` +
+    `${numero(codigos.length)} productos en ${numero(Object.keys(D.clases).length)} clases, ` +
+    `${numero(Object.keys(D.familias).length)} familias y ${numero(Object.keys(D.segmentos).length)} segmentos.`;
+
+  const inicial = new URLSearchParams(location.search);
+  st.q = inicial.get('q') || '';
+  st.ruta = nombreDeNivel(inicial.get('nivel') || '') ? inicial.get('nivel') : '';
+  campo.value = st.q;
+  dibujar();
+})();
+</script>
+</body>
+</html>
