@@ -1,0 +1,43 @@
+.acceso {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  margin-bottom: 2.5rem;
+  padding: 1.5rem clamp(1.25rem, 3vw, 2rem);
+  border-bottom: 4px solid var(--amarillo);
+  border-radius: 0.75rem;
+  background: linear-gradient(120deg, var(--azul-noche), var(--azul-hondo));
+  color: var(--sobre-azul);
+}
+
+.texto {
+  flex: 1 1 22rem;
+  display: grid;
+  gap: 0.35rem;
+  max-width: 44rem;
+}
+
+.rotulo {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--amarillo);
+}
+
+.acceso h2 {
+  font-size: clamp(1.35rem, 3vw, 1.7rem);
+  color: var(--blanco);
+}
+
+.boton {
+  gap: 0.5rem;
+  background: var(--amarillo);
+  color: var(--azul-noche);
+}
+
+.boton:hover {
+  background: var(--amarillo-hondo);
+}

@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react'
+
 import type { ListadoDePublicaciones } from '../aplicacion/listar-publicaciones'
 import { type MigaVisible, textoDeCantidad } from '../dominio/migas-del-blog'
 import type { ContextoDeListado } from '../dominio/presentacion-del-listado'
@@ -12,6 +14,8 @@ interface PropsListadoDelBlog {
   // Migas sobre el título («Blog › Nombre») en /blog/categoria/<slug> y /blog/etiqueta/<slug>.
   migas?: readonly MigaVisible[]
   introduccion: string | null
+  // Pieza destacada entre el encabezado y las tarjetas; la pone la ruta (en /blog, las herramientas).
+  destacado?: ReactNode
   vacio: VacioDelBlog
   listado: ListadoDePublicaciones
   contexto: ContextoDeListado
@@ -49,6 +53,7 @@ export function ListadoDelBlog(props: PropsListadoDelBlog) {
         introduccion={props.introduccion}
         cantidad={contexto.tipo === 'todas' ? null : textoDeCantidad(listado.total)}
       />
+      {props.destacado}
       <ListaDePublicaciones
         publicaciones={listado.publicaciones}
         contexto={contexto}

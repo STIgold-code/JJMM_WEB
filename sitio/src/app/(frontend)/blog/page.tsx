@@ -8,6 +8,7 @@ import {
   obtenerAccionesDelBlogVacio,
   obtenerPaginaDelBlog,
 } from '@/modulos/blog/componentes/obtener-blog'
+import { AccesoAlBuscador } from '@/modulos/codigo-de-producto/componentes/acceso-al-buscador'
 import { leerNumeroDePagina } from '@/modulos/blog/dominio/paginacion'
 import type { ContextoDeListado } from '@/modulos/blog/dominio/presentacion-del-listado'
 import { RUTA_DEL_BLOG } from '@/modulos/blog/dominio/rutas-del-blog'
@@ -36,6 +37,7 @@ export default async function PaginaDelBlog({ searchParams }: PropsDeListado) {
     <ListadoDelBlog
       titulo={textos.titulo}
       introduccion={textos.introduccion}
+      destacado={<AccesoAlBuscador />}
       vacio={{ texto: textos.textoSinPublicaciones, acciones }}
       listado={listado}
       contexto={TODAS}
