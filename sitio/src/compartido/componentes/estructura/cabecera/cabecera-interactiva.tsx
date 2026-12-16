@@ -13,8 +13,10 @@ import { useDesplazado } from '../use-desplazado'
 import estilos from './cabecera.module.css'
 
 const ID_DEL_PANEL = 'panel-menu'
-// Píxeles de desplazamiento a partir de los cuales la cabecera se compacta (v4).
-const UMBRAL_COMPACTA = 60
+// La cabecera se compacta al pasar los 60 px (v4) y vuelve a su tamaño al bajar de 30. Compacta
+// mide 16 px menos y, como es `sticky`, acorta el documento: con un solo umbral, una página que
+// apenas lo supera entraba en un bucle de compactar y expandir (error #185 de React).
+const UMBRAL_COMPACTA = { entrada: 60, salida: 30 } as const
 
 interface PropsCabeceraInteractiva {
   marca: ReactNode
