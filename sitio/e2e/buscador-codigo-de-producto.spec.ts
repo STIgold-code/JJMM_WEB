@@ -16,7 +16,8 @@ test.describe('Buscador del código de producto SUNAT', () => {
       page.getByRole('heading', { level: 1, name: 'Encuentra el código de producto SUNAT' }),
     ).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Explora por rubro' })).toBeVisible()
-    await expect(page.getByText('56 segmentos', { exact: false })).toBeVisible()
+    // El conteo del explorador; la línea de fuente también nombra los 56 segmentos.
+    await expect(page.getByText(/^56 segmentos · /)).toBeVisible()
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       'href',
       new RegExp(`${RUTA}$`),
