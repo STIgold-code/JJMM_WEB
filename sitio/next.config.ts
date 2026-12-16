@@ -45,6 +45,13 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  // El buscador del código de producto lee el catálogo con `fs` desde `src/` (no lo importa), así
+  // que el rastreo de archivos no lo vería: se agrega a sus rutas por si la salida se empaqueta.
+  outputFileTracingIncludes: {
+    '/blog/herramientas/codigo-de-producto-sunat/**': [
+      './src/modulos/codigo-de-producto/infraestructura/datos/*.tsv',
+    ],
+  },
   // Con la dirección provisional de Railway como oficial, además, todo el sitio pide no
   // indexarse (`direccion-oficial.ts`).
   async headers() {

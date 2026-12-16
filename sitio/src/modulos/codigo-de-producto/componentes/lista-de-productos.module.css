@@ -1,0 +1,118 @@
+.lista {
+  border-top: 1px solid var(--linea);
+}
+
+.fila {
+  position: relative;
+  border-bottom: 1px solid var(--linea);
+  scroll-margin-top: calc(var(--alto-cabecera) + 1rem);
+}
+
+.detalles[open] {
+  background: var(--gris);
+}
+
+/* El resumen deja a la derecha el espacio del botón «Copiar», que va fuera de él. */
+.abrir {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.35rem 1.25rem;
+  padding: 0.85rem 9.5rem 0.85rem 0.5rem;
+  border-radius: 0.4rem;
+  list-style: none;
+  cursor: pointer;
+}
+
+.abrir::-webkit-details-marker {
+  display: none;
+}
+
+.abrir:hover {
+  background: var(--cielo);
+}
+
+.cifra,
+.cifraDeClase {
+  font-family: var(--titulo);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.05em;
+  color: var(--azul-hondo);
+}
+
+.cifra {
+  font-size: 1.35rem;
+}
+
+.cifraDeClase {
+  font-size: 1.1rem;
+}
+
+.nombre {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.nombre mark {
+  padding: 0 0.1em;
+  border-radius: 0.2em;
+  background: var(--amarillo);
+  color: var(--azul-noche);
+}
+
+.camino {
+  grid-column: 2;
+  font-size: 0.875rem;
+  color: var(--tinta-suave);
+  overflow-wrap: anywhere;
+}
+
+.copiarFila {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.5rem;
+}
+
+.detalle {
+  padding: 0.25rem 0.5rem 1.4rem;
+}
+
+.alterno {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  color: var(--tinta-suave);
+}
+
+.mas {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.75rem;
+}
+
+/* Botón de borde azul sobre fondo claro (contraste AA). */
+.borde {
+  border-color: var(--azul);
+  color: var(--azul-hondo);
+  background: var(--blanco);
+}
+
+.borde:hover {
+  background: var(--cielo);
+}
+
+@media (max-width: 38rem) {
+  .abrir {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.1rem;
+    padding-right: 4.5rem;
+  }
+
+  .camino {
+    grid-column: 1;
+  }
+}

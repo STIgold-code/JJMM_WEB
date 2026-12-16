@@ -1,0 +1,27 @@
+.aviso {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  z-index: 80;
+  translate: -50% 0;
+  padding: 0.7rem 1.25rem;
+  border-radius: 2rem;
+  background: var(--azul-noche);
+  color: var(--blanco);
+  box-shadow: 0 10px 28px rgb(0 0 0 / 0.3);
+  font-size: 0.95rem;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.25s var(--salida),
+    translate 0.25s var(--salida);
+}
+
+.aviso:empty {
+  padding: 0;
+}
+
+.visible {
+  opacity: 1;
+  translate: -50% -0.5rem;
+}

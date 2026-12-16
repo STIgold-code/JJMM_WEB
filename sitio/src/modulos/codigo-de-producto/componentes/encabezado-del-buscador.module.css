@@ -1,0 +1,83 @@
+.encabezado {
+  padding-block: clamp(2rem, 6vw, 3.75rem) clamp(2.25rem, 6vw, 4rem);
+  border-bottom: 4px solid var(--amarillo);
+  background: linear-gradient(120deg, var(--azul-noche), var(--azul-hondo) 55%, var(--azul));
+  color: var(--sobre-azul);
+}
+
+.migas ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 1.1rem;
+  font-size: 0.9rem;
+}
+
+.migas li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* El separador es decorativo: el texto alternativo vacío evita que se lea. */
+.migas li + li::before {
+  content: '›';
+  content: '›' / '';
+}
+
+.migas a {
+  color: var(--sobre-azul);
+}
+
+.migas [aria-current] {
+  font-weight: 600;
+  color: var(--blanco);
+}
+
+.titulo {
+  font-size: clamp(2.1rem, 6vw, 3.4rem);
+  color: var(--blanco);
+}
+
+.introduccion {
+  max-width: 40rem;
+  margin-top: 1rem;
+  font-size: 1.1rem;
+}
+
+.ejemplos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  font-size: 0.95rem;
+}
+
+.ejemplos ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.ejemplos a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding: 0.2rem 0.9rem;
+  border: 1px solid rgb(219 232 245 / 0.5);
+  border-radius: 2rem;
+  background: rgb(15 51 84 / 0.35);
+  color: var(--blanco);
+  text-decoration: none;
+  transition:
+    background-color 0.2s var(--salida),
+    border-color 0.2s var(--salida);
+}
+
+.ejemplos a:hover {
+  border-color: var(--blanco);
+  background: var(--blanco);
+  color: var(--azul-noche);
+}

@@ -1,0 +1,48 @@
+.copiar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0.3rem 1rem;
+  border: 2px solid var(--azul);
+  border-radius: 2rem;
+  background: var(--blanco);
+  color: var(--azul-hondo);
+  font-family: var(--titulo);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 0.2s var(--salida),
+    color 0.2s var(--salida);
+}
+
+.copiar:hover {
+  background: var(--azul);
+  color: var(--blanco);
+}
+
+.copiado,
+.copiado:hover {
+  background: var(--azul-noche);
+  border-color: var(--azul-noche);
+  color: var(--amarillo);
+}
+
+/* En pantallas angostas solo queda el ícono; el nombre accesible sigue en `aria-label`. */
+@media (max-width: 38rem) {
+  .copiar {
+    padding: 0.3rem 0.8rem;
+  }
+
+  .rotulo {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

@@ -1,0 +1,74 @@
+.ruta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.5rem;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+  color: var(--tinta-suave);
+}
+
+.ruta a {
+  color: var(--azul-hondo);
+}
+
+.ruta svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.niveles {
+  display: grid;
+  border-top: 1px solid var(--linea);
+}
+
+@media (min-width: 52rem) {
+  .niveles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2rem;
+  }
+}
+
+.item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  height: 100%;
+  padding: 0.8rem 0.5rem;
+  border-bottom: 1px solid var(--linea);
+  border-radius: 0.4rem;
+  color: var(--tinta);
+  text-decoration: none;
+}
+
+.item:hover {
+  background: var(--cielo);
+}
+
+.item strong {
+  overflow-wrap: anywhere;
+}
+
+.item svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  color: var(--azul);
+}
+
+.cifra {
+  min-width: 2ch;
+  font-family: var(--titulo);
+  font-weight: 600;
+  font-size: 1.2rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.05em;
+  color: var(--azul-hondo);
+}
+
+.cuantos {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--tinta-suave);
+}

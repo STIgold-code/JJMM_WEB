@@ -1,0 +1,32 @@
+.cierre {
+  padding-block: 3rem;
+  background: var(--azul-noche);
+  color: var(--sobre-azul);
+}
+
+.fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+}
+
+.cierre h2 {
+  font-size: clamp(1.6rem, 4vw, 2rem);
+  color: var(--blanco);
+}
+
+.cierre p {
+  max-width: 36rem;
+  margin-top: 0.5rem;
+}
+
+.whatsapp {
+  background: var(--whatsapp);
+  color: var(--sobre-whatsapp);
+}
+
+.whatsapp:hover {
+  box-shadow: 0 10px 22px rgb(0 0 0 / 0.3);
+}

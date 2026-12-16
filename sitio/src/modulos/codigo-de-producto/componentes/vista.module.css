@@ -1,0 +1,95 @@
+/* Piezas comunes de la vista principal: resultados y explorador. */
+
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.barra h2 {
+  font-size: 1.6rem;
+  color: var(--azul-noche);
+}
+
+.conteo {
+  font-size: 0.95rem;
+  color: var(--tinta-suave);
+}
+
+.cifra {
+  font-family: var(--titulo);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.05em;
+  font-size: 1.35rem;
+  color: var(--azul-noche);
+}
+
+/* Nivel entero ofrecido por la búsqueda o código de la clase en su página. */
+.recuadro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  margin-bottom: 1rem;
+  padding: 0.9rem 1.1rem;
+  border-radius: 0.75rem;
+  background: var(--cielo);
+}
+
+.recuadro p {
+  flex: 1 1 16rem;
+  font-size: 0.95rem;
+}
+
+.recuadro a,
+.equivale a {
+  color: var(--azul-hondo);
+}
+
+.equivale {
+  margin-bottom: 1rem;
+  padding: 0.8rem 1.1rem;
+  border-radius: 0.75rem;
+  background: var(--cielo);
+  font-size: 0.98rem;
+}
+
+.vacio {
+  padding: 2.5rem 1rem;
+  border: 1px dashed var(--linea);
+  border-radius: 0.9rem;
+  text-align: center;
+}
+
+.vacio h3 {
+  font-size: 1.5rem;
+  color: var(--azul-noche);
+  overflow-wrap: anywhere;
+}
+
+.vacio p {
+  max-width: 34rem;
+  margin: 0.6rem auto 1.4rem;
+  color: var(--tinta-suave);
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.borde {
+  border-color: var(--azul);
+  color: var(--azul-hondo);
+  background: var(--blanco);
+}
+
+.borde:hover {
+  background: var(--cielo);
+}
