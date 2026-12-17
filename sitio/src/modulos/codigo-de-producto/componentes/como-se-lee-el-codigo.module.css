@@ -25,16 +25,6 @@
   margin-top: 2rem;
 }
 
-.descarga {
-  border-color: var(--azul);
-  background: var(--blanco);
-  color: var(--azul-hondo);
-}
-
-.descarga:hover {
-  background: var(--cielo);
-}
-
 .fuente {
   max-width: 46rem;
   margin-top: 1.5rem;

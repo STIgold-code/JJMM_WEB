@@ -6,9 +6,6 @@ export const RUTA_DEL_BUSCADOR = '/blog/herramientas/codigo-de-producto-sunat'
 // Publicación del blog que explica el código de producto.
 export const RUTA_DE_LA_GUIA = '/blog/codigo-de-producto-sunat'
 
-// Catálogo completo en Excel (S8), en `public/`. Sus columnas derivadas son fórmulas.
-export const RUTA_DEL_EXCEL = '/catalogo-codigo-de-producto-unspsc-v14.xlsx'
-
 export const NOMBRE_DEL_BUSCADOR = 'Código de producto SUNAT'
 
 export const rutaDeNivel = (clave: string): string =>

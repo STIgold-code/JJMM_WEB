@@ -2,7 +2,7 @@ import Link from 'next/link'
 
 import type { DescripcionDelCatalogo } from '../aplicacion/describir-catalogo'
 import { TEXTOS_DEL_CODIGO_DE_CLASE } from '../dominio/anatomia'
-import { RUTA_DE_LA_GUIA, RUTA_DEL_EXCEL } from '../dominio/rutas'
+import { RUTA_DE_LA_GUIA } from '../dominio/rutas'
 import { AnatomiaDelCodigo } from './anatomia-del-codigo'
 import estilos from './como-se-lee-el-codigo.module.css'
 
@@ -25,10 +25,6 @@ export function ComoSeLeeElCodigo({ descripcion }: { descripcion: DescripcionDel
           <Link className="boton boton-azul" href={RUTA_DE_LA_GUIA}>
             Leer la guía completa
           </Link>
-          {/* Archivo estático: un enlace normal, sin la navegación de Next. */}
-          <a className={`boton ${estilos.descarga}`} href={RUTA_DEL_EXCEL} download>
-            Descargar en Excel
-          </a>
         </div>
         <p className={estilos.fuente}>{descripcion.fuente}</p>
       </div>
