@@ -88,7 +88,7 @@ describe('semilla: navegación (S7)', () => {
 
     expect(sigefact).toMatchObject({
       tipo: 'externa',
-      destino: 'https://sigefact.pse.pe/',
+      destino: 'https://s-v-c-sunat-frontend-production.up.railway.app/portal/login',
       abrirEnNuevaPestana: true,
       imagen: 'sigefact.png',
     })
