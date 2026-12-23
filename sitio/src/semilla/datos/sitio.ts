@@ -45,11 +45,10 @@ export const NAVEGACION: readonly ItemDeMenuSemilla[] = [
   { etiqueta: 'Contacto', tipo: 'seccion', destino: '#contacto' },
   { etiqueta: 'Guía de clientes', tipo: 'interna', destino: '/guia' },
   {
-    etiqueta: 'SIGEFact',
+    etiqueta: 'Portal de clientes',
     tipo: 'externa',
     destino: 'https://s-v-c-sunat-frontend-production.up.railway.app/portal/login',
     abrirEnNuevaPestana: true,
-    imagen: 'sigefact.png',
   },
 ]
 

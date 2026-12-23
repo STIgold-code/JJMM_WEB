@@ -83,15 +83,15 @@ describe('semilla: navegación (S7)', () => {
     }
   })
 
-  it('SIGEFact es externo, abre en una pestaña nueva y muestra su logo', () => {
-    const sigefact = SEMILLA.navegacion.find((item) => item.etiqueta === 'SIGEFact')
+  it('el portal de clientes es externo, abre en una pestaña nueva y no lleva logo', () => {
+    const portal = SEMILLA.navegacion.find((item) => item.etiqueta === 'Portal de clientes')
 
-    expect(sigefact).toMatchObject({
+    expect(portal).toMatchObject({
       tipo: 'externa',
       destino: 'https://s-v-c-sunat-frontend-production.up.railway.app/portal/login',
       abrirEnNuevaPestana: true,
-      imagen: 'sigefact.png',
     })
+    expect(portal).not.toHaveProperty('imagen')
   })
 
   it('la guía de clientes apunta a /guia y no al enlace roto guia_clientes.html', () => {

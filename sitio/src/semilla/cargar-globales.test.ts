@@ -65,14 +65,17 @@ describe('cargarSemilla: globales', () => {
     expect(texto).toContain('"text":"Somos el ","format":0')
   })
 
-  it('el ítem SIGEFact del menú usa el id del logo de SIGEFact', async () => {
-    const puerto = await cargar()
+  it('un ítem del menú con logo usa el id de su medio y uno sin logo queda en nulo', async () => {
+    const navegacion = SEMILLA.navegacion.map((item) =>
+      item.etiqueta === 'Blog' ? { ...item, imagen: 'sigefact.png' } : item,
+    )
+    const puerto = await cargar({ ...SEMILLA, navegacion })
     const items = lista(puerto.globales.get('navegacion')?.items)
 
-    expect(items.find((item) => item.etiqueta === 'SIGEFact')?.imagen).toBe(
+    expect(items.find((item) => item.etiqueta === 'Blog')?.imagen).toBe(
       idDeMedio(puerto, 'sigefact.png'),
     )
-    expect(items.find((item) => item.etiqueta === 'Blog')?.imagen).toBeNull()
+    expect(items.find((item) => item.etiqueta === 'Portal de clientes')?.imagen).toBeNull()
   })
 
   it('falla con un mensaje claro si un medio referenciado no está en la lista', async () => {
