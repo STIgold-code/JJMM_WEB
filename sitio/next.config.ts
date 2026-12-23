@@ -35,9 +35,10 @@ const nextConfig: NextConfig = {
     formats: ['image/avif', 'image/webp'],
     // Anchos de pantalla × densidad para imágenes a todo el ancho (la portada): de un celular
     // (412 px × 1,75 en Lighthouse móvil ≈ 721 → 750) al escritorio de la v4 (contenido de
-    // 73rem ≈ 1168 px; cortes en 46rem y 70rem). Sin 2048 ni 3840: en pantallas 2K o 4K una
-    // portada de 1920 px se ve bien y pesa varias veces menos.
-    deviceSizes: [640, 750, 828, 1080, 1200, 1920],
+    // 73rem ≈ 1168 px; cortes en 46rem y 70rem). 2560 es para las pantallas de alta densidad
+    // (un portátil de 1536 px a 125 % ya dibuja 1920 px reales y la portada, que además se
+    // acerca, necesita más). Sin 3840: pesa varias veces más y casi nadie lo distingue.
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2560],
     localPatterns: [
       {
         // Archivos de la colección `medios` (en disco o en Wasabi, siempre por esta ruta).

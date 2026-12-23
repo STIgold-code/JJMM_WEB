@@ -52,7 +52,7 @@ describe('cargarSemilla', () => {
     const puerto = await cargarEnMemoria(2)
     const rutas = puerto.documentos('medios').map((d) => d.rutaDeArchivo)
 
-    expect(rutas).toContain('/repositorio/semilla/imagenes/inicio/hero-plan.webp')
+    expect(rutas).toContain('/repositorio/semilla/imagenes/inicio/hero-plan-hd.webp')
     expect(new Set(rutas).size).toBe(21)
   })
 

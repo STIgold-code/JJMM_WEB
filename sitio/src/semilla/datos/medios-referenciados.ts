@@ -1,6 +1,6 @@
 import type { ClaveDeMedio, DatosDeSemilla } from './tipos'
 
-// La clave de un medio es el nombre de su archivo (por ejemplo «hero-plan.webp»).
+// La clave de un medio es el nombre de su archivo (por ejemplo «hero-plan-hd.webp»).
 export function claveDeMedio(archivo: string): ClaveDeMedio {
   return archivo.split('/').at(-1) ?? archivo
 }

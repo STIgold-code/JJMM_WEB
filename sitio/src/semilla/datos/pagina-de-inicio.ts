@@ -73,7 +73,7 @@ export const PAGINA_DE_INICIO: PaginaDeInicioSemilla = {
     canales: {
       comoLlegar: 'Cómo llegar',
       botonDelMapa: 'Ver mapa',
-      fotoDelMapa: 'hero-equipo.webp',
+      fotoDelMapa: 'hero-equipo-hd.webp',
     },
   },
 }

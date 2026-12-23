@@ -31,7 +31,7 @@ export const CONFIGURACION: ConfiguracionSemilla = {
     titulo: 'JJMM | Estudio Contable | Asesoría contable y tributaria en Lima',
     descripcion:
       'Estudio Contable JJMM S.A.C.: outsourcing contable para MYPE en Lima con el sistema de gestión empresarial SIGE Mype. Escríbenos por WhatsApp.',
-    imagen: 'hero-plan.webp',
+    imagen: 'hero-plan-hd.webp',
   },
 }
 

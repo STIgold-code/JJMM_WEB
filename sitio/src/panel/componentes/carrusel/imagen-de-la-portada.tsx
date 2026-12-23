@@ -71,7 +71,7 @@ function Encuadre({ valor, error, alCambiar }: PropsDelEncuadre) {
 }
 
 const AYUDAS = {
-  imagen: 'Arrastra una imagen aquí o elige una. Mejor horizontal, de 1920 px de ancho o más.',
+  imagen: 'Arrastra una imagen aquí o elige una. Mejor horizontal, de 2560 × 960 px o más.',
   decorativa:
     'Actívalo si el texto de la portada ya dice lo que muestra la imagen; así los lectores de pantalla la saltan.',
   celular:

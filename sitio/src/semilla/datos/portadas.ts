@@ -7,7 +7,7 @@ const MENSAJE_ASESORIA = 'Hola, quiero una asesoría gratuita para mi empresa.'
 
 export const PORTADAS: readonly PortadaSemilla[] = [
   {
-    imagen: 'hero-plan.webp',
+    imagen: 'hero-plan-hd.webp',
     imagenEsDecorativa: true,
     encuadreEnCelular: 22,
     disposicion: 'texto-derecha',
@@ -30,9 +30,9 @@ export const PORTADAS: readonly PortadaSemilla[] = [
     ],
   },
   {
-    imagen: 'banner-sige-mype.webp',
+    imagen: 'banner-sige-mype-hd.webp',
     imagenEsDecorativa: false,
-    imagenParaCelular: 'hero-sige-movil.webp',
+    imagenParaCelular: 'hero-sige-movil-hd.webp',
     disposicion: 'imagen-completa',
     transicion: 'izquierda',
     acciones: [
@@ -45,9 +45,9 @@ export const PORTADAS: readonly PortadaSemilla[] = [
     ],
   },
   {
-    imagen: 'hero-taza.webp',
+    imagen: 'hero-taza-hd.webp',
     imagenEsDecorativa: true,
-    encuadreEnCelular: 38,
+    encuadreEnCelular: 34,
     disposicion: 'texto-derecha',
     transicion: 'bajar',
     sello: 'sige-312.png',
@@ -68,9 +68,9 @@ export const PORTADAS: readonly PortadaSemilla[] = [
     ],
   },
   {
-    imagen: 'hero-equipo.webp',
+    imagen: 'hero-equipo-hd.webp',
     imagenEsDecorativa: true,
-    encuadreEnCelular: 56,
+    encuadreEnCelular: 58,
     disposicion: 'texto-izquierda',
     transicion: 'recorte',
     titulo: 'Somos más que un [estudio contable]',

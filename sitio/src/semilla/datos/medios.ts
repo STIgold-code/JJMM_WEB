@@ -18,17 +18,17 @@ const MEDIOS_DE_MARCA: MedioSemilla[] = [
 
 const MEDIOS_DEL_INICIO: MedioSemilla[] = [
   {
-    archivo: `${INICIO}/hero-plan.webp`,
+    archivo: `${INICIO}/hero-plan-hd.webp`,
     alt: 'Profesional con camisa del Grupo JJMM toca una pantalla digital con un mapamundi de fondo.',
   },
-  { archivo: `${INICIO}/banner-sige-mype.webp`, alt: TEXTO_DEL_BANNER },
-  { archivo: `${INICIO}/hero-sige-movil.webp`, alt: TEXTO_DEL_BANNER },
+  { archivo: `${INICIO}/banner-sige-mype-hd.webp`, alt: TEXTO_DEL_BANNER },
+  { archivo: `${INICIO}/hero-sige-movil-hd.webp`, alt: TEXTO_DEL_BANNER },
   {
-    archivo: `${INICIO}/hero-taza.webp`,
+    archivo: `${INICIO}/hero-taza-hd.webp`,
     alt: 'Manos que señalan gráficos de barras en un informe, junto a una taza del Grupo JJMM.',
   },
   {
-    archivo: `${INICIO}/hero-equipo.webp`,
+    archivo: `${INICIO}/hero-equipo-hd.webp`,
     alt: 'Equipo de trabajo que revisa gráficos financieros sobre una mesa con computadoras portátiles.',
   },
   {

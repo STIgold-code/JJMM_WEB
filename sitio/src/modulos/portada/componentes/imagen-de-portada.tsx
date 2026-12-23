@@ -4,10 +4,8 @@ import type { CSSProperties } from 'react'
 import type { Imagen } from '@/compartido/dominio/imagen'
 
 import type { PortadaPublica } from '../dominio/portada'
+import { MEDIA_CELULAR, tamanosDeFondo } from '../dominio/tamanos-de-fondo'
 import estilos from './carrusel.module.css'
-
-// Ancho máximo en el que cambia el diseño (igual que las media queries de la v4).
-const MEDIA_CELULAR = '(max-width: 45.99rem)'
 
 type EstiloConEncuadre = CSSProperties & { '--movil-x'?: string }
 
@@ -37,7 +35,7 @@ function ImagenDeFondo({ portada, primera }: PropsImagenDePortada) {
       src={portada.imagen.url}
       alt={textoAlternativo(portada)}
       fill
-      sizes="100vw"
+      sizes={tamanosDeFondo(portada.imagen)}
       style={estilo}
       {...prioridad(primera)}
     />

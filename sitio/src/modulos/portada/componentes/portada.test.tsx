@@ -33,7 +33,7 @@ describe('Portada', () => {
     const html = dibujar()
 
     expect(html).toContain('fetchPriority="high"')
-    expect(html).toContain('sizes="100vw"')
+    expect(html).toContain('sizes="(max-width: 45.99rem) 635px, max(100vw, 1269px)"')
     expect(html).not.toContain('loading="lazy"')
     expect(html).toContain('--movil-x:22%')
   })

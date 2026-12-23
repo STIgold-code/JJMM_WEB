@@ -39,9 +39,9 @@ describe('cargarSemilla: globales', () => {
   it('cambia los nombres de archivo por sus id', async () => {
     const puerto = await cargar()
     const [carrusel, , servicios, , , , contacto] = seccionesDelInicio(puerto)
-    const fotoDelMapa = idDeMedio(puerto, 'hero-equipo.webp')
+    const fotoDelMapa = idDeMedio(puerto, 'hero-equipo-hd.webp')
 
-    expect(lista(carrusel?.portadas)[0]?.imagen).toBe(idDeMedio(puerto, 'hero-plan.webp'))
+    expect(lista(carrusel?.portadas)[0]?.imagen).toBe(idDeMedio(puerto, 'hero-plan-hd.webp'))
     expect(servicios?.imagenDeLaRueda).toBe(idDeMedio(puerto, 'rueda-sige-mype.webp'))
     expect(fotoDelMapa).toBeDefined()
     expect(contacto).toMatchObject({ canales: { fotoDelMapa } })
