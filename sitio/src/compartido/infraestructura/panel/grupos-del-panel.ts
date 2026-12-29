@@ -3,7 +3,6 @@
 // orden debe coincidir con `ORDEN_DE_GRUPOS`; `configuracion-del-panel.test.ts` lo exige.
 export const GRUPOS_DEL_PANEL = {
   inicio: 'Inicio',
-  guia: 'Guía de clientes',
   blog: 'Blog',
   contacto: 'Contacto',
   sitio: 'Sitio',

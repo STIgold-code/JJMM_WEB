@@ -7,8 +7,6 @@ const TODAS = {
   areas: 9,
   sedesActivas: 2,
   clientesActivos: 11,
-  avisosActivos: 3,
-  vencimientos: 14,
   entradasDelBlog: 5,
 }
 
@@ -21,15 +19,19 @@ describe('cifrasDelSitio', () => {
       ['Áreas de servicio', 9, 'maletin'],
       ['Sedes activas', 2, 'pin'],
       ['Clientes en el inicio', 11, 'edificio'],
-      ['Avisos para clientes', 3, 'libro'],
-      ['Vencimientos', 14, 'calendario'],
       ['Entradas del blog', 5, 'periodico'],
     ])
   })
 
+  it('no cuenta la guía de clientes: vive en el portal de clientes de SigeMype', () => {
+    const claves = cifrasDelSitio(TODAS).map((c) => c.clave)
+    expect(claves).not.toContain('avisos')
+    expect(claves).not.toContain('vencimientos')
+  })
+
   it('omite la cifra que la cuenta no puede leer', () => {
-    const cifras = cifrasDelSitio({ ...TODAS, planes: null, vencimientos: null })
-    expect(cifras.map((c) => c.clave)).toEqual(['areas', 'sedes', 'clientes', 'avisos', 'blog'])
+    const cifras = cifrasDelSitio({ ...TODAS, planes: null, sedesActivas: null })
+    expect(cifras.map((c) => c.clave)).toEqual(['areas', 'clientes', 'blog'])
   })
 
   it('«Entradas del blog» lleva al blog del panel, también con cero', () => {
@@ -40,11 +42,6 @@ describe('cifrasDelSitio', () => {
   it('«Planes» y «Sedes activas» llevan a su sección del panel', () => {
     expect(cifrasDelSitio(TODAS)[0]?.href).toBe('/admin/planes')
     expect(cifrasDelSitio(TODAS)[2]?.href).toBe('/admin/sedes')
-  })
-
-  it('«Avisos para clientes» y «Vencimientos» llevan a su parte de la guía de clientes', () => {
-    expect(cifrasDelSitio(TODAS)[4]?.href).toBe('/admin/guia#avisos')
-    expect(cifrasDelSitio(TODAS)[5]?.href).toBe('/admin/guia#vencimientos')
   })
 
   it('«Áreas de servicio» y «Clientes en el inicio» llevan a su sección del panel', () => {

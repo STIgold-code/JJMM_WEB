@@ -1,10 +1,8 @@
 import { cn } from 'cn'
 import {
   Barcode,
-  BookOpen,
   Briefcase,
   Building2,
-  Calendar,
   House,
   Image,
   Inbox,
@@ -31,14 +29,12 @@ const ICONOS: Readonly<Record<NombreDeIcono, LucideIcon>> = {
   diseno: PanelsTopLeft,
   pin: MapPin,
   edificio: Building2,
-  libro: BookOpen,
   periodico: Newspaper,
   'codigo-de-barras': Barcode,
   imagen: Image,
   usuarios: Users,
   ajustes: Settings,
   lista: List,
-  calendario: Calendar,
   tareas: ListChecks,
   estrella: Star,
 }

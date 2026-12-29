@@ -1,7 +1,6 @@
 import type { SanitizedPermissions } from 'payload'
 
 import { coleccionMedios } from '@/compartido/infraestructura/coleccion-medios'
-import { coleccionAvisosParaClientes } from '@/modulos/avisos/infraestructura/coleccion-avisos-para-clientes'
 import { coleccionPublicaciones } from '@/modulos/blog/infraestructura/coleccion-publicaciones'
 import { globalPaginaDeInicio } from '@/modulos/portada/infraestructura/global-pagina-de-inicio'
 
@@ -26,13 +25,6 @@ function accesos(rutaDelPanel: string): Acceso[] {
       href: crear(coleccionPublicaciones.slug),
       icono: 'pluma',
       permitido: puedeCrear(coleccionPublicaciones.slug),
-    },
-    {
-      clave: 'aviso',
-      etiqueta: 'Publicar un aviso para clientes',
-      href: crear(coleccionAvisosParaClientes.slug),
-      icono: 'aviso',
-      permitido: puedeCrear(coleccionAvisosParaClientes.slug),
     },
     {
       clave: 'inicio',

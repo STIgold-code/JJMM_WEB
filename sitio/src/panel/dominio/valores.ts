@@ -1,7 +1,7 @@
 import { ICONOS_DE_VALOR, type IconoDeValor } from '@/modulos/nosotros/dominio/valor'
 
 import { ERROR_DE_FORMULARIO, esObjeto } from './formularios'
-import { leerTexto, soloConError, textoDemasiadoLargo } from './guia-de-clientes'
+import { leerTexto, soloConError, textoDemasiadoLargo } from './lectura-de-formularios'
 import type { Aviso } from './respuesta-al-mensaje'
 import { RUTA_DE_LA_PAGINA_DE_INICIO } from './rutas-del-panel'
 

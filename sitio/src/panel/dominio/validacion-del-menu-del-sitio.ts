@@ -6,7 +6,7 @@ import {
 
 import type { AnclaDelInicio } from './anclas-del-inicio'
 import { ERROR_DE_FORMULARIO, esObjeto } from './formularios'
-import { leerTexto, soloConError, textoDemasiadoLargo } from './guia-de-clientes'
+import { leerTexto, soloConError, textoDemasiadoLargo } from './lectura-de-formularios'
 import { leerId } from './identificadores'
 import { destinoRoto } from './menu-del-sitio'
 import { leerVersionDeGlobal } from './version-de-global'

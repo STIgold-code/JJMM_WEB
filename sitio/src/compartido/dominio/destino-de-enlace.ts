@@ -9,7 +9,7 @@ const PATRON_RUTA_INTERNA = /^\/(?![/\\])[^\s\\]*$/
 
 const MENSAJES: Record<TipoDeDestino, string> = {
   seccion: 'Una sección se indica con # y su ancla en minúsculas, por ejemplo #planes.',
-  interna: 'Una ruta interna empieza con una sola /, por ejemplo /guia.',
+  interna: 'Una ruta interna empieza con una sola /, por ejemplo /blog.',
   externa:
     'Un enlace externo debe ser una dirección https://, por ejemplo https://sigefact.pse.pe/.',
 }

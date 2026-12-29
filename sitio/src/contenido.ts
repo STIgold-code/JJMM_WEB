@@ -7,8 +7,6 @@ import {
   conRevalidacion,
   globalConRevalidacion,
 } from './compartido/infraestructura/revalidacion/revalidacion-de-contenido'
-import { coleccionAvisosParaClientes } from './modulos/avisos/infraestructura/coleccion-avisos-para-clientes'
-import { globalGuiaDeClientes } from './modulos/avisos/infraestructura/global-guia-de-clientes'
 import { coleccionCategorias } from './modulos/blog/infraestructura/coleccion-categorias'
 import { coleccionEtiquetas } from './modulos/blog/infraestructura/coleccion-etiquetas'
 import { coleccionPublicaciones } from './modulos/blog/infraestructura/coleccion-publicaciones'
@@ -25,8 +23,6 @@ import { globalPaginaDeInicio } from './modulos/portada/infraestructura/global-p
 import { coleccionSedes } from './modulos/sedes/infraestructura/coleccion-sedes'
 import { coleccionAreasDeServicio } from './modulos/servicios/infraestructura/coleccion-areas-de-servicio'
 import { coleccionUsuarios } from './modulos/usuarios/infraestructura/coleccion-usuarios'
-import { coleccionCronogramasSunat } from './modulos/vencimientos/infraestructura/coleccion-cronogramas-sunat'
-import { coleccionVencimientos } from './modulos/vencimientos/infraestructura/coleccion-vencimientos'
 
 // Colecciones que el sitio público nunca lee: cambiarlas no invalida la caché. Los mensajes
 // los crea el formulario de contacto (invalidar desde esa Server Action refrescaría la página
@@ -40,6 +36,10 @@ export const COLECCIONES_SIN_REVALIDACION = [
 // El orden define el orden dentro de cada grupo del menú del panel. Todo lo que el sitio
 // público lee pasa por `conRevalidacion`, que invalida su caché al guardar en el panel. Todo
 // pasa por `sinUrlDeApi`: el equipo no usa la pestaña «API».
+//
+// La guía de clientes (`avisos-para-clientes`, `vencimientos`, `cronogramas-sunat` y la global
+// `guia-de-clientes`) ya no se registra: es información interna y vive en el portal de clientes
+// de SigeMype. Sus tablas siguen en la base con sus datos; ninguna migración las borra.
 export const COLECCIONES: CollectionConfig[] = [
   conRevalidacion(coleccionAreasDeServicio),
   conRevalidacion(coleccionPlanes),
@@ -47,9 +47,6 @@ export const COLECCIONES: CollectionConfig[] = [
   conRevalidacion(coleccionInclusionesDePlan),
   conRevalidacion(coleccionValores),
   conRevalidacion(coleccionClientes),
-  conRevalidacion(coleccionAvisosParaClientes),
-  conRevalidacion(coleccionVencimientos),
-  conRevalidacion(coleccionCronogramasSunat),
   conRevalidacion(coleccionPublicaciones),
   conRevalidacion(coleccionCategorias),
   conRevalidacion(coleccionEtiquetas),
@@ -62,7 +59,6 @@ export const COLECCIONES: CollectionConfig[] = [
 
 export const GLOBALES: GlobalConfig[] = [
   globalPaginaDeInicio,
-  globalGuiaDeClientes,
   globalPaginaDelBlog,
   globalNavegacion,
   globalConfiguracionDelSitio,

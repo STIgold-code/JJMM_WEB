@@ -1,6 +1,5 @@
 import { RUTA_DE_AREAS } from './areas-de-servicio'
 import { RUTA_DE_CLIENTES } from './clientes'
-import { rutaDeLaParte } from './guia-de-clientes'
 import type { NombreDeIcono } from './iconos'
 import { RUTA_DE_PLANES } from './planes'
 import { RUTA_DE_PUBLICACIONES } from './publicaciones'
@@ -13,8 +12,6 @@ export interface ConteosDelSitio {
   areas: number | null
   sedesActivas: number | null
   clientesActivos: number | null
-  avisosActivos: number | null
-  vencimientos: number | null
   entradasDelBlog: number | null
 }
 
@@ -63,20 +60,6 @@ const DEFINICIONES: readonly Definicion[] = [
     etiqueta: 'Clientes en el inicio',
     icono: 'edificio',
     ruta: RUTA_DE_CLIENTES,
-  },
-  {
-    clave: 'avisos',
-    conteo: 'avisosActivos',
-    etiqueta: 'Avisos para clientes',
-    icono: 'libro',
-    ruta: rutaDeLaParte('avisos'),
-  },
-  {
-    clave: 'vencimientos',
-    conteo: 'vencimientos',
-    etiqueta: 'Vencimientos',
-    icono: 'calendario',
-    ruta: rutaDeLaParte('vencimientos'),
   },
   {
     clave: 'blog',

@@ -11,7 +11,7 @@ import {
 } from '../../dominio/clientes'
 import { EstadoVacio } from '../comunes/estado-vacio'
 import { type AccionesDeLaLista, useListaOrdenable } from '../comunes/use-lista-ordenable'
-import { usePanelAbierto } from '../guia/use-panel-abierto'
+import { usePanelAbierto } from '../comunes/use-panel-abierto'
 import { Button } from '../ui/button'
 import { ClientesFiltrados } from './clientes-filtrados'
 import { HojaDeCliente } from './hoja-de-cliente'

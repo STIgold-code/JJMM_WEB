@@ -1,7 +1,7 @@
 import { esUrlHttps } from '@/compartido/dominio/destino-de-enlace'
 
 import { LARGOS_DEL_ESTUDIO, MAXIMO_DE_REDES } from './datos-del-estudio'
-import { soloConError, textoDemasiadoLargo } from './guia-de-clientes'
+import { soloConError, textoDemasiadoLargo } from './lectura-de-formularios'
 import type { RedLeida } from './lectura-de-datos-del-estudio'
 
 // Las redes sociales de «Datos del estudio»: una por red (la barra superior dibuja un ícono por

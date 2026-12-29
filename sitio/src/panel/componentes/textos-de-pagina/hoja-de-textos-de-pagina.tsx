@@ -95,7 +95,7 @@ function Google(props: PropsDeCampos & { guardados: TextosDePaginaGuardados }) {
   )
 }
 
-// Panel lateral «Textos de la página» (maqueta aprobada) de /guia o /blog: los campos reales de su
+// Panel lateral «Textos de la página» (maqueta aprobada) de /blog: los campos reales de su
 // global y lo que muestra Google, con su vista previa. Se monta al abrirlo, con lo guardado.
 export function HojaDeTextosDePagina({ guardados, alCerrar }: Props) {
   const { pagina, actualizadoEn } = guardados

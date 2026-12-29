@@ -34,19 +34,18 @@ describe('clasificacionDeLaTarjeta', () => {
 })
 
 describe('accionesDelBlogVacio', () => {
-  it('ofrece escribir por WhatsApp y ver la guía de clientes', () => {
+  it('ofrece escribir por WhatsApp y ya no enlaza la guía de clientes', () => {
     expect(accionesDelBlogVacio('https://wa.me/51951965242?text=Hola')).toEqual([
       {
         clave: 'whatsapp',
         texto: 'Escríbenos por WhatsApp',
         href: 'https://wa.me/51951965242?text=Hola',
       },
-      { clave: 'guia', texto: 'Ver la guía de clientes', href: '/guia' },
     ])
   })
 
-  it('sin número de WhatsApp solo queda la guía', () => {
-    expect(accionesDelBlogVacio(null).map(({ clave }) => clave)).toEqual(['guia'])
+  it('sin número de WhatsApp no hay acciones', () => {
+    expect(accionesDelBlogVacio(null)).toEqual([])
   })
 })
 

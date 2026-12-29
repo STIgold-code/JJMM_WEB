@@ -11,7 +11,7 @@ import {
 import { Campo } from '../comunes/campo'
 import { HojaDeEdicion } from '../comunes/hoja-de-edicion'
 import { useFormularioEnHoja } from '../comunes/use-formulario-en-hoja'
-import { EliminarDeLaGuia } from '../guia/eliminar-de-la-guia'
+import { EliminarDesdeLaHoja } from '../comunes/eliminar-desde-la-hoja'
 
 interface Props {
   // Nulo: «Nueva equivalencia».
@@ -28,7 +28,7 @@ function Eliminar({
   alEliminar: () => void
 }) {
   return (
-    <EliminarDeLaGuia
+    <EliminarDesdeLaHoja
       accion="Eliminar equivalencia"
       titulo={`¿Eliminar la equivalencia de «${equivalencia.palabra}»?`}
       texto={`Quien busque «${equivalencia.palabra}» dejará de ver los resultados de «${equivalencia.termino}». No se puede deshacer.`}

@@ -2,10 +2,10 @@ import { accionesDelBlogVacio } from '@/modulos/blog/dominio/presentacion-del-li
 
 import type { Aviso } from './respuesta-al-mensaje'
 
-// «Textos de la página» de /guia (global `guia-de-clientes`) y /blog (global `pagina-del-blog`):
-// sus títulos e introducción y lo que muestra Google. Se editan en un panel lateral (maqueta
-// aprobada) con solo los campos reales de cada global.
-export const PAGINAS_CON_TEXTOS = ['guia', 'blog'] as const
+// «Textos de la página» de /blog (global `pagina-del-blog`): su título, su introducción y lo que
+// muestra Google. Se editan en un panel lateral (maqueta aprobada) con solo los campos reales de
+// la global.
+export const PAGINAS_CON_TEXTOS = ['blog'] as const
 export type PaginaConTextos = (typeof PAGINAS_CON_TEXTOS)[number]
 
 export const esPaginaConTextos = (valor: unknown): valor is PaginaConTextos =>
@@ -45,19 +45,6 @@ const INTRODUCCION: CampoDeTextos = {
 }
 
 export const PAGINAS: Readonly<Record<PaginaConTextos, DescripcionDePagina>> = {
-  guia: {
-    ruta: '/guia',
-    titulo: 'Textos de la página de la guía',
-    descripcion: 'El encabezado de /guia y el título de cada una de sus tres partes.',
-    campos: [
-      campo('titulo', 'Título de la página'),
-      INTRODUCCION,
-      campo('tituloDeAvisos', 'Título de los avisos'),
-      campo('tituloDeVencimientos', 'Título de los vencimientos'),
-      campo('tituloDelCronograma', 'Título del cronograma de SUNAT'),
-    ],
-    aviso: { titulo: 'Textos guardados', detalle: 'La página /guia ya muestra los textos nuevos.' },
-  },
   blog: {
     ruta: '/blog',
     titulo: 'Textos de la página del blog',
@@ -72,7 +59,7 @@ export const PAGINAS: Readonly<Record<PaginaConTextos, DescripcionDePagina>> = {
       {
         ...campo('textoSinPublicaciones', 'Texto cuando no hay publicaciones'),
         ayuda:
-          'Aparece en /blog mientras no haya publicaciones publicadas, con los botones de WhatsApp y de la guía de clientes.',
+          'Aparece en /blog mientras no haya publicaciones publicadas, con el botón de WhatsApp.',
       },
     ],
     aviso: { titulo: 'Textos guardados', detalle: 'La página /blog ya muestra los textos nuevos.' },
@@ -109,7 +96,7 @@ export function hayCambiosEnLosTextos(original: FormularioDeTextos, actual: Form
   return [...claves].some((c) => (original[c] ?? '').trim() !== (actual[c] ?? '').trim())
 }
 
-// Lo que muestra Google, con las reglas del sitio (`/guia` y `/blog`): el título propio o el de la
+// Lo que muestra Google, con las reglas del sitio (`/blog`): el título propio o el de la
 // página, con « | » y el nombre del sitio (plantilla del layout); la descripción propia, si no la
 // introducción y, si tampoco hay, la del sitio.
 export function vistaDeGoogle(formulario: FormularioDeTextos, guardados: TextosDePaginaGuardados) {

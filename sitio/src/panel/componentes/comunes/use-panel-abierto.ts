@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 
-// Qué panel lateral está abierto en una parte de la guía: uno nuevo, el de un elemento (su id) o
+// Qué panel lateral está abierto en una lista: uno nuevo, el de un elemento (su id) o
 // ninguno. Si el elemento ya no está en la lista (alguien lo borró), el panel no se dibuja.
 type Abierto = 'nuevo' | number | null
 

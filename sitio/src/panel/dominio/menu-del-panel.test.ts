@@ -11,9 +11,15 @@ describe('menuDelPanel', () => {
       'Atención diaria',
       'Lo que ofreces',
       'Sitio web',
-      'Para tus clientes',
       'Administración',
     ])
+  })
+
+  it('no ofrece la guía de clientes: vive en el portal de clientes de SigeMype', () => {
+    const claves = entradas(menuDelPanel('administrador', { mensajesNuevos: 0 })).map(
+      (e) => e.clave,
+    )
+    expect(claves).not.toContain('guia')
   })
 
   it('al editor no le muestra Usuarios, Datos del estudio ni Menú del sitio', () => {
@@ -34,7 +40,6 @@ describe('menuDelPanel', () => {
     expect.objectContaining({ clave: 'clientes', ruta: '/admin/clientes' }),
     expect.objectContaining({ clave: 'publicaciones', ruta: '/admin/publicaciones' }),
     expect.objectContaining({ clave: 'codigo-de-producto', ruta: '/admin/codigo-de-producto' }),
-    expect.objectContaining({ clave: 'guia', ruta: '/admin/guia' }),
     expect.objectContaining({ clave: 'medios', ruta: '/admin/imagenes' }),
   ]
 
@@ -48,6 +53,7 @@ describe('menuDelPanel', () => {
       'Clientes',
       'Blog',
       'Buscador de códigos',
+      'Imágenes',
     ])
   })
 

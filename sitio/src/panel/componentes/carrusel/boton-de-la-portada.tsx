@@ -57,7 +57,7 @@ function CampoSegunTipo({ boton, errores, alCambiar }: Omit<Props, 'numero' | 'a
       etiqueta="A dónde lleva"
       value={boton.destino}
       error={errores?.destino}
-      ayuda="Por ejemplo #planes, /guia o https://sigefact.pse.pe/."
+      ayuda="Por ejemplo #planes, /blog o https://sigefact.pse.pe/."
       onChange={(evento) => alCambiar({ destino: evento.target.value })}
     />
   )

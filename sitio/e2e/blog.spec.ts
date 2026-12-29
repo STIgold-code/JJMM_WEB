@@ -14,7 +14,7 @@ test.describe('Blog', () => {
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   })
 
-  test('sin publicaciones ofrece escribir por WhatsApp y ver la guía de clientes', async ({
+  test('sin publicaciones ofrece escribir por WhatsApp y ya no enlaza la guía de clientes', async ({
     page,
   }) => {
     await page.goto('/blog')
@@ -24,9 +24,7 @@ test.describe('Blog', () => {
     await expect(whatsapp).toBeVisible()
     await expect(whatsapp).toHaveAttribute('href', /^https:\/\/wa\.me\/519\d{8}(\?text=.+)?$/)
 
-    const guia = principal.getByRole('link', { name: 'Ver la guía de clientes' })
-    await expect(guia).toBeVisible()
-    await expect(guia).toHaveAttribute('href', '/guia')
+    await expect(principal.getByRole('link', { name: 'Ver la guía de clientes' })).toHaveCount(0)
   })
 
   test('el listado no tiene infracciones de accesibilidad WCAG 2.1 AA', async ({ page }) => {

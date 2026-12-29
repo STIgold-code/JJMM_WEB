@@ -1,5 +1,5 @@
 import { ERROR_DE_FORMULARIO, esObjeto } from './formularios'
-import { leerTexto } from './guia-de-clientes'
+import { leerTexto } from './lectura-de-formularios'
 import {
   type CampoDeTextos,
   esPaginaConTextos,
@@ -10,7 +10,7 @@ import {
 import { errorObligatorio, errorOpcional } from './validacion-de-textos'
 import { leerVersionDeGlobal } from './version-de-global'
 
-// Validación en el servidor de los textos de /guia o /blog (`unknown`): la página sale de una
+// Validación en el servidor de los textos de /blog (`unknown`): la página sale de una
 // lista cerrada, cada campo con la regla de su global (obligatorio o no) y un tope, y el SEO con
 // el de `campoSeo`. Un campo que no es de esa página no se lee.
 export interface TextosValidados {

@@ -16,10 +16,10 @@ interface Props {
 }
 
 // Páginas que existen en el sitio, como sugerencia al escribir una ruta.
-const PAGINAS_DEL_SITIO = ['/', '/blog', '/guia'] as const
+const PAGINAS_DEL_SITIO = ['/', '/blog', '/blog/herramientas/codigo-de-producto-sunat'] as const
 
 const AYUDAS = {
-  interna: 'Una página de este sitio, empezando con /. Por ejemplo /blog o /guia.',
+  interna: 'Una página de este sitio, empezando con /. Por ejemplo / o /blog.',
   externa: 'La dirección completa del otro sitio, empezando con https://',
 } as const
 
@@ -63,7 +63,7 @@ export function DestinoDelItem(props: Props) {
         maxLength={500}
         inputMode="url"
         list={tipo === 'interna' ? 'item-paginas-del-sitio' : undefined}
-        placeholder={tipo === 'externa' ? 'https://sigefact.pse.pe/' : '/guia'}
+        placeholder={tipo === 'externa' ? 'https://sigefact.pse.pe/' : '/blog'}
         ayuda={AYUDAS[tipo]}
         value={destino}
         error={error}

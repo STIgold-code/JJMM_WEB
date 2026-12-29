@@ -1,13 +1,18 @@
 import type { NextConfig } from 'next'
 
+import { URL_DEL_PORTAL_DE_CLIENTES } from '../compartido/dominio/portal-de-clientes'
+
 // Redirecciones 301 de las URL del sitio Laravel anterior (S1). Las importa `next.config.ts`,
-// así que este archivo no usa alias (`@/`) ni importa código: solo datos.
+// así que este archivo no usa alias (`@/`) y solo importa datos con rutas relativas.
 //
 // Verificadas contra producción (sigemype.com, 27/11/2026):
 // - /blog/posts/<slug>, /blog/category/<slug> y /blog/tag/<slug> responden 200 y las enlaza /blog;
 // - los listados paginan con ?page=N (enlaces de Laravel en /blog?page=2);
 // - /login responde 200 y lo enlaza el inicio;
-// - /guia enlaza guia_clientes.html, que da 404 pero puede estar indexado o guardado.
+// - la guía del sitio anterior enlazaba guia_clientes.html, que da 404 pero puede estar indexado o guardado.
+//
+// La guía de clientes es información interna y se mudó al portal de clientes de SigeMype: /guia
+// (la del sitio nuevo) y /guia_clientes.html llevan al ingreso del portal.
 
 type Redireccion = Awaited<ReturnType<NonNullable<NextConfig['redirects']>>>[number]
 
@@ -40,7 +45,8 @@ export const REDIRECCIONES_HEREDADAS: readonly Redireccion[] = [
   simple('/blog/posts/:slug', '/blog/:slug'),
   simple('/blog/category/:slug', '/blog/categoria/:slug'),
   simple('/blog/tag/:slug', '/blog/etiqueta/:slug'),
-  simple('/guia_clientes.html', '/guia'),
+  simple('/guia', URL_DEL_PORTAL_DE_CLIENTES),
+  simple('/guia_clientes.html', URL_DEL_PORTAL_DE_CLIENTES),
   // El acceso del equipo es el ingreso del panel propio (/admin). Quien guardó una de las
   // redirecciones 301 anteriores de /login (a /admin o a /panel/ingreso) también llega ahí.
   simple('/login', '/admin/ingreso'),

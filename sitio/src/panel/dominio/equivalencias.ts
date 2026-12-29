@@ -8,7 +8,7 @@ import {
 
 import { normalizarParaBuscar } from './busqueda'
 import { ERROR_DE_FORMULARIO, esObjeto } from './formularios'
-import { soloConError } from './guia-de-clientes'
+import { soloConError } from './lectura-de-formularios'
 import type { Aviso } from './respuesta-al-mensaje'
 import { RUTA_DEL_INICIO } from './rutas-del-panel'
 

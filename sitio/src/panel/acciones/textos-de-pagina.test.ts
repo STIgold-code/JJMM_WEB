@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { ERROR_SIN_PERMISO } from '../aplicacion/gestionar-mensajes'
+import { ERROR_DE_FORMULARIO } from '../dominio/formularios'
 import { ERROR_TEXTOS_CAMBIADOS } from '../dominio/textos-de-pagina'
 import {
   ADMINISTRADOR,
@@ -11,8 +12,8 @@ import {
   reiniciarDobles,
 } from './prueba/dobles-de-payload'
 
-// Textos de /guia y /blog con la guardia y el adaptador reales (solo Next y la Local API son
-// dobles). Se escriben solo los campos del formulario; el grupo `seo` conserva lo que tenía.
+// Textos de /blog con la guardia y el adaptador reales (solo Next y la Local API son dobles). Se
+// escriben solo los campos del formulario; el grupo `seo` conserva lo que tenía.
 vi.mock('next/headers', () => ({ headers: async () => new Headers() }))
 vi.mock('next/navigation', async () => ({
   redirect: (await import('./prueba/dobles-de-payload')).redireccionDePrueba,
@@ -29,33 +30,29 @@ const { guardarLosTextosDePagina } = await import('./textos-de-pagina')
 
 const VERSION = '2026-11-27T10:00:00.000Z'
 const NUEVA = '2026-11-27T10:05:00.000Z'
-const GUIA = {
+const BLOG = {
   id: 1,
-  titulo: 'Guía de clientes',
+  titulo: 'Blog',
   introduccion: null,
-  tituloDeAvisos: 'Avisos',
-  tituloDeVencimientos: 'Vencimientos',
-  tituloDelCronograma: 'Cronograma',
+  textoSinPublicaciones: 'Pronto.',
   seo: { titulo: null, descripcion: null, extraDelSeo: 'conservar' },
   updatedAt: VERSION,
 }
 const FORMULARIO = {
-  pagina: 'guia',
+  pagina: 'blog',
   actualizadoEn: VERSION,
-  titulo: 'Guía para clientes',
-  introduccion: 'Todo lo que debes enviar.',
-  tituloDeAvisos: 'Avisos',
-  tituloDeVencimientos: 'Vencimientos',
-  tituloDelCronograma: 'Cronograma de SUNAT',
+  titulo: 'Novedades',
+  introduccion: 'Lo último en tributación.',
+  textoSinPublicaciones: 'Todavía no hay publicaciones.',
   seoTitulo: '',
-  seoDescripcion: 'Fechas y documentos.',
+  seoDescripcion: 'Novedades tributarias.',
 }
 
 const escrito = () => dobles.updateGlobal.mock.calls[0]?.[0]
 
 beforeEach(() => {
-  reiniciarDobles({}, { 'guia-de-clientes': GUIA, 'pagina-del-blog': { updatedAt: VERSION } })
-  dobles.updateGlobal.mockResolvedValue({ ...GUIA, updatedAt: NUEVA })
+  reiniciarDobles({}, { 'pagina-del-blog': BLOG })
+  dobles.updateGlobal.mockResolvedValue({ ...BLOG, updatedAt: NUEVA })
   conSesion(EDITOR)
 })
 
@@ -74,48 +71,46 @@ describe('guardarLosTextosDePagina sin sesión (S4.3)', () => {
 })
 
 describe('guardarLosTextosDePagina', () => {
-  it('escribe solo los campos de la guía y conserva lo que el grupo `seo` ya tenía', async () => {
+  it('escribe solo los campos del blog y conserva lo que el grupo `seo` ya tenía', async () => {
     const estado = await guardarLosTextosDePagina({ ...FORMULARIO, id: 99, slug: 'navegacion' })
     expect(estado).toMatchObject({ estado: 'guardado', actualizadoEn: NUEVA })
     expect(escrito()).toEqual({
-      slug: 'guia-de-clientes',
+      slug: 'pagina-del-blog',
       overrideAccess: false,
       user: EDITOR,
       depth: 0,
       data: {
-        titulo: 'Guía para clientes',
-        introduccion: 'Todo lo que debes enviar.',
-        tituloDeAvisos: 'Avisos',
-        tituloDeVencimientos: 'Vencimientos',
-        tituloDelCronograma: 'Cronograma de SUNAT',
-        seo: { titulo: null, descripcion: 'Fechas y documentos.', extraDelSeo: 'conservar' },
+        titulo: 'Novedades',
+        introduccion: 'Lo último en tributación.',
+        textoSinPublicaciones: 'Todavía no hay publicaciones.',
+        seo: { titulo: null, descripcion: 'Novedades tributarias.', extraDelSeo: 'conservar' },
       },
     })
     expect(dobles.revalidatePath).toHaveBeenCalledWith('/admin', 'layout')
   })
 
-  it('el blog escribe en su global y el administrador guarda igual que el editor', async () => {
+  it('el administrador guarda igual que el editor', async () => {
     conSesion(ADMINISTRADOR)
-    const blog = {
-      pagina: 'blog',
-      actualizadoEn: VERSION,
-      titulo: 'Blog',
-      introduccion: '',
-      textoSinPublicaciones: 'Pronto.',
-      seoTitulo: 'Noticias',
-      seoDescripcion: '',
-    }
-    expect((await guardarLosTextosDePagina(blog)).estado).toBe('guardado')
+    expect((await guardarLosTextosDePagina({ ...FORMULARIO, introduccion: '' })).estado).toBe(
+      'guardado',
+    )
     expect(escrito()).toMatchObject({
       slug: 'pagina-del-blog',
       user: ADMINISTRADOR,
-      data: { titulo: 'Blog', introduccion: null, textoSinPublicaciones: 'Pronto.' },
+      data: { titulo: 'Novedades', introduccion: null },
     })
-    expect(Object.keys(escrito().data)).not.toContain('tituloDeAvisos')
+  })
+
+  it('los textos de la guía de clientes ya no se guardan: la página no es parte del sitio', async () => {
+    expect(await guardarLosTextosDePagina({ ...FORMULARIO, pagina: 'guia' })).toEqual({
+      estado: 'invalido',
+      errores: { general: ERROR_DE_FORMULARIO },
+    })
+    nadaSeEscribio()
   })
 
   it('un formulario desactualizado no se guarda y pide recargar', async () => {
-    reiniciarDobles({}, { 'guia-de-clientes': { ...GUIA, updatedAt: NUEVA } })
+    reiniciarDobles({}, { 'pagina-del-blog': { ...BLOG, updatedAt: NUEVA } })
     conSesion(EDITOR)
     expect(await guardarLosTextosDePagina(FORMULARIO)).toEqual({
       estado: 'invalido',
@@ -125,9 +120,9 @@ describe('guardarLosTextosDePagina', () => {
   })
 
   it('un texto obligatorio vacío no llega a Payload', async () => {
-    expect(await guardarLosTextosDePagina({ ...FORMULARIO, tituloDeAvisos: ' ' })).toEqual({
+    expect(await guardarLosTextosDePagina({ ...FORMULARIO, titulo: ' ' })).toEqual({
       estado: 'invalido',
-      errores: { tituloDeAvisos: 'Escribe el título de los avisos.' },
+      errores: { titulo: 'Escribe el título.' },
     })
     nadaSeEscribio()
   })

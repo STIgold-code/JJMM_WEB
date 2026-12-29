@@ -1,11 +1,5 @@
 import { cargarAdministrador, type CredencialesDeAdministrador } from './carga/cargar-administrador'
-import {
-  cargarAreas,
-  cargarAvisos,
-  cargarClientes,
-  cargarValores,
-  cargarVencimientos,
-} from './carga/cargar-colecciones'
+import { cargarAreas, cargarClientes, cargarValores } from './carga/cargar-colecciones'
 import { cargarMedios } from './carga/cargar-medios'
 import { cargarPaginaDeInicio } from './carga/cargar-pagina-de-inicio'
 import { cargarPlanes } from './carga/cargar-planes'
@@ -37,13 +31,10 @@ export async function cargarSemilla(
   await cargarPlanes(puerto, datos.planes, datos.caracteristicas)
   await cargarValores(puerto, datos.valores)
   await cargarClientes(puerto, datos.clientes, medios)
-  await cargarAvisos(puerto, datos.avisos)
-  await cargarVencimientos(puerto, datos.vencimientos)
 
   await cargarConfiguracion(puerto, datos.configuracion, medios)
   await cargarNavegacion(puerto, datos.navegacion, medios)
   await cargarPaginaDeInicio(puerto, datos.paginaDeInicio, medios)
-  await puerto.actualizarGlobal('guia-de-clientes', datos.guia)
   await puerto.actualizarGlobal('pagina-del-blog', datos.blog)
 
   return { administradorCreado: await cargarAdministrador(puerto, opciones.administrador) }

@@ -50,26 +50,16 @@ describe('validarTextosDePagina', () => {
     )
   })
 
-  it('la guía exige sus tres títulos y acepta una global que nunca se guardó', () => {
-    const guia = {
-      pagina: 'guia',
-      actualizadoEn: null,
-      titulo: 'Guía de clientes',
-      introduccion: '',
-      tituloDeAvisos: 'Avisos',
-      tituloDeVencimientos: '',
-      tituloDelCronograma: 'Cronograma',
-      seoTitulo: '',
-      seoDescripcion: '',
-    }
-    expect(validarTextosDePagina(guia)).toEqual({
-      valido: false,
-      errores: { tituloDeVencimientos: 'Escribe el título de los vencimientos.' },
+  it('acepta una global que nunca se guardó', () => {
+    expect(validarTextosDePagina({ ...BLOG, actualizadoEn: null })).toMatchObject({
+      valido: true,
+      datos: { actualizadoEn: null },
     })
   })
 
   it.each([
     ['una página que no tiene textos', { ...BLOG, pagina: 'configuracion-del-sitio' }],
+    ['la guía de clientes, que ya no es parte del sitio', { ...BLOG, pagina: 'guia' }],
     ['una versión que no es una fecha', { ...BLOG, actualizadoEn: 'ayer' }],
     ['un campo que no es texto', { ...BLOG, titulo: 3 }],
     ['sin el SEO', { ...BLOG, seoTitulo: undefined }],
@@ -90,7 +80,7 @@ const GUARDADOS: TextosDePaginaGuardados = {
 }
 
 describe('vistaDelBlog (reglas del sitio)', () => {
-  it('la introducción va sobre la lista; el estado vacío lleva el texto, WhatsApp y la guía', () => {
+  it('la introducción va sobre la lista; el estado vacío lleva el texto y WhatsApp', () => {
     const vista = vistaDelBlog(
       { introduccion: ' Novedades \n', textoSinPublicaciones: ' Pronto. ' },
       GUARDADOS,
@@ -104,15 +94,14 @@ describe('vistaDelBlog (reglas del sitio)', () => {
           texto: 'Escríbenos por WhatsApp',
           href: 'https://wa.me/51951965242?text=Hola',
         },
-        { clave: 'guia', texto: 'Ver la guía de clientes', href: '/guia' },
       ],
     })
   })
 
-  it('sin introducción no hay nada sobre la lista y sin WhatsApp solo queda la guía', () => {
+  it('sin introducción no hay nada sobre la lista y sin WhatsApp no hay botones', () => {
     const vista = vistaDelBlog({ introduccion: ' ' }, { ...GUARDADOS, whatsapp: null })
     expect(vista.introduccion).toBeNull()
-    expect(vista.acciones.map(({ clave }) => clave)).toEqual(['guia'])
+    expect(vista.acciones).toEqual([])
   })
 
   it('el estado vacío y la introducción del blog explican dónde aparecen', () => {
@@ -121,7 +110,7 @@ describe('vistaDelBlog (reglas del sitio)', () => {
       'Opcional. Aparece en /blog debajo del título, arriba de la lista de publicaciones.',
     )
     expect(ayudas.textoSinPublicaciones).toBe(
-      'Aparece en /blog mientras no haya publicaciones publicadas, con los botones de WhatsApp y de la guía de clientes.',
+      'Aparece en /blog mientras no haya publicaciones publicadas, con el botón de WhatsApp.',
     )
   })
 })

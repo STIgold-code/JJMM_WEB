@@ -41,7 +41,7 @@ function Formulario({ actual, alAceptar, alQuitar, alCerrar }: Props & { actual:
         value={url}
         onChange={(evento) => setUrl(evento.target.value)}
         placeholder="https://www.sunat.gob.pe/"
-        ayuda="Una página de otro sitio (https://…), una de este sitio (/guia), un correo (mailto:…) o un celular (tel:…). Las de otros sitios se abren en otra pestaña."
+        ayuda="Una página de otro sitio (https://…), una de este sitio (/blog), un correo (mailto:…) o un celular (tel:…). Las de otros sitios se abren en otra pestaña."
         error={error ?? undefined}
         inputMode="url"
       />

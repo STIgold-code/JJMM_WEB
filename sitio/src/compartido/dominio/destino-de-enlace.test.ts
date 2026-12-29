@@ -8,7 +8,7 @@ describe('validarDestino', () => {
     expect(validarDestino('seccion', '#quienes-somos')).toBeNull()
   })
 
-  it.each(['planes', '#', '#Planes', '#con espacio', '/guia'])(
+  it.each(['planes', '#', '#Planes', '#con espacio', '/blog'])(
     'rechaza «%s» como sección',
     (destino) => {
       expect(validarDestino('seccion', destino)).toMatch(/#planes/)
@@ -16,27 +16,27 @@ describe('validarDestino', () => {
   )
 
   it('acepta una ruta interna del sitio', () => {
-    expect(validarDestino('interna', '/guia')).toBeNull()
+    expect(validarDestino('interna', '/blog')).toBeNull()
     expect(validarDestino('interna', '/blog/categoria/tributacion')).toBeNull()
     expect(validarDestino('interna', '/')).toBeNull()
   })
 
   it.each([
-    'guia',
+    'blog',
     '//otro-sitio.com',
     '/\\otro-sitio.com',
-    '/guia\\..\\otro',
+    '/blog\\..\\otro',
     'https://sigefact.pse.pe/',
     '/con espacio',
   ])('rechaza «%s» como ruta interna', (destino) => {
-    expect(validarDestino('interna', destino)).toMatch(/\/guia/)
+    expect(validarDestino('interna', destino)).toMatch(/\/blog/)
   })
 
   it('acepta un enlace externo https', () => {
     expect(validarDestino('externa', 'https://sigefact.pse.pe/')).toBeNull()
   })
 
-  it.each(['http://sigefact.pse.pe/', 'sigefact.pse.pe', 'javascript:alert(1)', '/guia'])(
+  it.each(['http://sigefact.pse.pe/', 'sigefact.pse.pe', 'javascript:alert(1)', '/blog'])(
     'rechaza «%s» como enlace externo',
     (destino) => {
       expect(validarDestino('externa', destino)).toMatch(/https:\/\//)

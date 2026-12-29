@@ -73,9 +73,6 @@ export interface Config {
     'inclusiones-de-plan': InclusionesDePlan;
     valores: Valore;
     clientes: Cliente;
-    'avisos-para-clientes': AvisosParaCliente;
-    vencimientos: Vencimiento;
-    'cronogramas-sunat': CronogramasSunat;
     publicaciones: Publicacione;
     categorias: Categoria;
     etiquetas: Etiqueta;
@@ -97,9 +94,6 @@ export interface Config {
     'inclusiones-de-plan': InclusionesDePlanSelect<false> | InclusionesDePlanSelect<true>;
     valores: ValoresSelect<false> | ValoresSelect<true>;
     clientes: ClientesSelect<false> | ClientesSelect<true>;
-    'avisos-para-clientes': AvisosParaClientesSelect<false> | AvisosParaClientesSelect<true>;
-    vencimientos: VencimientosSelect<false> | VencimientosSelect<true>;
-    'cronogramas-sunat': CronogramasSunatSelect<false> | CronogramasSunatSelect<true>;
     publicaciones: PublicacionesSelect<false> | PublicacionesSelect<true>;
     categorias: CategoriasSelect<false> | CategoriasSelect<true>;
     etiquetas: EtiquetasSelect<false> | EtiquetasSelect<true>;
@@ -119,14 +113,12 @@ export interface Config {
   fallbackLocale: null;
   globals: {
     'pagina-de-inicio': PaginaDeInicio;
-    'guia-de-clientes': GuiaDeCliente;
     'pagina-del-blog': PaginaDelBlog;
     navegacion: Navegacion;
     'configuracion-del-sitio': ConfiguracionDelSitio;
   };
   globalsSelect: {
     'pagina-de-inicio': PaginaDeInicioSelect<false> | PaginaDeInicioSelect<true>;
-    'guia-de-clientes': GuiaDeClientesSelect<false> | GuiaDeClientesSelect<true>;
     'pagina-del-blog': PaginaDelBlogSelect<false> | PaginaDelBlogSelect<true>;
     navegacion: NavegacionSelect<false> | NavegacionSelect<true>;
     'configuracion-del-sitio': ConfiguracionDelSitioSelect<false> | ConfiguracionDelSitioSelect<true>;
@@ -331,90 +323,6 @@ export interface Medio {
   focalY?: number | null;
 }
 /**
- * Avisos de la página Guía de clientes (/guia), como el cierre tributario o de planilla: qué documentos enviar y hasta cuándo. Desmarca «Visible» para ocultar uno sin borrarlo.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "avisos-para-clientes".
- */
-export interface AvisosParaCliente {
-  id: number;
-  titulo: string;
-  /**
-   * Por ejemplo «Hasta el 5 de cada mes».
-   */
-  cuandoAplica: string;
-  documentos?:
-    | {
-        texto: string;
-        id?: string | null;
-      }[]
-    | null;
-  /**
-   * Opcional. Correo al que el cliente envía los documentos.
-   */
-  correoDeContacto?: string | null;
-  /**
-   * Posición en el sitio: el número más bajo aparece primero. Si dos tienen el mismo número, el orden entre ellos puede variar.
-   */
-  orden: number;
-  /**
-   * Si lo desmarcas, deja de mostrarse en el sitio, pero no se borra: puedes volver a marcarlo cuando quieras.
-   */
-  activo?: boolean | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * Obligaciones mensuales y anuales de la Guía de clientes (/guia), con cuándo vence cada una, explicado en palabras. Las fechas exactas van en «Cronogramas de SUNAT».
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "vencimientos".
- */
-export interface Vencimiento {
-  id: number;
-  obligacion: string;
-  periodicidad: 'mensual' | 'anual';
-  /**
-   * Por ejemplo «Según el último dígito del RUC».
-   */
-  cuandoVence: string;
-  nota?: string | null;
-  /**
-   * Posición en el sitio: el número más bajo aparece primero. Si dos tienen el mismo número, el orden entre ellos puede variar.
-   */
-  orden: number;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * Cronograma oficial de vencimientos de SUNAT que muestra la Guía de clientes (/guia): uno por periodo, con la fecha de cada último dígito del RUC. Cópialo tal como lo publica SUNAT.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "cronogramas-sunat".
- */
-export interface CronogramasSunat {
-  id: number;
-  anio: number;
-  /**
-   * Mes que se declara, de 1 (enero) a 12 (diciembre).
-   */
-  mes: number;
-  /**
-   * Se calcula: Enero 2026, por ejemplo.
-   */
-  periodo?: string | null;
-  fechasPorDigito?:
-    | {
-        digito: number;
-        fecha: string;
-        id?: string | null;
-      }[]
-    | null;
-  fechaBuenosContribuyentes?: string | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
  * Artículos del blog (/blog). «Guardar borrador» guarda tu trabajo sin mostrarlo al público; solo se ve en el sitio cuando pulsas «Publicar cambios». Para retirar uno ya publicado, usa «Despublicar».
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -600,7 +508,7 @@ export interface Usuario {
   id: number;
   nombre?: string | null;
   /**
-   * Administrador: todo el panel, incluidas las cuentas, el menú principal y la configuración del sitio. Editor: textos, imágenes, planes, avisos, blog, sedes y mensajes; no puede crear cuentas, borrar mensajes ni cambiar su propio rol.
+   * Administrador: todo el panel, incluidas las cuentas, el menú principal y la configuración del sitio. Editor: textos, imágenes, planes, blog, sedes y mensajes; no puede crear cuentas, borrar mensajes ni cambiar su propio rol.
    */
   rol: 'administrador' | 'editor';
   updatedAt: string;
@@ -670,18 +578,6 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'clientes';
         value: number | Cliente;
-      } | null)
-    | ({
-        relationTo: 'avisos-para-clientes';
-        value: number | AvisosParaCliente;
-      } | null)
-    | ({
-        relationTo: 'vencimientos';
-        value: number | Vencimiento;
-      } | null)
-    | ({
-        relationTo: 'cronogramas-sunat';
-        value: number | CronogramasSunat;
       } | null)
     | ({
         relationTo: 'publicaciones';
@@ -835,57 +731,6 @@ export interface ClientesSelect<T extends boolean = true> {
   enlace?: T;
   orden?: T;
   activo?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "avisos-para-clientes_select".
- */
-export interface AvisosParaClientesSelect<T extends boolean = true> {
-  titulo?: T;
-  cuandoAplica?: T;
-  documentos?:
-    | T
-    | {
-        texto?: T;
-        id?: T;
-      };
-  correoDeContacto?: T;
-  orden?: T;
-  activo?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "vencimientos_select".
- */
-export interface VencimientosSelect<T extends boolean = true> {
-  obligacion?: T;
-  periodicidad?: T;
-  cuandoVence?: T;
-  nota?: T;
-  orden?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "cronogramas-sunat_select".
- */
-export interface CronogramasSunatSelect<T extends boolean = true> {
-  anio?: T;
-  mes?: T;
-  periodo?: T;
-  fechasPorDigito?:
-    | T
-    | {
-        digito?: T;
-        fecha?: T;
-        id?: T;
-      };
-  fechaBuenosContribuyentes?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1143,7 +988,7 @@ export interface BloqueCarruselDePortadas {
                */
               mensaje?: string | null;
               /**
-               * Por ejemplo #planes, /guia o https://sigefact.pse.pe/.
+               * Por ejemplo #planes, /blog o https://sigefact.pse.pe/.
                */
               destino?: string | null;
               estilo: 'principal' | 'secundario';
@@ -1341,29 +1186,6 @@ export interface BloqueContacto {
   blockType: 'contacto';
 }
 /**
- * Títulos e introducción de la página Guía de clientes (/guia). Los avisos, vencimientos y cronogramas se editan en sus propias listas de este grupo.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "guia-de-clientes".
- */
-export interface GuiaDeCliente {
-  id: number;
-  titulo: string;
-  introduccion?: string | null;
-  tituloDeAvisos: string;
-  tituloDeVencimientos: string;
-  tituloDelCronograma: string;
-  /**
-   * Opcional. Es el título y el resumen que muestran Google y las redes sociales. Si lo dejas vacío, se usan los de «Configuración del sitio».
-   */
-  seo?: {
-    titulo?: string | null;
-    descripcion?: string | null;
-  };
-  updatedAt?: string | null;
-  createdAt?: string | null;
-}
-/**
  * Título, introducción y SEO del listado del blog (/blog). Los artículos se escriben en «Publicaciones».
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1397,7 +1219,7 @@ export interface Navegacion {
         etiqueta: string;
         tipo: 'seccion' | 'interna' | 'externa';
         /**
-         * Por ejemplo #planes, /guia o https://sigefact.pse.pe/.
+         * Por ejemplo #planes, /blog o https://sigefact.pse.pe/.
          */
         destino?: string | null;
         abrirEnNuevaPestana?: boolean | null;
@@ -1626,26 +1448,6 @@ export interface BloqueContactoSelect<T extends boolean = true> {
       };
   id?: T;
   blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "guia-de-clientes_select".
- */
-export interface GuiaDeClientesSelect<T extends boolean = true> {
-  titulo?: T;
-  introduccion?: T;
-  tituloDeAvisos?: T;
-  tituloDeVencimientos?: T;
-  tituloDelCronograma?: T;
-  seo?:
-    | T
-    | {
-        titulo?: T;
-        descripcion?: T;
-      };
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

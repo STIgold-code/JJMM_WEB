@@ -2,7 +2,7 @@ import { contieneMonto, MENSAJE_SIN_MONTOS } from '@/modulos/planes/dominio/incl
 
 import type { ErroresDeSeccion } from './errores-de-seccion'
 import { ERROR_DE_FORMULARIO } from './formularios'
-import { leerTexto, soloConError } from './guia-de-clientes'
+import { leerTexto, soloConError } from './lectura-de-formularios'
 import { leerId } from './identificadores'
 import type { TipoDeSeccionEditable } from './seccion-del-inicio'
 import type { Parrafo } from './texto-enriquecido'

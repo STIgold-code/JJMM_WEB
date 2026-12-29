@@ -1,6 +1,5 @@
 import type {
   AreasDeServicio,
-  AvisosParaCliente,
   BloqueCarruselDePortadas,
   BloqueClientes,
   BloqueContacto,
@@ -9,13 +8,11 @@ import type {
   BloqueQuienesSomos,
   BloqueServicios,
   ConfiguracionDelSitio,
-  GuiaDeCliente,
   Navegacion,
   PaginaDelBlog,
   Plane,
   Sede,
   Valore,
-  Vencimiento,
 } from '@/payload-types'
 
 // Tipos de los datos de la carga inicial. Se derivan de `payload-types.ts`, así que un cambio
@@ -77,9 +74,6 @@ export type SedeSemilla = SinSistema<Sede>
 export type AreaSemilla = SinSistema<AreasDeServicio>
 export type PlanSemilla = SinSistema<Plane>
 export type ValorSemilla = SinSistema<Valore>
-export type AvisoSemilla = SinSistema<AvisosParaCliente>
-export type VencimientoSemilla = SinSistema<Vencimiento>
-export type GuiaSemilla = SinSistema<GuiaDeCliente>
 export type BlogSemilla = SinSistema<PaginaDelBlog>
 
 export interface ClienteSemilla {
@@ -107,8 +101,5 @@ export interface DatosDeSemilla {
   caracteristicas: readonly CaracteristicaSemilla[]
   valores: readonly ValorSemilla[]
   clientes: readonly ClienteSemilla[]
-  avisos: readonly AvisoSemilla[]
-  vencimientos: readonly VencimientoSemilla[]
-  guia: GuiaSemilla
   blog: BlogSemilla
 }

@@ -72,7 +72,12 @@ describe('cabecerasDeIndexacion', () => {
     const comparadores = cabecerasDeIndexacion(PROVISIONAL).map((regla) =>
       getPathMatch(regla.source, { strict: true, removeUnnamedParams: true }),
     )
-    for (const ruta of ['/', '/blog', '/blog/codigo-de-producto-sunat', '/guia'])
+    for (const ruta of [
+      '/',
+      '/blog',
+      '/blog/codigo-de-producto-sunat',
+      '/blog/categoria/tributacion',
+    ])
       expect(
         comparadores.some((coincide) => coincide(ruta)),
         ruta,

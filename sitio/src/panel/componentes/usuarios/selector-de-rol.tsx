@@ -52,8 +52,8 @@ export function SelectorDeRol({ valor, error, alCambiar }: Props) {
         />
       </div>
       <p id={`${ID}-ayuda`} className={CLASE_DE_AYUDA}>
-        Editor: textos, imágenes, planes, avisos, blog, sedes y mensajes. Administrador: además,
-        cuentas, menú y datos del estudio.
+        Editor: textos, imágenes, planes, blog, sedes y mensajes. Administrador: además, cuentas,
+        menú y datos del estudio.
       </p>
       {error && <MensajeDeError id={`${ID}-error`} texto={error} />}
     </div>

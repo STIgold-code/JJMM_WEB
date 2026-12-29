@@ -4,7 +4,7 @@ import { formatearCelular } from '@/compartido/dominio/enlaces-de-contacto'
 import { LARGOS_DEL_ESTUDIO } from './datos-del-estudio'
 import { ERROR_IMAGEN_INEXISTENTE } from './errores-del-carrusel'
 import { ERROR_DE_FORMULARIO } from './formularios'
-import { textoDemasiadoLargo } from './guia-de-clientes'
+import { textoDemasiadoLargo } from './lectura-de-formularios'
 import {
   CAMPOS_DE_IMAGEN_DEL_ESTUDIO,
   CAMPOS_DE_TEXTO_DEL_ESTUDIO,

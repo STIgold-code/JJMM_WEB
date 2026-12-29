@@ -28,8 +28,8 @@ export function PanelDeAcceso() {
         </p>
       </div>
       <p className={estilos.lema}>
-        Desde aquí el equipo del estudio actualiza el sitio web: la página de inicio, la guía de
-        clientes, el blog, las sedes y los mensajes que llegan por «Contáctanos».
+        Desde aquí el equipo del estudio actualiza el sitio web: la página de inicio, el blog, las
+        sedes y los mensajes que llegan por «Contáctanos».
       </p>
       <p className={estilos.pie}>¿No puedes ingresar? Pide ayuda a quien administra el panel.</p>
     </aside>

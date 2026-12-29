@@ -14,7 +14,7 @@ import {
   type ResultadoDeGlobal,
 } from './escritura-de-globales'
 
-// Guardar los textos de /guia o /blog (globales `guia-de-clientes` y `pagina-del-blog`). Todo
+// Guardar los textos de /blog (global `pagina-del-blog`). Todo
 // llega del navegador como `unknown` y se valida aquí. El repositorio parte de lo guardado,
 // rechaza un formulario viejo, escribe solo los campos del formulario (más lo que el grupo `seo`
 // ya tenía) y nunca toca lo demás de la global.

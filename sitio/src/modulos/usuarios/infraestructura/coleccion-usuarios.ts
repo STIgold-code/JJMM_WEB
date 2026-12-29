@@ -80,7 +80,7 @@ export const coleccionUsuarios: CollectionConfig = {
       admin: {
         position: 'sidebar',
         description:
-          'Administrador: todo el panel, incluidas las cuentas, el menú principal y la configuración del sitio. Editor: textos, imágenes, planes, avisos, blog, sedes y mensajes; no puede crear cuentas, borrar mensajes ni cambiar su propio rol.',
+          'Administrador: todo el panel, incluidas las cuentas, el menú principal y la configuración del sitio. Editor: textos, imágenes, planes, blog, sedes y mensajes; no puede crear cuentas, borrar mensajes ni cambiar su propio rol.',
       },
     },
   ],

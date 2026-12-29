@@ -13,10 +13,6 @@ describe('migasDeRuta', () => {
       { texto: 'Inicio', ruta: RUTA_DEL_INICIO },
       { texto: 'Mensajes de contacto', ruta: null },
     ])
-    expect(migasDeRuta('/admin/guia')).toEqual([
-      { texto: 'Inicio', ruta: RUTA_DEL_INICIO },
-      { texto: 'Guía de clientes', ruta: null },
-    ])
     expect(migasDeRuta('/admin/imagenes')).toEqual([
       { texto: 'Inicio', ruta: RUTA_DEL_INICIO },
       { texto: 'Imágenes', ruta: null },
@@ -124,5 +120,9 @@ describe('migasDeRuta', () => {
 
   it('una ruta que no es del menú se queda en «Inicio»', () => {
     expect(migasDeRuta('/admin/planesx')).toEqual([{ texto: 'Inicio', ruta: null }])
+  })
+
+  it('la guía de clientes ya no es una sección del panel: vive en el portal de clientes', () => {
+    expect(migasDeRuta('/admin/guia')).toEqual([{ texto: 'Inicio', ruta: null }])
   })
 })

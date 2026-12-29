@@ -1,4 +1,4 @@
-import { textoDemasiadoLargo } from './guia-de-clientes'
+import { textoDemasiadoLargo } from './lectura-de-formularios'
 
 // Reglas de los textos de los formularios del panel que llegan ya recortados (`leerTexto`): un
 // obligatorio no puede quedar vacío y ninguno pasa de su tope.

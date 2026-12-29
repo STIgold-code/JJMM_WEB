@@ -10,7 +10,7 @@ import { RUTA_DE_MENSAJES } from './mensajes'
 import { RUTA_DEL_MENU_DEL_SITIO } from './menu-del-sitio'
 import { RUTA_DE_PLANES } from './planes'
 import { RUTA_DE_PUBLICACIONES } from './publicaciones'
-import { RUTA_DE_LA_GUIA, RUTA_DE_LA_PAGINA_DE_INICIO, RUTA_DEL_INICIO } from './rutas-del-panel'
+import { RUTA_DE_LA_PAGINA_DE_INICIO, RUTA_DEL_INICIO } from './rutas-del-panel'
 import { RUTA_DE_SEDES } from './sedes'
 import { RUTA_DE_USUARIOS } from './usuarios'
 
@@ -97,13 +97,6 @@ const MENU: readonly DefinicionDeGrupo[] = [
         'codigo-de-barras',
         RUTA_DE_EQUIVALENCIAS,
       ),
-    ],
-  },
-  {
-    titulo: 'Para tus clientes',
-    soloAdministrador: false,
-    entradas: [
-      entrada('guia', 'Guía de clientes', 'libro', RUTA_DE_LA_GUIA),
       entrada('medios', 'Imágenes', 'imagen', RUTA_DE_IMAGENES),
     ],
   },

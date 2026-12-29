@@ -9,7 +9,7 @@ import {
   leerTexto,
   soloConError,
   textoDemasiadoLargo,
-} from './guia-de-clientes'
+} from './lectura-de-formularios'
 
 // Categorías y etiquetas del blog. Cada una tiene su página pública (/blog/categoria/… y
 // /blog/etiqueta/…); las redirecciones 301 solo cubren las direcciones del sitio anterior, así que

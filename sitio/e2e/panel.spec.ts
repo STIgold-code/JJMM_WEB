@@ -131,12 +131,6 @@ test.describe('Panel propio: sin sesión', () => {
     }
   })
 
-  test('/admin/guia sin sesión lleva al ingreso', async ({ page }) => {
-    await page.goto('/admin/guia')
-    await expect(page).toHaveURL(RUTA_DE_INGRESO)
-    await expect(page.getByRole('heading', { level: 1, name: 'Ingresa al panel' })).toBeVisible()
-  })
-
   test('/admin/pagina-de-inicio y su carrusel sin sesión llevan al ingreso', async ({ page }) => {
     for (const ruta of ['/admin/pagina-de-inicio', '/admin/pagina-de-inicio/portadas']) {
       await page.goto(ruta)

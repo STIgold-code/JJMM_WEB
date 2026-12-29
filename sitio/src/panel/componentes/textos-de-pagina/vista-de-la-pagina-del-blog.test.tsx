@@ -13,7 +13,7 @@ const GUARDADOS: TextosDePaginaGuardados = {
 }
 
 describe('VistaDeLaPaginaDelBlog', () => {
-  it('muestra el título, la introducción y el estado vacío con sus dos botones', () => {
+  it('muestra el título, la introducción y el estado vacío con el botón de WhatsApp', () => {
     const html = renderToStaticMarkup(
       <VistaDeLaPaginaDelBlog
         formulario={{ titulo: 'Blog', introduccion: 'Novedades', textoSinPublicaciones: 'Pronto.' }}
@@ -25,11 +25,11 @@ describe('VistaDeLaPaginaDelBlog', () => {
     expect(html).toContain('>Novedades</p>')
     expect(html).toContain('>Pronto.</p>')
     expect(html).toContain('>Escríbenos por WhatsApp</span>')
-    expect(html).toContain('>Ver la guía de clientes</span>')
+    expect(html).not.toContain('guía de clientes')
     expect(html).not.toContain('<a ')
   })
 
-  it('sin WhatsApp en «Datos del estudio» solo muestra la guía y explica por qué', () => {
+  it('sin WhatsApp en «Datos del estudio» no muestra botones y explica por qué', () => {
     const html = renderToStaticMarkup(
       <VistaDeLaPaginaDelBlog formulario={{}} guardados={{ ...GUARDADOS, whatsapp: null }} />,
     )

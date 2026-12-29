@@ -6,7 +6,7 @@ import {
   leerTexto,
   soloConError,
   textoDemasiadoLargo,
-} from './guia-de-clientes'
+} from './lectura-de-formularios'
 
 // Validación en el servidor del formulario de un área (`unknown`). Aplica las reglas de la
 // colección `areas-de-servicio` (nombre, nombre corto y descripción obligatorios, cada punto con

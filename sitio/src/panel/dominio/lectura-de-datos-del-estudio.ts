@@ -1,7 +1,7 @@
 import { REDES_SOCIALES, type RedSocial } from '@/compartido/dominio/configuracion-del-sitio'
 
 import { esObjeto } from './formularios'
-import { leerTexto } from './guia-de-clientes'
+import { leerTexto } from './lectura-de-formularios'
 import { leerId } from './identificadores'
 import { leerVersionDeGlobal } from './version-de-global'
 

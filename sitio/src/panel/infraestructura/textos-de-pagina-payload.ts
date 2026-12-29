@@ -13,7 +13,7 @@ import { estaDesactualizada } from '../dominio/version-de-global'
 import { escribirDocumento } from './errores-de-payload'
 import type { SesionDelPanel } from './sesion-del-panel'
 
-const SLUGS = { guia: 'guia-de-clientes', blog: 'pagina-del-blog' } as const
+const SLUGS = { blog: 'pagina-del-blog' } as const
 
 type Permisos = { overrideAccess: false; user: SesionDelPanel['usuario']; depth: 0 }
 
@@ -22,18 +22,11 @@ const textoDe = (valor: unknown): string => (typeof valor === 'string' ? valor :
 // Un obligatorio llega validado y con texto; `''` solo si la global nunca se guardó.
 const obligatorio = (textos: TextosValidados['textos'], campo: string) => textos[campo] ?? ''
 
-function datosDe({ pagina, textos }: TextosValidados) {
-  const comunes = {
+function datosDe({ textos }: TextosValidados) {
+  return {
     titulo: obligatorio(textos, 'titulo'),
     introduccion: textos.introduccion ?? null,
-  }
-  if (pagina === 'blog')
-    return { ...comunes, textoSinPublicaciones: obligatorio(textos, 'textoSinPublicaciones') }
-  return {
-    ...comunes,
-    tituloDeAvisos: obligatorio(textos, 'tituloDeAvisos'),
-    tituloDeVencimientos: obligatorio(textos, 'tituloDeVencimientos'),
-    tituloDelCronograma: obligatorio(textos, 'tituloDelCronograma'),
+    textoSinPublicaciones: obligatorio(textos, 'textoSinPublicaciones'),
   }
 }
 
@@ -47,8 +40,8 @@ async function actualizar(sesion: SesionDelPanel, permisos: Permisos, textos: Te
   return escribirDocumento(() => sesion.payload.updateGlobal({ slug, data, ...permisos }))
 }
 
-// Adaptador de Payload de los textos de /guia y /blog: Local API con `overrideAccess: false` y el
-// usuario de la sesión (las dos globales las actualiza todo el equipo: `soloEquipo`). Su hook
+// Adaptador de Payload de los textos de /blog: Local API con `overrideAccess: false` y el
+// usuario de la sesión (la global la actualiza todo el equipo: `soloEquipo`). Su hook
 // invalida la caché del sitio público.
 export function crearRepositorioDeTextosDePagina(sesion: SesionDelPanel) {
   const permisos: Permisos = { overrideAccess: false, user: sesion.usuario, depth: 0 }

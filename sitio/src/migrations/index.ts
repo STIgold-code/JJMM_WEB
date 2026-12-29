@@ -3,6 +3,7 @@ import * as migration_20261127_164725_contacto_quitar_canales_y_sede_del_mapa fr
 import * as migration_20261127_164736_contacto_sedes_v5 from './20261127_164736_contacto_sedes_v5'
 import * as migration_20261127_233245_planes_visible from './20261127_233245_planes_visible'
 import * as migration_20261216_222346_equivalencias_de_producto from './20261216_222346_equivalencias_de_producto'
+import * as migration_20261229_180420_quitar_guia_del_menu from './20261229_180420_quitar_guia_del_menu'
 
 export const migrations = [
   {
@@ -29,5 +30,10 @@ export const migrations = [
     up: migration_20261216_222346_equivalencias_de_producto.up,
     down: migration_20261216_222346_equivalencias_de_producto.down,
     name: '20261216_222346_equivalencias_de_producto',
+  },
+  {
+    up: migration_20261229_180420_quitar_guia_del_menu.up,
+    down: migration_20261229_180420_quitar_guia_del_menu.down,
+    name: '20261229_180420_quitar_guia_del_menu',
   },
 ]

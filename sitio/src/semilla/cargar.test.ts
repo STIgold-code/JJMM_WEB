@@ -18,8 +18,9 @@ const CANTIDADES_ESPERADAS = {
   'inclusiones-de-plan': 88,
   valores: 6,
   clientes: 11,
-  'avisos-para-clientes': 3,
-  vencimientos: 14,
+  // La guía de clientes vive en el portal de clientes: la semilla ya no la carga.
+  'avisos-para-clientes': 0,
+  vencimientos: 0,
   'cronogramas-sunat': 0,
   usuarios: 0,
 }
@@ -37,7 +38,7 @@ const idPor = (puerto: PuertoEnMemoria, coleccion: string, campo: string, valor:
   puerto.documentos(coleccion).find((d) => d.datos[campo] === valor)?.id
 
 describe('cargarSemilla', () => {
-  it('carga cada colección en una base vacía y deja vacío el cronograma de SUNAT', async () => {
+  it('carga cada colección en una base vacía y nada de la guía de clientes', async () => {
     expect(cantidades(await cargarEnMemoria())).toEqual(CANTIDADES_ESPERADAS)
   })
 
@@ -45,7 +46,7 @@ describe('cargarSemilla', () => {
     const puerto = await cargarEnMemoria(2)
 
     expect(cantidades(puerto)).toEqual(CANTIDADES_ESPERADAS)
-    expect(puerto.operaciones.filter((o) => o.tipo === 'crear')).toHaveLength(180)
+    expect(puerto.operaciones.filter((o) => o.tipo === 'crear')).toHaveLength(163)
   })
 
   it('sube cada medio desde su ruta dentro del proyecto, una sola vez', async () => {
@@ -56,12 +57,11 @@ describe('cargarSemilla', () => {
     expect(new Set(rutas).size).toBe(21)
   })
 
-  it('actualiza las cinco globales', async () => {
+  it('actualiza las cuatro globales, sin la guía de clientes', async () => {
     const puerto = await cargarEnMemoria()
 
     expect([...puerto.globales.keys()].sort()).toEqual([
       'configuracion-del-sitio',
-      'guia-de-clientes',
       'navegacion',
       'pagina-de-inicio',
       'pagina-del-blog',

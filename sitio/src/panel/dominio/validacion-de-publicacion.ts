@@ -7,7 +7,7 @@ import {
 import { instanteDeLima } from './fecha-y-hora-en-lima'
 import { ERROR_DE_FORMULARIO } from './formularios'
 import { LARGO_DE_LA_DESCRIPCION_SEO, LARGO_DEL_EXTRACTO } from './formulario-de-publicacion'
-import { LARGO_MAXIMO_CORTO, soloConError, textoDemasiadoLargo } from './guia-de-clientes'
+import { LARGO_MAXIMO_CORTO, soloConError, textoDemasiadoLargo } from './lectura-de-formularios'
 import {
   ERROR_CONTENIDO_GRANDE,
   ERROR_CONTENIDO_NO_SOPORTADO,

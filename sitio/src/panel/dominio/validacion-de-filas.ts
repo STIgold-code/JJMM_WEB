@@ -4,7 +4,7 @@ import { normalizarParaBuscar } from './busqueda'
 import type { FilaEnviada } from './cambios-de-filas'
 import { errorDeFilaRepetida } from './filas-de-la-tabla'
 import { ERROR_DE_FORMULARIO, esObjeto } from './formularios'
-import { LARGO_MAXIMO_CORTO, leerTexto, textoDemasiadoLargo } from './guia-de-clientes'
+import { LARGO_MAXIMO_CORTO, leerTexto, textoDemasiadoLargo } from './lectura-de-formularios'
 import { leerId } from './identificadores'
 
 // Validación en el servidor de las filas de la tabla (`unknown`): `{ conocidas, filas }`, la lista

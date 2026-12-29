@@ -1,3 +1,5 @@
+import { URL_DEL_PORTAL_DE_CLIENTES } from '@/compartido/dominio/portal-de-clientes'
+
 import type { ConfiguracionSemilla, ItemDeMenuSemilla, SedeSemilla } from './tipos'
 
 // Datos de todo el sitio tal como los publica el inicio v4 y PRODUCT.md.
@@ -35,7 +37,8 @@ export const CONFIGURACION: ConfiguracionSemilla = {
   },
 }
 
-// Menú del inicio v4. «Inicio» apunta a «/» para que funcione desde cualquier página.
+// Menú del inicio v4. «Inicio» apunta a «/» para que funcione desde cualquier página. La guía
+// de clientes ya no está en el menú: vive en el portal de clientes.
 export const NAVEGACION: readonly ItemDeMenuSemilla[] = [
   { etiqueta: 'Inicio', tipo: 'interna', destino: '/' },
   { etiqueta: 'Quiénes somos', tipo: 'seccion', destino: '#quienes-somos' },
@@ -43,11 +46,10 @@ export const NAVEGACION: readonly ItemDeMenuSemilla[] = [
   { etiqueta: 'Planes', tipo: 'seccion', destino: '#planes' },
   { etiqueta: 'Blog', tipo: 'interna', destino: '/blog' },
   { etiqueta: 'Contacto', tipo: 'seccion', destino: '#contacto' },
-  { etiqueta: 'Guía de clientes', tipo: 'interna', destino: '/guia' },
   {
     etiqueta: 'Portal de clientes',
     tipo: 'externa',
-    destino: 'https://s-v-c-sunat-frontend-production.up.railway.app/portal/login',
+    destino: URL_DEL_PORTAL_DE_CLIENTES,
     abrirEnNuevaPestana: true,
   },
 ]

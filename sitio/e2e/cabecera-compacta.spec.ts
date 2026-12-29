@@ -9,14 +9,14 @@ test.describe('Cabecera compacta', () => {
   }) => {
     const errores: string[] = []
     page.on('pageerror', (error) => errores.push(error.message))
-    await page.goto('/guia')
+    await page.goto('/blog')
     const ancho = page.viewportSize()?.width ?? 1280
     const alto = await page.evaluate(() => document.documentElement.scrollHeight)
 
     // Desplazamiento máximo de 62 a 76 px: la franja donde la cabecera entraba en bucle.
     for (const sobrante of [62, 66, 70, 74]) {
       await page.setViewportSize({ width: ancho, height: alto - sobrante })
-      await page.goto('/guia')
+      await page.goto('/blog')
       await page.evaluate(() => {
         const ventana = window as unknown as { cambiosDeCabecera: number }
         ventana.cambiosDeCabecera = 0

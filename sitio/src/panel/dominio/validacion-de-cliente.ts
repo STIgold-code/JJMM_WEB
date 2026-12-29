@@ -6,7 +6,7 @@ import {
   leerTexto,
   soloConError,
   textoDemasiadoLargo,
-} from './guia-de-clientes'
+} from './lectura-de-formularios'
 import { leerId } from './identificadores'
 
 // Validación en el servidor del formulario de un cliente (`unknown`). Aplica las reglas de la

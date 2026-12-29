@@ -12,7 +12,7 @@ interface Props {
   texto?: string
 }
 
-// «Textos de la página»: abre el panel lateral con los textos de /guia o /blog. El panel se monta
+// «Textos de la página»: abre el panel lateral con los textos de /blog. El panel se monta
 // al abrirlo (con lo guardado) y, al cerrarlo, el foco vuelve a este botón.
 export function BotonDeTextosDePagina({ guardados, texto = 'Textos de la página' }: Props) {
   const [abierta, setAbierta] = useState(false)

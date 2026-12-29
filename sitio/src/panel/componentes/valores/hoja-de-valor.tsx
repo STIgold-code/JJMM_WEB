@@ -13,7 +13,7 @@ import {
 import { Campo } from '../comunes/campo'
 import { HojaDeEdicion } from '../comunes/hoja-de-edicion'
 import { useFormularioEnHoja } from '../comunes/use-formulario-en-hoja'
-import { EliminarDeLaGuia } from '../guia/eliminar-de-la-guia'
+import { EliminarDesdeLaHoja } from '../comunes/eliminar-desde-la-hoja'
 import { SelectorDeIcono } from './selector-de-icono'
 
 interface Props {
@@ -25,7 +25,7 @@ interface Props {
 
 function Eliminar({ valor, alEliminar }: { valor: ValorDelPanel; alEliminar: () => void }) {
   return (
-    <EliminarDeLaGuia
+    <EliminarDesdeLaHoja
       accion="Eliminar valor"
       titulo={`¿Eliminar «${valor.nombre}»?`}
       texto="Deja de verse en «¿Por qué elegirnos?». No se puede deshacer."

@@ -2,7 +2,7 @@ import type { GlobalSlug, Payload } from 'payload'
 
 import type { RepositorioDelInicio } from '../aplicacion/obtener-inicio'
 import type { ConteosDelSitio } from '../dominio/cifras'
-import { type AvanceDelSitio, digitosConFecha } from '../dominio/faltantes'
+import type { AvanceDelSitio } from '../dominio/faltantes'
 import type { BorradorPendiente, MensajePendiente } from '../dominio/pendientes'
 import { crearConsultas } from './consultas-del-panel'
 import type { SesionDelPanel } from './sesion-del-panel'
@@ -52,38 +52,15 @@ async function listarBorradores(c: Contexto, limite: number): Promise<BorradorPe
 }
 
 async function contarContenido(c: Contexto): Promise<ConteosDelSitio> {
-  const [planes, areas, sedesActivas, clientesActivos, avisosActivos, vencimientos, entradas] =
-    await Promise.all([
-      // Solo lo visible: es lo que publica el sitio (las entradas, las publicadas).
-      c.contar('planes', ACTIVOS),
-      c.contar('areas-de-servicio'),
-      c.contar('sedes', ACTIVOS),
-      c.contar('clientes', ACTIVOS),
-      c.contar('avisos-para-clientes', ACTIVOS),
-      c.contar('vencimientos'),
-      c.contar('publicaciones', PUBLICADAS),
-    ])
-  return {
-    planes,
-    areas,
-    sedesActivas,
-    clientesActivos,
-    avisosActivos,
-    vencimientos,
-    entradasDelBlog: entradas,
-  }
-}
-
-// El cronograma más reciente (año y mes) es el que muestra la Guía de clientes.
-async function digitosDelCronograma(c: Contexto): Promise<number | null> {
-  if (!c.puedeLeer('cronogramas-sunat')) return null
-  const { docs } = await c.payload.find({
-    collection: 'cronogramas-sunat',
-    sort: ['-anio', '-mes'],
-    limit: 1,
-    ...c.lectura,
-  })
-  return digitosConFecha(docs[0]?.fechasPorDigito)
+  const [planes, areas, sedesActivas, clientesActivos, entradas] = await Promise.all([
+    // Solo lo visible: es lo que publica el sitio (las entradas, las publicadas).
+    c.contar('planes', ACTIVOS),
+    c.contar('areas-de-servicio'),
+    c.contar('sedes', ACTIVOS),
+    c.contar('clientes', ACTIVOS),
+    c.contar('publicaciones', PUBLICADAS),
+  ])
+  return { planes, areas, sedesActivas, clientesActivos, entradasDelBlog: entradas }
 }
 
 async function sedesConCelular(c: Contexto): Promise<AvanceDelSitio['sedes']> {
@@ -106,13 +83,12 @@ async function introduccionDelBlog(c: Contexto): Promise<boolean | null> {
 }
 
 async function leerAvance(c: Contexto): Promise<AvanceDelSitio> {
-  const [digitos, sedes, publicadas, introduccion] = await Promise.all([
-    digitosDelCronograma(c),
+  const [sedes, publicadas, introduccion] = await Promise.all([
     sedesConCelular(c),
     c.contar('publicaciones', PUBLICADAS),
     introduccionDelBlog(c),
   ])
-  return { digitosDelCronograma: digitos, sedes, publicadas, introduccionDelBlog: introduccion }
+  return { sedes, publicadas, introduccionDelBlog: introduccion }
 }
 
 // Adaptador de Payload del inicio del panel. Cada lectura usa los permisos de la sesión.

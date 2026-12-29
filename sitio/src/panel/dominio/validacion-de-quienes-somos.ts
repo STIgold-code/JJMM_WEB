@@ -1,6 +1,6 @@
 import type { CampoDeCifra, ErroresDeSeccion } from './errores-de-seccion'
 import { esObjeto } from './formularios'
-import { leerTexto, soloConError } from './guia-de-clientes'
+import { leerTexto, soloConError } from './lectura-de-formularios'
 import { normalizarParrafos, type Parrafo, textoDeLosParrafos } from './texto-enriquecido'
 import { errorObligatorio, errorOpcional } from './validacion-de-textos'
 

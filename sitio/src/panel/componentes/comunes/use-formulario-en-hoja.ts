@@ -23,7 +23,7 @@ function sinError<E extends object>(errores: Partial<E>, campo: PropertyKey): Pa
   return copia
 }
 
-// Estado del formulario de un panel lateral (guía de clientes): lo escrito, los errores que
+// Estado del formulario de un panel lateral: lo escrito, los errores que
 // devolvió el servidor por campo y si hay cambios. Al cambiar un campo se borra su error.
 export function useFormularioEnHoja<F extends object, E extends ConGeneral>({
   inicial,

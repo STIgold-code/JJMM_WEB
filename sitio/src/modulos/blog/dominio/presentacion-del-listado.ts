@@ -26,21 +26,16 @@ export function clasificacionDeLaTarjeta(
 }
 
 export interface AccionDelBlogVacio {
-  clave: 'whatsapp' | 'guia'
+  clave: 'whatsapp'
   texto: string
   href: string
 }
 
 // Acciones del estado vacío, con datos que ya existen: el enlace de WhatsApp del sitio
-// (`configuracion-del-sitio`; sin él, no hay botón) y la guía de clientes.
+// (`configuracion-del-sitio`; sin él, no hay botón).
 export function accionesDelBlogVacio(hrefDeWhatsApp: string | null): AccionDelBlogVacio[] {
-  const guia: AccionDelBlogVacio = {
-    clave: 'guia',
-    texto: 'Ver la guía de clientes',
-    href: '/guia',
-  }
-  if (!hrefDeWhatsApp) return [guia]
-  return [{ clave: 'whatsapp', texto: 'Escríbenos por WhatsApp', href: hrefDeWhatsApp }, guia]
+  if (!hrefDeWhatsApp) return []
+  return [{ clave: 'whatsapp', texto: 'Escríbenos por WhatsApp', href: hrefDeWhatsApp }]
 }
 
 // Marca del estudio para la tarjeta sin imagen: un archivo de `public/panel/`, que ya sirve el

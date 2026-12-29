@@ -17,8 +17,8 @@ describe('entradasDelMapa', () => {
     ])
   })
 
-  it('las rutas fijas son el inicio y la guía de clientes', () => {
-    expect(RUTAS_FIJAS_DEL_MAPA.map(({ ruta }) => ruta)).toEqual(['/', '/guia'])
+  it('la única ruta fija es el inicio: la guía de clientes ya no es pública', () => {
+    expect(RUTAS_FIJAS_DEL_MAPA.map(({ ruta }) => ruta)).toEqual(['/'])
   })
 })
 

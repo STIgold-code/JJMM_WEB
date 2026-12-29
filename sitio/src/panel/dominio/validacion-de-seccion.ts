@@ -2,7 +2,7 @@ import { validarDestino } from '@/compartido/dominio/destino-de-enlace'
 
 import type { ErroresDeSeccion } from './errores-de-seccion'
 import { ERROR_DE_FORMULARIO, esObjeto } from './formularios'
-import { leerTexto, soloConError, textoDemasiadoLargo } from './guia-de-clientes'
+import { leerTexto, soloConError, textoDemasiadoLargo } from './lectura-de-formularios'
 import { leerIdDeSeccion, type TipoDeSeccionEditable, esTipoEditable } from './seccion-del-inicio'
 import { type ContenidoValidado, validarContenido } from './validacion-de-contenido-de-seccion'
 import { errorObligatorio, errorOpcional } from './validacion-de-textos'

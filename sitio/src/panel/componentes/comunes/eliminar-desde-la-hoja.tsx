@@ -4,13 +4,13 @@ import { Trash2 } from 'lucide-react'
 import { useState, useTransition } from 'react'
 
 import type { ResultadoDeAccionRapida } from '../../aplicacion/resultados-de-escritura'
-import { Confirmacion } from '../comunes/confirmacion'
 import { avisarResultado } from '../mensajes/avisos'
 import { AlertDialogTrigger } from '../ui/alert-dialog'
 import { Button } from '../ui/button'
+import { Confirmacion } from './confirmacion'
 
 interface Props {
-  // «Eliminar aviso», «Eliminar cronograma»…
+  // «Eliminar cliente», «Eliminar valor»…
   accion: string
   titulo: string
   texto: string
@@ -21,7 +21,7 @@ interface Props {
 
 // Botón «Eliminar» del panel lateral, solo para el administrador, con confirmación en un diálogo
 // propio. La acción vuelve a comprobar el rol en el servidor.
-export function EliminarDeLaGuia({ accion, titulo, texto, eliminar, alEliminar }: Props) {
+export function EliminarDesdeLaHoja({ accion, titulo, texto, eliminar, alEliminar }: Props) {
   const [abierta, setAbierta] = useState(false)
   const [eliminando, iniciar] = useTransition()
 

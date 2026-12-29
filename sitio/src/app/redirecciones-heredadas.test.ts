@@ -6,6 +6,7 @@ import {
   rutaDeEtiqueta,
   rutaDePublicacion,
 } from '@/modulos/blog/dominio/rutas-del-blog'
+import { URL_DEL_PORTAL_DE_CLIENTES } from '@/compartido/dominio/portal-de-clientes'
 import { RUTA_DE_INGRESO } from '@/panel/dominio/rutas-del-panel'
 
 import { REDIRECCIONES_HEREDADAS } from './redirecciones-heredadas'
@@ -19,10 +20,12 @@ const buscar = (source: string, conPagina: boolean) =>
   )
 
 describe('REDIRECCIONES_HEREDADAS', () => {
-  it('todas son 301 entre rutas internas', () => {
+  it('todas son 301 hacia una ruta interna o el portal de clientes', () => {
     for (const redireccion of REDIRECCIONES_HEREDADAS) {
       expect(redireccion.source, redireccion.source).toMatch(/^\//)
-      expect(redireccion.destination, redireccion.source).toMatch(/^\//)
+      if (redireccion.destination !== URL_DEL_PORTAL_DE_CLIENTES) {
+        expect(redireccion.destination, redireccion.source).toMatch(/^\//)
+      }
       expect(redireccion).toHaveProperty('statusCode', 301)
       expect(redireccion).not.toHaveProperty('permanent')
     }
@@ -83,8 +86,15 @@ describe('REDIRECCIONES_HEREDADAS', () => {
     }
   })
 
+  it('la guía de clientes, ahora en el portal de SigeMype, lleva al ingreso del portal', () => {
+    expect(URL_DEL_PORTAL_DE_CLIENTES).toBe(
+      'https://s-v-c-sunat-frontend-production.up.railway.app/portal/login',
+    )
+    expect(buscar('/guia', false)?.destination).toBe(URL_DEL_PORTAL_DE_CLIENTES)
+    expect(buscar('/guia_clientes.html', false)?.destination).toBe(URL_DEL_PORTAL_DE_CLIENTES)
+  })
+
   it('cubre las demás URL públicas que el sitio anterior sirve o enlaza', () => {
-    expect(buscar('/guia_clientes.html', false)?.destination).toBe('/guia')
     expect(buscar('/login', false)?.destination).toBe(RUTA_DE_INGRESO)
     expect(RUTA_DE_INGRESO).toBe('/admin/ingreso')
   })

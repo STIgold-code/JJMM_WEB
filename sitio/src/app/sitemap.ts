@@ -11,7 +11,7 @@ import { entradasDelMapa, RUTAS_FIJAS_DEL_MAPA } from './mapa-y-robots'
 // en el panel la invalida y una publicación nueva aparece sin volver a desplegar.
 export const dynamic = 'force-dynamic'
 
-// /sitemap.xml: inicio, guía, blog con sus publicaciones publicadas, categorías y etiquetas, y el
+// /sitemap.xml: inicio, blog con sus publicaciones publicadas, categorías y etiquetas, y el
 // buscador del código de producto con una página por segmento, familia y clase (su catálogo es
 // fijo, así que van sin fecha).
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

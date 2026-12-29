@@ -6,8 +6,7 @@ import { traducirErrorDePayload } from './errores-de-payload'
 import { enTransaccion } from './transaccion-payload'
 
 // Colecciones del panel con el campo numérico `orden`.
-export type ColeccionOrdenable =
-  'planes' | 'sedes' | 'avisos-para-clientes' | 'areas-de-servicio' | 'valores' | 'clientes'
+export type ColeccionOrdenable = 'planes' | 'sedes' | 'areas-de-servicio' | 'valores' | 'clientes'
 
 interface Permisos {
   overrideAccess: false

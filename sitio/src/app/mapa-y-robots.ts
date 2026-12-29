@@ -4,10 +4,10 @@ import { urlAbsoluta } from '@/compartido/dominio/url-del-sitio'
 import type { RutaDelMapa } from '@/modulos/blog/dominio/mapa-del-blog'
 
 // Páginas públicas fuera del blog. Su contenido vive en globales del panel sin fecha útil
-// para el sitemap, así que van sin `lastModified`.
+// para el sitemap, así que van sin `lastModified`. La guía de clientes ya no es pública: vive
+// en el portal de clientes de SigeMype.
 export const RUTAS_FIJAS_DEL_MAPA: readonly RutaDelMapa[] = [
   { ruta: '/', ultimaModificacion: null },
-  { ruta: '/guia', ultimaModificacion: null },
 ]
 
 export function entradasDelMapa(origen: URL, rutas: readonly RutaDelMapa[]): MetadataRoute.Sitemap {

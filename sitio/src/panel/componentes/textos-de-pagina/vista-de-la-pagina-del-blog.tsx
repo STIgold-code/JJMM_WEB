@@ -15,7 +15,6 @@ const BOTON =
   'inline-flex min-h-9 items-center rounded-full border-2 px-4 font-marca text-[0.8125rem] font-semibold tracking-[0.05em] uppercase'
 const COLOR_DEL_BOTON: Readonly<Record<AccionDelBlogVacio['clave'], string>> = {
   whatsapp: 'border-transparent bg-[#feee00] text-[#0f3354]',
-  guia: 'border-[#1d629c] bg-white text-[#1d629c]',
 }
 
 // El estado vacío del sitio: el texto del panel y sus botones (sin enlace: es una vista previa).
@@ -23,13 +22,15 @@ function EstadoVacio({ texto, acciones }: { texto: string; acciones: AccionDelBl
   return (
     <div className="grid justify-items-center gap-3 rounded-[0.9rem] border border-[#dbe3ec] bg-[#f4f6f9] px-4 py-6 text-center">
       <p className="text-[0.95rem]">{texto || 'Escribe el texto cuando no hay publicaciones.'}</p>
-      <p className="flex flex-wrap justify-center gap-2">
-        {acciones.map(({ clave, texto: textoDelBoton }) => (
-          <span key={clave} className={`${BOTON} ${COLOR_DEL_BOTON[clave]}`}>
-            {textoDelBoton}
-          </span>
-        ))}
-      </p>
+      {acciones.length > 0 && (
+        <p className="flex flex-wrap justify-center gap-2">
+          {acciones.map(({ clave, texto: textoDelBoton }) => (
+            <span key={clave} className={`${BOTON} ${COLOR_DEL_BOTON[clave]}`}>
+              {textoDelBoton}
+            </span>
+          ))}
+        </p>
+      )}
     </div>
   )
 }
@@ -57,7 +58,7 @@ export function VistaDeLaPaginaDelBlog({ formulario, guardados }: Props) {
         </div>
         <EstadoVacio texto={vista.textoVacio} acciones={vista.acciones} />
       </figure>
-      {vista.acciones.length === 1 && (
+      {vista.acciones.length === 0 && (
         <p className="text-xs text-muted-foreground">
           El botón de WhatsApp aparece cuando «Datos del estudio» tiene un celular de WhatsApp.
         </p>

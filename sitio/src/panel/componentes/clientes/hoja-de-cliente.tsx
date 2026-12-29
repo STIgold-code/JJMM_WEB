@@ -17,7 +17,7 @@ import { FilaVisible } from '../comunes/fila-visible'
 import { HojaDeEdicion } from '../comunes/hoja-de-edicion'
 import { SelectorDeImagen } from '../comunes/selector-de-imagen'
 import { useFormularioEnHoja } from '../comunes/use-formulario-en-hoja'
-import { EliminarDeLaGuia } from '../guia/eliminar-de-la-guia'
+import { EliminarDesdeLaHoja } from '../comunes/eliminar-desde-la-hoja'
 
 interface Props {
   // Nulo: «Nuevo cliente».
@@ -30,7 +30,7 @@ const NOTA = 'flex items-start gap-2 rounded-md border px-3 py-2 text-[0.8125rem
 
 function Eliminar({ cliente, alEliminar }: { cliente: ClienteDelPanel; alEliminar: () => void }) {
   return (
-    <EliminarDeLaGuia
+    <EliminarDesdeLaHoja
       accion="Eliminar cliente"
       titulo={`¿Eliminar a ${cliente.nombre}?`}
       texto="Su logotipo deja de verse en «Nuestros clientes». La imagen sigue en Imágenes. Si solo quieres dejar de mostrarlo, apaga «Visible en el sitio»."

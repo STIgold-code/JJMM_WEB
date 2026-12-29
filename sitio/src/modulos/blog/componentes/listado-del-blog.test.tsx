@@ -120,21 +120,23 @@ describe('ListadoDelBlog', () => {
     expect(dibujar([PUBLICACION])).toMatch(/<li class="revelar">/)
   })
 
-  it('sin publicaciones muestra el texto del panel, WhatsApp y la guía, y ninguna tarjeta', () => {
+  it('sin publicaciones muestra el texto del panel y WhatsApp, sin la guía ni tarjetas', () => {
     const html = dibujar([])
 
     expect(html).toContain('Aún no hay publicaciones.')
     expect(html).toContain(`class="boton boton-contacto" href="${WHATSAPP}"`)
     expect(html).toContain('Escríbenos por WhatsApp</a>')
-    expect(html).toMatch(/href="\/guia">Ver la guía de clientes<\/a>/)
+    expect(html).not.toContain('guía de clientes')
+    expect(html).not.toContain('href="/guia"')
     expect(html).not.toContain('<article')
   })
 
-  it('sin número de WhatsApp el estado vacío solo ofrece la guía', () => {
+  it('sin número de WhatsApp el estado vacío solo muestra el texto', () => {
     const html = dibujar([], { whatsapp: null })
 
     expect(html).not.toContain('wa.me')
-    expect(html).toContain('Ver la guía de clientes')
+    expect(html).toContain('Aún no hay publicaciones.')
+    expect(html).not.toContain('<ul')
   })
 
   it('con una sola página no dibuja la paginación', () => {

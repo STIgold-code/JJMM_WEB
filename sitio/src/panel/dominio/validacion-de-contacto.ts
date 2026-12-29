@@ -1,5 +1,5 @@
 import type { ErroresDeSeccion } from './errores-de-seccion'
-import { leerTexto, soloConError } from './guia-de-clientes'
+import { leerTexto, soloConError } from './lectura-de-formularios'
 import { leerId } from './identificadores'
 import { errorObligatorio, errorOpcional } from './validacion-de-textos'
 

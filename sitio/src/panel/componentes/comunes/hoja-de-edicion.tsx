@@ -64,7 +64,7 @@ function Contenido(props: Props & { intentarCerrar: () => void }) {
   )
 }
 
-// Panel lateral de edición de la maqueta («Editar aviso», «Editar vencimiento»): título, campos
+// Panel lateral de edición de la maqueta («Editar cliente», «Editar valor»): título, campos
 // con desplazamiento propio y pie con el estado de los cambios, «Guardar» (activo solo con
 // cambios) y «Cancelar». Cerrarlo con cambios sin guardar pide confirmación. Radix devuelve el
 // foco al botón que lo abrió.

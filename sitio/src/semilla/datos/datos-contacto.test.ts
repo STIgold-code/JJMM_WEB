@@ -94,11 +94,11 @@ describe('semilla: navegación (S7)', () => {
     expect(portal).not.toHaveProperty('imagen')
   })
 
-  it('la guía de clientes apunta a /guia y no al enlace roto guia_clientes.html', () => {
+  it('el menú ya no enlaza la guía de clientes: vive en el portal de clientes', () => {
     const destinos = SEMILLA.navegacion.map((item) => item.destino)
 
-    expect(destinos).toContain('/guia')
-    expect(destinos.some((destino) => destino?.includes('guia_clientes'))).toBe(false)
+    expect(destinos.some((destino) => destino?.startsWith('/guia'))).toBe(false)
+    expect(SEMILLA.navegacion.map((item) => item.etiqueta)).not.toContain('Guía de clientes')
   })
 
   it('las etiquetas del menú no se repiten', () => {

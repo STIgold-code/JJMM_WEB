@@ -39,7 +39,7 @@ export const ERROR_ETIQUETA_LARGA = 'Usa hasta 60 caracteres.'
 export const ERROR_MENSAJE_LARGO = 'Es demasiado largo: usa hasta 500 caracteres.'
 export const ERROR_DESTINO_VACIO = 'Escribe a dónde lleva el botón, por ejemplo #planes.'
 export const ERROR_DE_DESTINO =
-  'Revisa a dónde lleva el botón, por ejemplo #planes, /guia o https://…'
+  'Revisa a dónde lleva el botón, por ejemplo #planes, /blog o https://…'
 const ERROR_DE_CAMPO = 'Revisa este campo.'
 
 // Texto del panel para cada campo de una portada que la colección rechazó.

@@ -25,7 +25,7 @@ function campoDestino(): Field {
     validate: validarDestinoSegunTipo,
     admin: {
       condition: usaDestino,
-      description: 'Por ejemplo #planes, /guia o https://sigefact.pse.pe/.',
+      description: 'Por ejemplo #planes, /blog o https://sigefact.pse.pe/.',
     },
   }
 }

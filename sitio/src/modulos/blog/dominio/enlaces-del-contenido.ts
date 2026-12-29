@@ -36,7 +36,7 @@ export const abreEnPestanaNueva = (tipo: TipoDeEnlace): boolean => tipo === 'ext
 export const AVISO_DE_PESTANA_NUEVA = ' (se abre en una pestaña nueva)'
 
 export const ERROR_DE_ENLACE =
-  'Usa una página de otro sitio (https://…), una de este sitio (/guia), un correo (mailto:…) o un celular (tel:951965242).'
+  'Usa una página de otro sitio (https://…), una de este sitio (/blog), un correo (mailto:…) o un celular (tel:951965242).'
 
 export function errorDeEnlace(url: string): string | null {
   if (url.trim() === '') return 'Escribe la dirección del enlace.'

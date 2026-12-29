@@ -1,7 +1,7 @@
 import { leerFechaYHora } from './fecha-y-hora-en-lima'
 import { esObjeto } from './formularios'
 import type { FormularioDePublicacion } from './formulario-de-publicacion'
-import { leerTexto } from './guia-de-clientes'
+import { leerTexto } from './lectura-de-formularios'
 import { leerId } from './identificadores'
 import { leerMarcaDeTiempo } from './version-de-global'
 

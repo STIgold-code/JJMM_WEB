@@ -1,12 +1,9 @@
-import { rutaDeLaParte } from './guia-de-clientes'
 import { RUTA_DE_PUBLICACIONES } from './publicaciones'
 import { RUTA_DE_SEDES } from './sedes'
 
 // «Lo que falta completar»: solo lo que se puede calcular con los datos. Lo que no se puede
-// medir con honestidad (por ejemplo, si los vencimientos tienen fecha: la colección no guarda
-// fechas) no aparece. `null` = la cuenta no puede leer esa colección.
+// medir con honestidad no aparece. `null` = la cuenta no puede leer esa colección.
 export interface AvanceDelSitio {
-  digitosDelCronograma: number | null
   sedes: { activas: number; conCelular: number } | null
   publicadas: number | null
   // Si la introducción de `pagina-del-blog` tiene texto (`null`: no se puede leer la global).
@@ -14,24 +11,13 @@ export interface AvanceDelSitio {
 }
 
 export interface Faltante {
-  clave: 'cronograma' | 'sedes' | 'publicaciones' | 'introduccion-del-blog'
+  clave: 'sedes' | 'publicaciones' | 'introduccion-del-blog'
   texto: string
   actual: number
   total: number
   etiqueta: string
   completo: boolean
   href: string
-}
-
-const DIGITOS_DEL_RUC = 10
-
-export function digitosConFecha(
-  fechas: readonly { digito: number; fecha?: string | null }[] | null | undefined,
-): number {
-  const conFecha = (fechas ?? []).filter(
-    ({ digito, fecha }) => Number.isInteger(digito) && digito >= 0 && digito <= 9 && Boolean(fecha),
-  )
-  return new Set(conFecha.map(({ digito }) => digito)).size
 }
 
 export function porcentaje(actual: number, total: number): number {
@@ -43,20 +29,6 @@ const faltante = (datos: Omit<Faltante, 'completo'>): Faltante => ({
   ...datos,
   completo: datos.actual >= datos.total,
 })
-
-function cronograma(digitos: number | null): Faltante[] {
-  if (digitos === null) return []
-  return [
-    faltante({
-      clave: 'cronograma',
-      texto: 'Cargar el cronograma de SUNAT por dígito del RUC',
-      actual: digitos,
-      total: DIGITOS_DEL_RUC,
-      etiqueta: `${digitos} de ${DIGITOS_DEL_RUC} dígitos`,
-      href: rutaDeLaParte('cronograma'),
-    }),
-  ]
-}
 
 function sedes(avance: AvanceDelSitio['sedes']): Faltante[] {
   if (avance === null || avance.activas === 0) return []
@@ -103,7 +75,6 @@ function introduccionDelBlog(escrita: boolean | null): Faltante[] {
 
 export function faltantesDelSitio(avance: AvanceDelSitio): Faltante[] {
   return [
-    ...cronograma(avance.digitosDelCronograma),
     ...sedes(avance.sedes),
     ...publicaciones(avance.publicadas),
     ...introduccionDelBlog(avance.introduccionDelBlog),

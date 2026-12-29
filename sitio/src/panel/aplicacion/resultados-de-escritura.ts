@@ -12,7 +12,7 @@ export const ERROR_DE_VALOR = 'Ese valor no es válido. Recarga la página e int
 // Respuesta de una acción rápida de un listado (interruptor, orden, borrado).
 export type ResultadoDeAccionRapida = { ok: true; aviso?: Aviso } | { ok: false; error: string }
 
-// Respuesta de un formulario que se guarda en un panel lateral (guía de clientes). `E` son los
+// Respuesta de un formulario que se guarda en un panel lateral. `E` son los
 // errores por campo, con `general` para lo que no tiene campo.
 export type EstadoDelGuardado<E> =
   | { estado: 'guardado'; aviso: Aviso }

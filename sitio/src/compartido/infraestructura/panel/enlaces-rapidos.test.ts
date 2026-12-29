@@ -5,7 +5,7 @@ import { armarEnlacesRapidos } from './enlaces-rapidos'
 
 const TODO = { create: true, read: true, update: true, delete: true, fields: {} } as const
 const EQUIPO: SanitizedPermissions = {
-  collections: { publicaciones: TODO, 'avisos-para-clientes': TODO, medios: TODO },
+  collections: { publicaciones: TODO, medios: TODO },
   globals: { 'pagina-de-inicio': TODO },
 }
 
@@ -14,12 +14,11 @@ describe('armarEnlacesRapidos', () => {
   const hrefDe = (clave: string) => enlaces.find((enlace) => enlace.clave === clave)?.href
 
   it('lleva a lo que más se hace, en este orden', () => {
-    expect(enlaces.map(({ clave }) => clave)).toEqual(['publicacion', 'aviso', 'inicio', 'imagen'])
+    expect(enlaces.map(({ clave }) => clave)).toEqual(['publicacion', 'inicio', 'imagen'])
   })
 
   it('arma las rutas del panel con los slugs reales', () => {
     expect(hrefDe('publicacion')).toBe('/motor/collections/publicaciones/create')
-    expect(hrefDe('aviso')).toBe('/motor/collections/avisos-para-clientes/create')
     expect(hrefDe('inicio')).toBe('/motor/globals/pagina-de-inicio')
     expect(hrefDe('imagen')).toBe('/motor/collections/medios/create')
   })

@@ -2,7 +2,7 @@ import type { Rol } from '@/compartido/dominio/roles'
 import { generarSlug } from '@/compartido/dominio/slug'
 
 import { ERROR_DE_FORMULARIO } from '../dominio/formularios'
-import { leerTexto } from '../dominio/guia-de-clientes'
+import { leerTexto } from '../dominio/lectura-de-formularios'
 import { leerId } from '../dominio/identificadores'
 import {
   type CategoriaDelPanel,
