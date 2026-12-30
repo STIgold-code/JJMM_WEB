@@ -71,7 +71,12 @@ describe('metadatosDePublicacion', () => {
         publishedTime: '2026-11-27T15:00:00.000Z',
         modifiedTime: '2026-11-28T10:00:00.000Z',
         images: [
-          { url: '/api/medios/file/igv.webp', width: 1200, height: 630, alt: 'Calculadora' },
+          {
+            url: '/_next/image?url=%2Fapi%2Fmedios%2Ffile%2Figv.webp&w=1200&q=75',
+            width: 1200,
+            height: 630,
+            alt: 'Calculadora',
+          },
         ],
       },
     })

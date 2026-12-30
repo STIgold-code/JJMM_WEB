@@ -5,9 +5,9 @@ import type { NombreDeIcono } from '@/compartido/componentes/iconos/icono'
 import {
   abreOtraPestana,
   destinoParaCompartir,
-  type PublicacionParaCompartir,
+  type PaginaParaCompartir,
   type RedParaCompartir,
-} from '../dominio/compartir-publicacion'
+} from '@/compartido/dominio/destinos-para-compartir'
 
 interface Presentacion {
   icono: NombreDeIcono
@@ -26,7 +26,7 @@ export const PRESENTACION_PARA_COMPARTIR: Record<RedParaCompartir, Presentacion>
 
 interface PropsEnlaceParaCompartir {
   red: RedParaCompartir
-  publicacion: PublicacionParaCompartir
+  publicacion: PaginaParaCompartir
   className: string | undefined
   children: ReactNode
 }

@@ -5,7 +5,7 @@ export const REDES_PARA_COMPARTIR = ['whatsapp', 'facebook', 'x', 'linkedin', 'c
 
 export type RedParaCompartir = (typeof REDES_PARA_COMPARTIR)[number]
 
-export interface PublicacionParaCompartir {
+export interface PaginaParaCompartir {
   titulo: string
   // Dirección absoluta y canónica de la publicación.
   url: string
@@ -13,7 +13,7 @@ export interface PublicacionParaCompartir {
 
 const e = encodeURIComponent
 
-const DESTINOS: Record<RedParaCompartir, (publicacion: PublicacionParaCompartir) => string> = {
+const DESTINOS: Record<RedParaCompartir, (publicacion: PaginaParaCompartir) => string> = {
   whatsapp: ({ titulo, url }) => `https://wa.me/?text=${e(`${titulo} ${url}`)}`,
   // Facebook y LinkedIn solo admiten el enlace: título, extracto e imagen los leen del Open Graph.
   facebook: ({ url }) => `https://www.facebook.com/sharer/sharer.php?u=${e(url)}`,
@@ -24,7 +24,7 @@ const DESTINOS: Record<RedParaCompartir, (publicacion: PublicacionParaCompartir)
 
 export const destinoParaCompartir = (
   red: RedParaCompartir,
-  publicacion: PublicacionParaCompartir,
+  publicacion: PaginaParaCompartir,
 ): string => DESTINOS[red](publicacion)
 
 // El correo abre el programa de correo del visitante, no una página.

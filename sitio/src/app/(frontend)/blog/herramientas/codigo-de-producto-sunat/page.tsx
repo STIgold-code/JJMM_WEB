@@ -1,6 +1,8 @@
-import type { Metadata } from 'next'
+import type { Metadata, ResolvingMetadata } from 'next'
 import { notFound } from 'next/navigation'
 
+import { conOpenGraphDelSitio } from '@/compartido/componentes/estructura/open-graph-del-sitio'
+import { urlDelSitio } from '@/compartido/infraestructura/url-del-sitio-configurada'
 import { ExploradorDelCatalogo } from '@/modulos/codigo-de-producto/componentes/explorador-del-catalogo'
 import { metadatosDelBuscador } from '@/modulos/codigo-de-producto/componentes/metadatos-del-buscador'
 import {
@@ -17,6 +19,7 @@ import {
   leerParametrosDelBuscador,
   type ValoresDeLaUrl,
 } from '@/modulos/codigo-de-producto/dominio/paginado'
+import { rutaDeBusqueda, tituloDeBusqueda } from '@/modulos/codigo-de-producto/dominio/rutas'
 
 import { DatosEstructuradosDelBuscador } from './datos-estructurados-del-buscador'
 import { equivalenciasVigentes } from './equivalencias'
@@ -25,8 +28,12 @@ interface PropsDelBuscador {
   searchParams: Promise<ValoresDeLaUrl>
 }
 
-export async function generateMetadata({ searchParams }: PropsDelBuscador): Promise<Metadata> {
-  return metadatosDelBuscador(leerParametrosDelBuscador(await searchParams).consulta)
+export async function generateMetadata(
+  { searchParams }: PropsDelBuscador,
+  padre: ResolvingMetadata,
+): Promise<Metadata> {
+  const metadatos = metadatosDelBuscador(leerParametrosDelBuscador(await searchParams).consulta)
+  return conOpenGraphDelSitio(metadatos, await padre)
 }
 
 async function vistaDeLaConsulta(consulta: string, cantidad: number, whatsapp: string | null) {
@@ -56,6 +63,10 @@ export default async function PaginaDelCodigoDeProducto({ searchParams }: PropsD
         estado={estado}
         whatsapp={marco.whatsapp}
         descripcion={descripcion}
+        paraCompartir={{
+          titulo: tituloDeBusqueda(consulta),
+          url: new URL(rutaDeBusqueda(consulta), urlDelSitio()).href,
+        }}
       >
         {contenido}
       </PaginaDelBuscador>

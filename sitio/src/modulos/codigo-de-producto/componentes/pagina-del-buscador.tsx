@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react'
 
 import { AvisoDeCopia } from '@/compartido/componentes/aviso-de-copia'
+import { CompartirAlCierre } from '@/compartido/componentes/compartir/compartir-publicacion'
+import type { PaginaParaCompartir } from '@/compartido/dominio/destinos-para-compartir'
 import type { MigaVisible } from '@/modulos/blog/dominio/migas-del-blog'
 
 import type { DescripcionDelCatalogo } from '../aplicacion/describir-catalogo'
@@ -17,12 +19,14 @@ interface PropsPaginaDelBuscador {
   estado: string
   whatsapp: string | null
   descripcion: DescripcionDelCatalogo
+  // La vista actual (buscador, búsqueda o nivel), con su dirección absoluta.
+  paraCompartir: PaginaParaCompartir
   // Resultados de la búsqueda o un nivel del explorador.
   children: ReactNode
 }
 
-// Página del buscador del código de producto (S7): encabezado con el buscador, la vista, «Cómo
-// se lee el código» y el cierre con WhatsApp.
+// Página del buscador del código de producto (S7): encabezado con el buscador, la vista,
+// compartir, «Cómo se lee el código» y el cierre con WhatsApp.
 export function PaginaDelBuscador(props: PropsPaginaDelBuscador) {
   return (
     <>
@@ -33,6 +37,13 @@ export function PaginaDelBuscador(props: PropsPaginaDelBuscador) {
           {props.estado}
         </p>
       </section>
+      <div className={`contenedor ${estilos.compartir}`}>
+        <CompartirAlCierre
+          pagina={props.paraCompartir}
+          titulo="¿Te sirvió el buscador?"
+          texto="Compártelo con quien lo necesite."
+        />
+      </div>
       <ComoSeLeeElCodigo descripcion={props.descripcion} />
       <CierreDelBuscador whatsapp={props.whatsapp} />
       <AvisoDeCopia />

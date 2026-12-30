@@ -22,7 +22,7 @@ const DATOS: DatosDelSitio = {
     textoDelBotonFlotante: '',
   },
   redes: [],
-  seo: { titulo: 'JJMM | Estudio Contable', descripcion: 'Outsourcing contable.' },
+  seo: { titulo: 'JJMM | Estudio Contable', descripcion: 'Outsourcing contable.', imagen: null },
 }
 
 describe('metadatosPorDefecto', () => {
@@ -38,6 +38,22 @@ describe('metadatosPorDefecto', () => {
         title: 'JJMM | Estudio Contable',
         description: 'Outsourcing contable.',
       },
+    })
+  })
+
+  it('con imagen para redes, la publica como imagen de la tarjeta del sitio', () => {
+    const imagen = { url: '/api/medios/file/estudio.jpg', alt: 'Estudio', ancho: 2400, alto: 800 }
+    const conImagen = { ...DATOS, seo: { ...DATOS.seo, imagen } }
+
+    expect(metadatosPorDefecto(ORIGEN, conImagen).openGraph).toMatchObject({
+      images: [
+        {
+          url: '/_next/image?url=%2Fapi%2Fmedios%2Ffile%2Festudio.jpg&w=1200&q=75',
+          width: 1200,
+          height: 400,
+          alt: 'Estudio',
+        },
+      ],
     })
   })
 

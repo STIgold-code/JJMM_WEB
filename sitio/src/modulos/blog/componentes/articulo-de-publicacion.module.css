@@ -36,6 +36,10 @@
   border-radius: 0.9rem;
 }
 
+.compartir {
+  margin-top: 3rem;
+}
+
 /* Contenido enriquecido del panel: solo etiquetas HTML, sin clases propias. */
 .contenido {
   font-size: 1.075rem;

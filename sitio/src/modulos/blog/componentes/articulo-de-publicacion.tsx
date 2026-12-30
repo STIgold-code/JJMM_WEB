@@ -2,12 +2,15 @@ import Image from 'next/image'
 import type { ReactNode } from 'react'
 
 import { AvisoDeCopia } from '@/compartido/componentes/aviso-de-copia'
+import {
+  CompartirAlCierre,
+  CompartirArriba,
+} from '@/compartido/componentes/compartir/compartir-publicacion'
 import type { Imagen } from '@/compartido/dominio/imagen'
 
 import type { MigaVisible } from '../dominio/migas-del-blog'
 import type { Etiqueta } from '../dominio/publicacion'
 import estilos from './articulo-de-publicacion.module.css'
-import { CompartirAlCierre, CompartirArriba } from './compartir-publicacion'
 import { EtiquetasDePublicacion } from './etiquetas-de-publicacion'
 import { FechaDePublicacion } from './fecha-de-publicacion'
 import { MigasDelBlog } from './migas-del-blog'
@@ -56,7 +59,13 @@ export function ArticuloDePublicacion(props: PropsArticuloDePublicacion) {
       ) : null}
       {/* Sin aparición al hacer scroll: el texto puede ser el LCP y se ve de inmediato. */}
       <div className={estilos.contenido}>{children}</div>
-      <CompartirAlCierre publicacion={paraCompartir} />
+      <div className={estilos.compartir}>
+        <CompartirAlCierre
+          pagina={paraCompartir}
+          titulo="¿Te sirvió esta publicación?"
+          texto="Compártela con quien la necesite."
+        />
+      </div>
       <AvisoDeCopia />
     </article>
   )

@@ -1,6 +1,7 @@
-import type { Metadata } from 'next'
+import type { Metadata, ResolvingMetadata } from 'next'
 import { notFound } from 'next/navigation'
 
+import { conOpenGraphDelSitio } from '@/compartido/componentes/estructura/open-graph-del-sitio'
 import { urlDelSitio } from '@/compartido/infraestructura/url-del-sitio-configurada'
 import { ArticuloDePublicacion } from '@/modulos/blog/componentes/articulo-de-publicacion'
 import { metadatosDePublicacion } from '@/modulos/blog/componentes/metadatos-del-blog'
@@ -13,9 +14,13 @@ import type { PropsConSlug } from '../parametros-de-ruta'
 import { ContenidoEnriquecido } from './contenido-enriquecido'
 import { DatosEstructuradosDePublicacion } from './datos-estructurados-de-publicacion'
 
-export async function generateMetadata({ params }: PropsConSlug): Promise<Metadata> {
+export async function generateMetadata(
+  { params }: PropsConSlug,
+  padre: ResolvingMetadata,
+): Promise<Metadata> {
   const resultado = await obtenerPublicacion((await params).slug)
-  return resultado ? metadatosDePublicacion(resultado.publicacion) : {}
+  if (!resultado) return {}
+  return conOpenGraphDelSitio(metadatosDePublicacion(resultado.publicacion), await padre)
 }
 
 // /blog/<slug>: detalle de una publicación publicada. Un borrador o un slug desconocido da 404.

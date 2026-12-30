@@ -216,7 +216,6 @@
 
 /* Cierre del artículo */
 .cierre {
-  margin-top: 3rem;
   padding: 1.5rem;
   border: 1px solid var(--linea);
   border-radius: 0.9rem;

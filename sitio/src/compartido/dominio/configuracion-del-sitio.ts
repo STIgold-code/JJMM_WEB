@@ -37,6 +37,8 @@ export interface ContactoDelSitio {
 export interface SeoPorDefecto {
   titulo: string
   descripcion: string
+  // Imagen de la tarjeta al compartir una página que no tiene la suya.
+  imagen: Imagen | null
 }
 
 export interface ConfiguracionDelSitio {

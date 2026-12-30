@@ -39,7 +39,7 @@ function mapearContacto(
 
 function mapearSeo(seo: ConfiguracionPayload['seo'] | undefined): SeoPorDefecto | null {
   if (!seo || !tieneTextos([seo.titulo, seo.descripcion])) return null
-  return { titulo: seo.titulo, descripcion: seo.descripcion }
+  return { titulo: seo.titulo, descripcion: seo.descripcion, imagen: aImagen(seo.imagen) }
 }
 
 // Devuelve null si falta un dato obligatorio: la estructura no se dibuja a medias.

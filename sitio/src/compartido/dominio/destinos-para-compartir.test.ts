@@ -4,7 +4,7 @@ import {
   REDES_PARA_COMPARTIR,
   abreOtraPestana,
   destinoParaCompartir,
-} from './compartir-publicacion'
+} from './destinos-para-compartir'
 
 const publicacion = {
   titulo: '¿Qué es el IGV? Guía & ejemplos',

@@ -1,20 +1,21 @@
 import { Icono } from '@/compartido/componentes/iconos/icono'
-
 import {
   REDES_PARA_COMPARTIR,
-  type PublicacionParaCompartir,
-} from '../dominio/compartir-publicacion'
+  type PaginaParaCompartir,
+} from '@/compartido/dominio/destinos-para-compartir'
+
 import { BotonCompartirNativo } from './boton-compartir-nativo'
 import { BotonCopiarEnlace } from './boton-copiar-enlace'
 import estilos from './compartir-publicacion.module.css'
 import { EnlaceParaCompartir, PRESENTACION_PARA_COMPARTIR } from './enlace-para-compartir'
 
 interface PropsDeCompartir {
-  publicacion: PublicacionParaCompartir
+  publicacion: PaginaParaCompartir
 }
 
-// Compartir, bajo el encabezado: en escritorio es un riel que acompaña la lectura; en pantallas
-// chicas, una fila. Los botones solo llevan ícono y su nombre va como texto oculto.
+// Compartir, bajo el encabezado de una publicación: en escritorio es un riel que acompaña la
+// lectura; en pantallas chicas, una fila. Los botones solo llevan ícono y su nombre va oculto.
+// El elemento que lo contiene debe ser `position: relative`.
 export function CompartirArriba({ publicacion }: PropsDeCompartir) {
   return (
     <nav className={estilos.riel} aria-label="Compartir esta publicación">
@@ -46,16 +47,23 @@ export function CompartirArriba({ publicacion }: PropsDeCompartir) {
   )
 }
 
-// Compartir, al cierre del artículo: los mismos destinos con su nombre a la vista.
-export function CompartirAlCierre({ publicacion }: PropsDeCompartir) {
+interface PropsDeCompartirAlCierre {
+  // Lo que se comparte: su título y su dirección absoluta.
+  pagina: PaginaParaCompartir
+  titulo: string
+  texto: string
+}
+
+// Compartir, al cierre de una página: los mismos destinos con su nombre a la vista.
+export function CompartirAlCierre({ pagina, titulo, texto }: PropsDeCompartirAlCierre) {
   return (
     <aside className={estilos.cierre} aria-labelledby="titulo-compartir">
-      <h2 id="titulo-compartir">¿Te sirvió esta publicación?</h2>
-      <p>Compártela con quien la necesite.</p>
+      <h2 id="titulo-compartir">{titulo}</h2>
+      <p>{texto}</p>
       <ul>
         {REDES_PARA_COMPARTIR.map((red) => (
           <li key={red}>
-            <EnlaceParaCompartir red={red} publicacion={publicacion} className={estilos.conTexto}>
+            <EnlaceParaCompartir red={red} publicacion={pagina} className={estilos.conTexto}>
               <Icono nombre={PRESENTACION_PARA_COMPARTIR[red].icono} />
               {PRESENTACION_PARA_COMPARTIR[red].nombre}
             </EnlaceParaCompartir>
@@ -63,7 +71,7 @@ export function CompartirAlCierre({ publicacion }: PropsDeCompartir) {
         ))}
         <li>
           <BotonCopiarEnlace
-            enlace={publicacion.url}
+            enlace={pagina.url}
             className={estilos.conTexto}
             claseCopiado={estilos.listo}
             conTexto

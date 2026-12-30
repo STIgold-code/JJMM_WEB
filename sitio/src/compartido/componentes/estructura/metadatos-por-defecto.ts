@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 
 import type { DatosDelSitio } from '@/compartido/aplicacion/obtener-datos-del-sitio'
+import { imagenDeTarjeta } from '@/compartido/dominio/imagen-de-tarjeta'
 
 const LOCALIDAD = 'es_PE'
 
@@ -12,6 +13,7 @@ const openGraphDelSitio = ({ marca, seo }: DatosDelSitio): Metadata['openGraph']
   locale: LOCALIDAD,
   title: seo.titulo,
   description: seo.descripcion,
+  ...(seo.imagen ? { images: [imagenDeTarjeta(seo.imagen)] } : {}),
 })
 
 // Metadatos que heredan todas las páginas públicas. `metadataBase` vuelve absolutas las URL

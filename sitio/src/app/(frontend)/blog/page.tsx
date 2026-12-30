@@ -1,6 +1,7 @@
-import type { Metadata } from 'next'
+import type { Metadata, ResolvingMetadata } from 'next'
 import { notFound } from 'next/navigation'
 
+import { conOpenGraphDelSitio } from '@/compartido/componentes/estructura/open-graph-del-sitio'
 import { ListadoDelBlog } from '@/modulos/blog/componentes/listado-del-blog'
 import { metadatosDelBlog } from '@/modulos/blog/componentes/metadatos-del-blog'
 import {
@@ -17,10 +18,14 @@ import type { PropsDeListado } from './parametros-de-ruta'
 
 const TODAS: ContextoDeListado = { tipo: 'todas' }
 
-export async function generateMetadata({ searchParams }: PropsDeListado): Promise<Metadata> {
+export async function generateMetadata(
+  { searchParams }: PropsDeListado,
+  padre: ResolvingMetadata,
+): Promise<Metadata> {
   const pagina = leerNumeroDePagina((await searchParams).pagina)
   const textos = await obtenerPaginaDelBlog()
-  return pagina && textos ? metadatosDelBlog(textos, pagina) : {}
+  if (!pagina || !textos) return {}
+  return conOpenGraphDelSitio(metadatosDelBlog(textos, pagina), await padre)
 }
 
 // /blog: publicaciones publicadas, las más recientes primero, nueve por página (?pagina=N).

@@ -23,7 +23,7 @@ const SITIO: DatosDelSitio = {
     textoDelBotonFlotante: 'Escríbenos',
   }),
   redes: [{ red: 'facebook', url: 'https://www.facebook.com/EstudioContableJJMM/' }],
-  seo: { titulo: 'JJMM', descripcion: 'Estudio contable' },
+  seo: { titulo: 'JJMM', descripcion: 'Estudio contable', imagen: null },
 }
 
 const SEDE = prepararSede({

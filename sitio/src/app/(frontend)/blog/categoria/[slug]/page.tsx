@@ -1,6 +1,7 @@
-import type { Metadata } from 'next'
+import type { Metadata, ResolvingMetadata } from 'next'
 import { notFound } from 'next/navigation'
 
+import { conOpenGraphDelSitio } from '@/compartido/componentes/estructura/open-graph-del-sitio'
 import { ListadoDelBlog } from '@/modulos/blog/componentes/listado-del-blog'
 import { metadatosDeListado } from '@/modulos/blog/componentes/metadatos-del-blog'
 import {
@@ -22,18 +23,22 @@ async function leerRuta({ params, searchParams }: PropsDeListadoConSlug) {
   return { slug, pagina: leerNumeroDePagina(busqueda.pagina) }
 }
 
-export async function generateMetadata(props: PropsDeListadoConSlug): Promise<Metadata> {
+export async function generateMetadata(
+  props: PropsDeListadoConSlug,
+  padre: ResolvingMetadata,
+): Promise<Metadata> {
   const { slug, pagina } = await leerRuta(props)
   const resultado = pagina ? await listarPorCategoria(slug, pagina) : null
   if (!pagina || !resultado) return {}
   const { nombre } = resultado.categoria
   const rutaBase = rutaDeCategoria(resultado.categoria.slug)
-  return metadatosDeListado({
+  const metadatos = metadatosDeListado({
     titulo: `${PREFIJO_DEL_TITULO}: ${nombre}`,
     descripcion: null,
     rutaBase,
     pagina,
   })
+  return conOpenGraphDelSitio(metadatos, await padre)
 }
 
 // /blog/categoria/<slug>: publicaciones publicadas de una categoría.

@@ -1,6 +1,8 @@
-import type { Metadata } from 'next'
+import type { Metadata, ResolvingMetadata } from 'next'
 import { notFound } from 'next/navigation'
 
+import { conOpenGraphDelSitio } from '@/compartido/componentes/estructura/open-graph-del-sitio'
+import { urlDelSitio } from '@/compartido/infraestructura/url-del-sitio-configurada'
 import { ExploradorDelCatalogo } from '@/modulos/codigo-de-producto/componentes/explorador-del-catalogo'
 import { metadatosDelNivel } from '@/modulos/codigo-de-producto/componentes/metadatos-del-buscador'
 import {
@@ -15,6 +17,7 @@ import {
   leerParametrosDelBuscador,
   type ValoresDeLaUrl,
 } from '@/modulos/codigo-de-producto/dominio/paginado'
+import { NOMBRE_DEL_BUSCADOR, rutaDeNivel } from '@/modulos/codigo-de-producto/dominio/rutas'
 
 import { DatosEstructuradosDelBuscador } from '../datos-estructurados-del-buscador'
 
@@ -31,9 +34,12 @@ async function leerVista({ params, searchParams }: PropsDelNivel) {
   return explorarCatalogo(nivel, cantidad)
 }
 
-export async function generateMetadata(props: PropsDelNivel): Promise<Metadata> {
+export async function generateMetadata(
+  props: PropsDelNivel,
+  padre: ResolvingMetadata,
+): Promise<Metadata> {
   const vista = await leerVista(props)
-  return vista ? metadatosDelNivel(vista) : {}
+  return vista ? conOpenGraphDelSitio(metadatosDelNivel(vista), await padre) : {}
 }
 
 // /blog/herramientas/codigo-de-producto-sunat/<clave>: un segmento, una familia o una clase (S4).
@@ -50,6 +56,10 @@ export default async function PaginaDeNivel(props: PropsDelNivel) {
         estado=""
         whatsapp={marco.whatsapp}
         descripcion={descripcion}
+        paraCompartir={{
+          titulo: `${NOMBRE_DEL_BUSCADOR} ${vista.clave}: ${vista.titulo}`,
+          url: new URL(rutaDeNivel(vista.clave), urlDelSitio()).href,
+        }}
       >
         <ExploradorDelCatalogo vista={vista} />
       </PaginaDelBuscador>

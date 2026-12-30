@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 
 import type { Imagen } from '@/compartido/dominio/imagen'
+import { imagenDeTarjeta } from '@/compartido/dominio/imagen-de-tarjeta'
 
 import type { DetalleDePublicacion, PaginaDelBlog } from '../dominio/publicacion'
 import { RUTA_DEL_BLOG, rutaDePagina, rutaDePublicacion } from '../dominio/rutas-del-blog'
@@ -44,10 +45,7 @@ export function metadatosDelBlog(pagina: PaginaDelBlog, numero: number): Metadat
   })
 }
 
-const imagenesDe = (imagen: Imagen | null) =>
-  imagen
-    ? [{ url: imagen.url, width: imagen.ancho, height: imagen.alto, alt: imagen.alt }]
-    : undefined
+const imagenesDe = (imagen: Imagen | null) => (imagen ? [imagenDeTarjeta(imagen)] : undefined)
 
 export function metadatosDePublicacion(publicacion: DetalleDePublicacion<unknown>): Metadata {
   const titulo = publicacion.seo.titulo ?? publicacion.titulo

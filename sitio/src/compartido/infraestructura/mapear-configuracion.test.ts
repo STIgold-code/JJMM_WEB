@@ -32,7 +32,7 @@ const GUARDADA: ConfiguracionPayload = {
     textoDelBotonFlotante: 'Escríbenos',
   },
   redesSociales: [{ red: 'facebook', url: 'https://www.facebook.com/jjmm', id: 'a' }],
-  seo: { titulo: 'JJMM | Estudio Contable', descripcion: 'Outsourcing contable.' },
+  seo: { titulo: 'JJMM | Estudio Contable', descripcion: 'Outsourcing contable.', imagen: LOGO },
 }
 
 describe('mapearConfiguracion', () => {
@@ -48,7 +48,11 @@ describe('mapearConfiguracion', () => {
       },
       contacto: GUARDADA.contacto,
       redes: [{ red: 'facebook', url: 'https://www.facebook.com/jjmm' }],
-      seo: { titulo: 'JJMM | Estudio Contable', descripcion: 'Outsourcing contable.' },
+      seo: {
+        titulo: 'JJMM | Estudio Contable',
+        descripcion: 'Outsourcing contable.',
+        imagen: { url: LOGO.url, alt: LOGO.alt, ancho: 223, alto: 125 },
+      },
     })
   })
 

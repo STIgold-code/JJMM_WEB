@@ -4,7 +4,7 @@ import { useSyncExternalStore } from 'react'
 
 import { Icono } from '@/compartido/componentes/iconos/icono'
 
-import type { PublicacionParaCompartir } from '../dominio/compartir-publicacion'
+import type { PaginaParaCompartir } from '@/compartido/dominio/destinos-para-compartir'
 
 // La capacidad del navegador no cambia durante la visita: no hay nada a qué suscribirse.
 const sinSuscripcion = () => () => undefined
@@ -12,7 +12,7 @@ const hayMenuDelSistema = () => typeof navigator.share === 'function'
 const enElServidor = () => false
 
 interface PropsBotonCompartirNativo {
-  publicacion: PublicacionParaCompartir
+  publicacion: PaginaParaCompartir
   className: string | undefined
 }
 

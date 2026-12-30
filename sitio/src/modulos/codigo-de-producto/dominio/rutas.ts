@@ -30,4 +30,8 @@ export function rutaConConsulta(ruta: string, { q, cantidad, ancla }: Consulta):
 
 export const rutaDeBusqueda = (q: string): string => rutaConConsulta(RUTA_DEL_BUSCADOR, { q })
 
+// Título con el que se comparte una búsqueda: «Código de producto SUNAT: gaseosa».
+export const tituloDeBusqueda = (q: string): string =>
+  q ? `${NOMBRE_DEL_BUSCADOR}: ${q}` : NOMBRE_DEL_BUSCADOR
+
 export const idDeResultado = (posicion: number): string => `resultado-${posicion}`

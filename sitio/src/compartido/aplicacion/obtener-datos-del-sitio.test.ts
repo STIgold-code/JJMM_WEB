@@ -21,7 +21,7 @@ const CONFIGURACION: ConfiguracionDelSitio = {
     textoDelBotonFlotante: 'Escríbenos',
   },
   redes: [],
-  seo: { titulo: 'JJMM', descripcion: 'Estudio contable.' },
+  seo: { titulo: 'JJMM', descripcion: 'Estudio contable.', imagen: null },
 }
 
 const repositorioCon = (valor: ConfiguracionDelSitio | null): RepositorioConfiguracion => ({
