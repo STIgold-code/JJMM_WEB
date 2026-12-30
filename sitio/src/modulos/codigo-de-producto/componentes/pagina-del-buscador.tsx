@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react'
 
+import { AvisoDeCopia } from '@/compartido/componentes/aviso-de-copia'
 import type { MigaVisible } from '@/modulos/blog/dominio/migas-del-blog'
 
 import type { DescripcionDelCatalogo } from '../aplicacion/describir-catalogo'
-import { AvisoDeCopia } from './aviso-de-copia'
 import { CierreDelBuscador } from './cierre-del-buscador'
 import { ComoSeLeeElCodigo } from './como-se-lee-el-codigo'
 import { EncabezadoDelBuscador } from './encabezado-del-buscador'

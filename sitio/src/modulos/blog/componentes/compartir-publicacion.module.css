@@ -1,0 +1,287 @@
+/* Compartir una publicación (maqueta: mockup/compartir-publicacion.html). */
+
+.riel {
+  margin-bottom: 1.75rem;
+}
+
+.fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.6rem;
+}
+
+.fila ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.fila li {
+  position: relative;
+}
+
+.rotulo {
+  font-family: var(--titulo);
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--tinta-suave);
+}
+
+.rotulo svg {
+  display: none;
+}
+
+.accion {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1.5px solid var(--linea);
+  border-radius: 50%;
+  background: var(--blanco);
+  color: var(--azul-noche);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.2s var(--salida),
+    color 0.2s var(--salida),
+    border-color 0.2s var(--salida),
+    transform 0.2s var(--salida);
+}
+
+.accion svg,
+.conTexto svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.accion:hover,
+.accion.listo {
+  border-color: var(--azul-noche);
+  background: var(--azul-noche);
+  color: var(--amarillo);
+}
+
+.accion:hover {
+  transform: translateY(-2px);
+}
+
+.accion:active {
+  transform: none;
+}
+
+/* Menú del sistema: solo en pantallas chicas (el botón no existe si el navegador no lo ofrece). */
+.nativo {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.3rem 1.1rem;
+  border: 0;
+  border-radius: 2rem;
+  background: var(--azul-noche);
+  color: var(--blanco);
+  font: 600 0.95rem var(--titulo);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.nativo svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+@media (max-width: 63.99rem) {
+  .nativo {
+    display: inline-flex;
+  }
+
+  /* Con el menú del sistema a mano, arriba quedan WhatsApp y copiar: el resto está en ese menú
+     y al cierre. */
+  .fila:has(.nativo) .rotulo,
+  .fila:has(.nativo) li:has([data-red]:not([data-red='whatsapp'])) {
+    display: none;
+  }
+}
+
+/* Escritorio: una cápsula fija a la izquierda del artículo, que termina donde termina él. */
+@media (min-width: 64rem) {
+  .riel {
+    position: absolute;
+    top: 3rem;
+    bottom: 3.5rem;
+    right: calc(100% - var(--borde) + 1.75rem);
+    margin: 0;
+  }
+
+  .fila {
+    position: sticky;
+    top: calc(var(--alto-cabecera) + 1.5rem);
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 0.3rem;
+    padding: 0.3rem;
+    border: 1px solid var(--linea);
+    border-radius: 2rem;
+    background: var(--blanco);
+    box-shadow:
+      0 1px 2px rgb(15 51 84 / 0.06),
+      0 12px 28px rgb(15 51 84 / 0.12);
+  }
+
+  .fila ul {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 0.15rem;
+  }
+
+  .rotulo {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: var(--azul-noche);
+    color: var(--amarillo);
+  }
+
+  .rotulo svg {
+    display: block;
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+
+  .rotulo span {
+    display: none;
+  }
+
+  .accion {
+    border-color: transparent;
+    background: none;
+    color: var(--azul-hondo);
+  }
+
+  .accion:hover {
+    border-color: var(--amarillo);
+    background: var(--amarillo);
+    color: var(--azul-noche);
+    transform: scale(1.06);
+  }
+
+  /* Copiar no es una red: va separado por una línea. */
+  .aparte {
+    margin-top: 0.3rem;
+    padding-top: 0.3rem;
+  }
+
+  .aparte::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0.6rem;
+    right: 0.6rem;
+    border-top: 1px solid var(--linea);
+  }
+
+  /* Nombre del botón al pasar el cursor o al enfocarlo. */
+  .accion::after {
+    content: attr(data-nombre);
+    position: absolute;
+    left: calc(100% + 0.6rem);
+    top: 50%;
+    z-index: 1;
+    translate: -0.25rem -50%;
+    padding: 0.3rem 0.7rem;
+    border-radius: 0.4rem;
+    background: var(--azul-noche);
+    color: var(--blanco);
+    font: 600 0.8rem var(--texto);
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      opacity 0.15s,
+      translate 0.2s var(--salida);
+  }
+
+  .accion:is(:hover, :focus-visible)::after {
+    opacity: 1;
+    translate: 0 -50%;
+  }
+}
+
+/* Cierre del artículo */
+.cierre {
+  margin-top: 3rem;
+  padding: 1.5rem;
+  border: 1px solid var(--linea);
+  border-radius: 0.9rem;
+  background: var(--gris);
+}
+
+.cierre h2 {
+  font-size: 1.4rem;
+  color: var(--azul-noche);
+}
+
+.cierre p {
+  margin-top: 0.25rem;
+  font-size: 0.975rem;
+  color: var(--tinta-suave);
+}
+
+.cierre ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.1rem;
+}
+
+.conTexto {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.3rem 1.1rem 0.3rem 0.9rem;
+  border: 1.5px solid var(--linea);
+  border-radius: 2rem;
+  background: var(--blanco);
+  color: var(--azul-noche);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.2s var(--salida),
+    color 0.2s var(--salida),
+    border-color 0.2s var(--salida);
+}
+
+.conTexto:hover,
+.conTexto.listo {
+  border-color: var(--azul-noche);
+  background: var(--azul-noche);
+  color: var(--blanco);
+}
+
+.conTexto:hover svg,
+.conTexto.listo svg {
+  color: var(--amarillo);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accion,
+  .accion::after,
+  .conTexto {
+    transition: none;
+  }
+
+  .accion:hover {
+    transform: none;
+  }
+}

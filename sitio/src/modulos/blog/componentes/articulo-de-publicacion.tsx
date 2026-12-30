@@ -1,11 +1,13 @@
 import Image from 'next/image'
 import type { ReactNode } from 'react'
 
+import { AvisoDeCopia } from '@/compartido/componentes/aviso-de-copia'
 import type { Imagen } from '@/compartido/dominio/imagen'
 
 import type { MigaVisible } from '../dominio/migas-del-blog'
 import type { Etiqueta } from '../dominio/publicacion'
 import estilos from './articulo-de-publicacion.module.css'
+import { CompartirAlCierre, CompartirArriba } from './compartir-publicacion'
 import { EtiquetasDePublicacion } from './etiquetas-de-publicacion'
 import { FechaDePublicacion } from './fecha-de-publicacion'
 import { MigasDelBlog } from './migas-del-blog'
@@ -18,6 +20,8 @@ interface PropsArticuloDePublicacion {
   migas: readonly MigaVisible[]
   etiquetas: readonly Etiqueta[]
   fechaDePublicacion: string
+  // Dirección absoluta de la publicación: lo que se comparte.
+  urlParaCompartir: string
   // Contenido enriquecido ya dibujado por la ruta.
   children: ReactNode
 }
@@ -25,6 +29,7 @@ interface PropsArticuloDePublicacion {
 // Detalle de una publicación: migas, encabezado, imagen principal y contenido.
 export function ArticuloDePublicacion(props: PropsArticuloDePublicacion) {
   const { titulo, extracto, imagen, migas, etiquetas, fechaDePublicacion, children } = props
+  const paraCompartir = { titulo, url: props.urlParaCompartir }
   return (
     <article className={`${estilos.articulo} contenedor`}>
       <header className={estilos.encabezado}>
@@ -36,6 +41,7 @@ export function ArticuloDePublicacion(props: PropsArticuloDePublicacion) {
         <p className={estilos.extracto}>{extracto}</p>
         <EtiquetasDePublicacion etiquetas={etiquetas} />
       </header>
+      <CompartirArriba publicacion={paraCompartir} />
       {imagen ? (
         <Image
           className={estilos.imagen}
@@ -50,6 +56,8 @@ export function ArticuloDePublicacion(props: PropsArticuloDePublicacion) {
       ) : null}
       {/* Sin aparición al hacer scroll: el texto puede ser el LCP y se ve de inmediato. */}
       <div className={estilos.contenido}>{children}</div>
+      <CompartirAlCierre publicacion={paraCompartir} />
+      <AvisoDeCopia />
     </article>
   )
 }

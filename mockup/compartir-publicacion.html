@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Maqueta · Compartir una publicación del blog · JJMM</title>
+<style>
+@font-face{font-family:"Oswald";font-weight:200 700;font-display:swap;src:url("fonts/oswald-latin.woff2") format("woff2")}
+@font-face{font-family:"Open Sans";font-weight:300 800;font-display:swap;src:url("fonts/open-sans-latin.woff2") format("woff2")}
+
+:root{
+  --azul:#1d629c;--azul-hondo:#154771;--azul-noche:#0f3354;--cielo:#eaf1f8;
+  --amarillo:#feee00;--amarillo-hondo:#e6d600;--gris:#f4f6f9;--linea:#dbe3ec;
+  --blanco:#fff;--tinta:#1f2d3d;--tinta-suave:#4b5b6d;--sobre-azul:#dbe8f5;
+  --whatsapp:#25d366;--sobre-whatsapp:#0b2e17;
+  --titulo:"Oswald","Arial Narrow",sans-serif;--texto:"Open Sans",system-ui,sans-serif;
+  --ancho:73rem;--borde:clamp(1rem,4vw,2.5rem);
+  --salida:cubic-bezier(.16,1,.3,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--texto);font-size:1.0625rem;line-height:1.65;color:var(--tinta);background:var(--blanco)}
+::selection{background:var(--amarillo);color:var(--azul-noche)}
+img,svg{max-width:100%;display:block}
+a{color:var(--azul);text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--azul);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--titulo);font-weight:600;line-height:1.12;margin:0;text-wrap:balance;letter-spacing:.01em}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+button{font:inherit;color:inherit}
+.contenedor{max-width:var(--ancho);margin-inline:auto;padding-inline:var(--borde)}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.trazo{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.relleno{fill:currentColor}
+
+/* Franja y notas de maqueta: no forman parte del diseño */
+.maqueta{background:var(--tinta);color:var(--blanco);font-size:.85rem;padding:.45rem var(--borde);text-align:center}
+.maqueta strong{color:var(--amarillo)}
+
+/* Cabecera del sitio, resumida */
+.cabecera{position:sticky;top:0;z-index:50;background:var(--blanco);border-bottom:1px solid var(--linea)}
+.cabecera .fila{display:flex;align-items:center;gap:1.5rem;min-height:5.25rem}
+.marca{margin-right:auto}
+.marca img{height:3.7rem;width:auto}
+.menu{display:none;gap:1.6rem;font-family:var(--titulo);font-size:1.05rem;letter-spacing:.04em;text-transform:uppercase}
+.menu a{color:var(--azul-noche);text-decoration:none;padding-block:.4rem;border-bottom:3px solid transparent}
+.menu a[aria-current]{border-bottom-color:var(--amarillo)}
+@media (min-width:60rem){.menu{display:flex}}
+
+/* Artículo: igual que el del sitio */
+.articulo{position:relative;max-width:calc(48rem + 2 * var(--borde));padding-block:3rem 3.5rem}
+.encabezado{display:grid;gap:.9rem;margin-bottom:1.5rem}
+.migas{display:flex;gap:.4rem;font-size:.9rem;color:var(--tinta-suave)}
+.encabezado h1{font-size:clamp(2rem,5vw,2.9rem);color:var(--azul-noche)}
+.datos{font-size:.9rem;color:var(--tinta-suave)}
+.extracto{font-size:1.15rem;color:var(--tinta-suave)}
+.etiquetas{display:flex;flex-wrap:wrap;gap:.4rem}
+.etiqueta{display:inline-flex;align-items:center;min-height:1.75rem;padding:.15rem .75rem;border-radius:1rem;font-size:.85rem;font-weight:600;color:var(--blanco);background:var(--azul);text-decoration:none}
+.imagen{width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;margin-bottom:2.25rem;border-radius:.9rem}
+.contenido{font-size:1.075rem;line-height:1.8}
+.contenido > * + *{margin-top:1.1rem}
+.contenido h2{margin-top:2.25rem;font-size:1.75rem;color:var(--azul-noche)}
+.contenido blockquote{margin-inline:0;padding:.75rem 1.25rem;border-left:4px solid var(--amarillo);background:var(--cielo)}
+
+/* ───── Compartir: lo nuevo ───── */
+.compartir{margin-bottom:1.75rem}
+.compartir .rotulo svg{display:none}
+.compartir .rotulo{font-family:var(--titulo);font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;color:var(--tinta-suave)}
+.compartir .fila{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .6rem}
+.compartir ul{display:flex;flex-wrap:wrap;gap:.5rem}
+.compartir li{position:relative}
+
+.accion{display:grid;place-items:center;width:2.75rem;height:2.75rem;padding:0;border:1.5px solid var(--linea);border-radius:50%;background:var(--blanco);color:var(--azul-noche);text-decoration:none;cursor:pointer;transition:background-color .2s var(--salida),color .2s var(--salida),border-color .2s var(--salida),transform .2s var(--salida)}
+.accion svg{width:1.25rem;height:1.25rem}
+.accion:hover{background:var(--azul-noche);border-color:var(--azul-noche);color:var(--amarillo);transform:translateY(-2px)}
+.accion:active{transform:none}
+.accion.listo{background:var(--azul-noche);border-color:var(--azul-noche);color:var(--amarillo)}
+
+/* Botón del menú nativo: solo en pantallas chicas y si el navegador lo ofrece */
+.nativo{display:none;align-items:center;gap:.5rem;min-height:2.75rem;padding:.3rem 1.1rem;border:0;border-radius:2rem;background:var(--azul-noche);color:var(--blanco);font-family:var(--titulo);font-weight:600;font-size:.95rem;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.nativo svg{width:1.15rem;height:1.15rem}
+@media (max-width:63.99rem){
+  .nativo.disponible{display:inline-flex}
+  /* Con el menú del sistema a mano, arriba quedan solo los dos atajos más usados: el resto está en ese menú y al cierre */
+  .fila:has(.nativo.disponible) .rotulo,
+  .fila:has(.nativo.disponible) li:has([data-red]:not([data-red="whatsapp"])){display:none}
+}
+
+/* Escritorio: riel vertical que acompaña la lectura */
+@media (min-width:64rem){
+  .compartir.riel{position:absolute;top:3rem;bottom:3.5rem;right:calc(100% - var(--borde) + 1.75rem);margin:0}
+  /* Una sola cápsula: cabeza azul noche con el ícono de compartir y las redes dentro */
+  .compartir.riel .fila{position:sticky;top:7rem;flex-direction:column;flex-wrap:nowrap;gap:.3rem;padding:.3rem;border:1px solid var(--linea);border-radius:2rem;background:var(--blanco);box-shadow:0 1px 2px rgb(15 51 84 / .06),0 12px 28px rgb(15 51 84 / .12)}
+  .compartir.riel ul{flex-direction:column;flex-wrap:nowrap;gap:.15rem}
+  .compartir.riel .rotulo{display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:50%;background:var(--azul-noche);color:var(--amarillo)}
+  .compartir.riel .rotulo svg{display:block;width:1.15rem;height:1.15rem}
+  .compartir.riel .rotulo span{display:none}
+  .compartir.riel .accion{border-color:transparent;background:none;color:var(--azul-hondo)}
+  .compartir.riel .accion:hover{background:var(--amarillo);border-color:var(--amarillo);color:var(--azul-noche);transform:scale(1.06)}
+  .compartir.riel .accion.listo{background:var(--azul-noche);border-color:var(--azul-noche);color:var(--amarillo)}
+  /* Copiar no es una red: va separado por una línea */
+  .compartir.riel li:last-child{margin-top:.3rem;padding-top:.3rem}
+  .compartir.riel li:last-child::before{content:"";position:absolute;top:0;left:.6rem;right:.6rem;border-top:1px solid var(--linea)}
+  /* Nombre de cada botón al pasar el cursor o al enfocarlo */
+  .compartir.riel .accion::after{content:attr(data-nombre);position:absolute;left:calc(100% + .6rem);top:50%;translate:-.25rem -50%;padding:.3rem .7rem;border-radius:.4rem;background:var(--azul-noche);color:var(--blanco);font:600 .8rem var(--texto);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s,translate .2s var(--salida)}
+  .compartir.riel .accion:is(:hover,:focus-visible)::after{opacity:1;translate:0 -50%}
+}
+
+/* Cierre del artículo */
+.cierre{margin-top:3rem;padding:1.5rem;border:1px solid var(--linea);border-radius:.9rem;background:var(--gris)}
+.cierre h2{font-size:1.4rem;color:var(--azul-noche)}
+.cierre p{margin-top:.25rem;color:var(--tinta-suave);font-size:.975rem}
+.cierre ul{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.1rem}
+.con-texto{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.3rem 1.1rem .3rem .9rem;border:1.5px solid var(--linea);border-radius:2rem;background:var(--blanco);color:var(--azul-noche);font-weight:600;font-size:.95rem;text-decoration:none;cursor:pointer;transition:background-color .2s var(--salida),color .2s var(--salida),border-color .2s var(--salida)}
+.con-texto svg{width:1.15rem;height:1.15rem}
+.con-texto:hover,.con-texto.listo{background:var(--azul-noche);border-color:var(--azul-noche);color:var(--blanco)}
+.con-texto:hover svg,.con-texto.listo svg{color:var(--amarillo)}
+
+/* Aviso al copiar */
+.aviso{position:fixed;left:50%;bottom:1.5rem;z-index:80;translate:-50% 1rem;display:flex;align-items:center;gap:.5rem;padding:.7rem 1.2rem;border-radius:2rem;background:var(--azul-noche);color:var(--blanco);font-weight:600;font-size:.95rem;box-shadow:0 10px 28px rgb(15 51 84 / .35);opacity:0;pointer-events:none;transition:opacity .2s,translate .3s var(--salida)}
+.aviso svg{width:1.1rem;height:1.1rem;color:var(--amarillo)}
+.aviso.visible{opacity:1;translate:-50% 0}
+
+/* Botón flotante del sitio (ya existe): contacto con el estudio */
+.flotante{position:fixed;right:1rem;bottom:1rem;z-index:70;display:flex;align-items:center;gap:.6rem;height:3.6rem;padding:0 1.4rem 0 1.1rem;border-radius:2rem;background:var(--whatsapp);color:var(--sobre-whatsapp);font:600 1.05rem var(--titulo);letter-spacing:.05em;text-transform:uppercase;text-decoration:none;box-shadow:0 8px 20px rgb(11 46 23 / .3)}
+.flotante svg{width:1.6rem;height:1.6rem}
+@media (max-width:45.99rem){.flotante{width:3.6rem;padding:0;justify-content:center}.flotante span{display:none}}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Notas de la maqueta */
+.notas{background:var(--tinta);color:var(--sobre-azul);padding-block:2.5rem 6rem;font-size:.95rem}
+.notas h2{color:var(--amarillo);font-size:1.3rem;margin-bottom:1rem}
+.notas .dos{display:grid;gap:2rem}
+@media (min-width:56rem){.notas .dos{grid-template-columns:1fr 22rem}}
+.notas li{padding-left:1.1rem;position:relative}
+.notas li + li{margin-top:.6rem}
+.notas li::before{content:"";position:absolute;left:0;top:.65em;width:.4rem;height:.4rem;border-radius:50%;background:var(--amarillo)}
+.notas strong{color:var(--blanco)}
+.tarjeta{border-radius:.75rem;overflow:hidden;background:#e7ffdb;color:#111b21;padding:.3rem}
+.tarjeta .previa{border-radius:.55rem;overflow:hidden;background:#d1f4cc}
+.tarjeta img{width:100%;aspect-ratio:1200/630;object-fit:cover}
+.tarjeta .texto{padding:.5rem .7rem .6rem}
+.tarjeta .t{font-weight:600;font-size:.9rem;line-height:1.3}
+.tarjeta .d{font-size:.8rem;line-height:1.35;color:#54656f;margin-top:.15rem}
+.tarjeta .h{font-size:.75rem;color:#54656f;margin-top:.25rem}
+.tarjeta .url{padding:.4rem .5rem .2rem;font-size:.85rem;color:#027eb5;overflow-wrap:anywhere}
+.notas figcaption{margin-top:.6rem;font-size:.85rem}
+</style>
+</head>
+<body>
+
+<div class="maqueta"><strong>Maqueta</strong> · Compartir una publicación. El texto y la imagen del artículo son de ejemplo. Achica la ventana para ver la versión de celular.</div>
+
+<header class="cabecera">
+  <div class="contenedor fila">
+    <a class="marca" href="#"><img src="img/logo-jjmm.png" alt="JJMM, Mariñas &amp; Asociados, Estudio Contable: inicio" width="223" height="125"></a>
+    <nav class="menu" aria-label="Principal">
+      <a href="#">Nosotros</a><a href="#">Servicios</a><a href="#">Planes</a><a href="#" aria-current="page">Blog</a><a href="#">Contáctanos</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<article class="articulo contenedor">
+  <header class="encabezado">
+    <p class="migas"><a href="#">Blog</a><span aria-hidden="true">›</span><a href="#">Facturación electrónica</a></p>
+    <h1>Título de una publicación del blog (ejemplo)</h1>
+    <p class="datos">30 de diciembre de 2026</p>
+    <p class="extracto">Extracto de ejemplo: una o dos líneas que resumen la publicación y que también salen en la vista previa al compartirla.</p>
+    <div class="etiquetas"><a class="etiqueta" href="#">SUNAT</a><a class="etiqueta" href="#">Comprobantes</a></div>
+  </header>
+
+  <!-- Compartir, arriba: riel vertical en escritorio, fila bajo el encabezado en celular -->
+  <nav class="compartir riel" aria-label="Compartir esta publicación">
+    <div class="fila">
+      <span class="rotulo" aria-hidden="true"><svg class="trazo" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span>Compartir</span></span>
+      <button class="nativo" type="button" data-nativo>
+        <svg class="trazo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+        Compartir
+      </button>
+      <ul>
+        <li><a class="accion" data-red="whatsapp" data-nombre="WhatsApp" target="_blank" rel="noopener">
+          <svg class="relleno" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+          <span class="oculto">Compartir por WhatsApp (se abre en una pestaña nueva)</span></a></li>
+        <li><a class="accion" data-red="facebook" data-nombre="Facebook" target="_blank" rel="noopener">
+          <svg class="relleno" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-facebook"/></svg>
+          <span class="oculto">Compartir en Facebook (se abre en una pestaña nueva)</span></a></li>
+        <li><a class="accion" data-red="x" data-nombre="X" target="_blank" rel="noopener">
+          <svg class="relleno" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>
+          <span class="oculto">Compartir en X (se abre en una pestaña nueva)</span></a></li>
+        <li><a class="accion" data-red="linkedin" data-nombre="LinkedIn" target="_blank" rel="noopener">
+          <svg class="relleno" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-linkedin"/></svg>
+          <span class="oculto">Compartir en LinkedIn (se abre en una pestaña nueva)</span></a></li>
+        <li><a class="accion" data-red="correo" data-nombre="Correo">
+          <svg class="trazo" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-correo"/></svg>
+          <span class="oculto">Enviar por correo</span></a></li>
+        <li><button class="accion" type="button" data-copiar data-nombre="Copiar enlace">
+          <svg class="trazo" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-enlace"/></svg>
+          <span class="oculto">Copiar enlace</span></button></li>
+      </ul>
+    </div>
+  </nav>
+
+  <img class="imagen" src="img/hero-plan.webp" alt="" width="1200" height="630">
+
+  <div class="contenido">
+    <p>Este es un texto de ejemplo para la maqueta. Su única función es dar largo al artículo y mostrar cómo los botones de compartir acompañan la lectura en una pantalla grande.</p>
+    <p>En escritorio, el riel de la izquierda queda fijo mientras bajas. En celular no flota nada: los botones van en una fila bajo el encabezado y se repiten al final.</p>
+    <h2>Subtítulo de ejemplo</h2>
+    <p>Otro párrafo de relleno. El contenido real de cada publicación se escribe desde el panel y no cambia con esta mejora: los botones se agregan alrededor del artículo, no dentro del texto.</p>
+    <blockquote><p>Cita de ejemplo, con el estilo que ya tiene el blog.</p></blockquote>
+    <p>Más texto de relleno para poder desplazarse. Al pasar el cursor por un botón del riel aparece su nombre; con el teclado, al enfocarlo.</p>
+    <h2>Otro subtítulo de ejemplo</h2>
+    <p>Prueba «Copiar enlace»: el botón cambia a un visto y aparece un aviso breve abajo, que también se anuncia a los lectores de pantalla.</p>
+    <p>Último párrafo de relleno antes del cierre, donde los mismos botones aparecen con su nombre escrito para quien llegó hasta el final.</p>
+  </div>
+
+  <!-- Compartir, al cierre: con nombre visible -->
+  <aside class="cierre" aria-labelledby="titulo-cierre">
+    <h2 id="titulo-cierre">¿Te sirvió esta publicación?</h2>
+    <p>Compártela con quien la necesite.</p>
+    <ul>
+      <li><a class="con-texto" data-red="whatsapp" target="_blank" rel="noopener"><svg class="relleno" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp<span class="oculto"> (se abre en una pestaña nueva)</span></a></li>
+      <li><a class="con-texto" data-red="facebook" target="_blank" rel="noopener"><svg class="relleno" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-facebook"/></svg>Facebook<span class="oculto"> (se abre en una pestaña nueva)</span></a></li>
+      <li><a class="con-texto" data-red="x" target="_blank" rel="noopener"><svg class="relleno" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>X<span class="oculto"> (se abre en una pestaña nueva)</span></a></li>
+      <li><a class="con-texto" data-red="linkedin" target="_blank" rel="noopener"><svg class="relleno" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn<span class="oculto"> (se abre en una pestaña nueva)</span></a></li>
+      <li><a class="con-texto" data-red="correo"><svg class="trazo" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-correo"/></svg>Correo</a></li>
+      <li><button class="con-texto" type="button" data-copiar><svg class="trazo" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-enlace"/></svg><span data-texto>Copiar enlace</span></button></li>
+    </ul>
+  </aside>
+</article>
+</main>
+
+<a class="flotante" href="#" aria-label="Escríbenos por WhatsApp">
+  <svg class="relleno" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp"/></svg><span>Escríbenos</span>
+</a>
+
+<div class="aviso" role="status" aria-live="polite" data-aviso>
+  <svg class="trazo" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-visto"/></svg><span data-aviso-texto></span>
+</div>
+
+<section class="notas" aria-label="Notas de la maqueta">
+  <div class="contenedor dos">
+    <div>
+      <h2>Notas de la maqueta (no forman parte del diseño)</h2>
+      <ul>
+        <li><strong>Escritorio (desde 1024 px):</strong> riel vertical fijo a la izquierda del artículo. Termina donde termina el artículo, así no pisa el pie.</li>
+        <li><strong>Celular y tableta:</strong> fila bajo el encabezado, sin nada flotante. Si el teléfono lo ofrece, sale el botón «Compartir» (abre el menú del sistema) con WhatsApp y copiar enlace al lado; si no, los cinco botones.</li>
+        <li><strong>Cierre:</strong> los mismos botones con su nombre escrito, en todas las pantallas.</li>
+        <li><strong>Dos WhatsApp distintos:</strong> el verde flotante escribe al estudio; el del riel, en azul, comparte la publicación.</li>
+        <li><strong>Redes:</strong> WhatsApp, Facebook, X, LinkedIn, correo y copiar enlace. Sin contadores.</li>
+        <li><strong>Medición:</strong> en esta maqueta los enlaces llevan su origen (<code>utm_source</code>). En el sitio se comparten limpios: hoy no hay analítica que lea esa marca.</li>
+        <li><strong>Sin terceros:</strong> son enlaces comunes. No se carga ningún script de las redes.</li>
+      </ul>
+    </div>
+    <figure style="margin:0">
+      <div class="tarjeta">
+        <div class="previa">
+          <img src="img/hero-plan.webp" alt="">
+          <div class="texto">
+            <p class="t">Título de una publicación del blog (ejemplo)</p>
+            <p class="d">Extracto de ejemplo: una o dos líneas que resumen la publicación…</p>
+            <p class="h">jjmm.com.pe</p>
+          </div>
+        </div>
+        <p class="url">https://jjmm.com.pe/blog/ejemplo</p>
+      </div>
+      <figcaption>Así debería verse en un chat de WhatsApp: imagen de 1200 × 630, título y extracto. Sale de los metadatos de la publicación, no de los botones.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></symbol>
+  <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.6 1.6-1.6h1.7V4.3c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.3v2.3H7.4V14h2.8v8z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.05c.53-1 1.83-1.9 3.75-1.9 4 0 4.4 2.5 4.4 5.9V21h-4v-5c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V21h-4z"/></symbol>
+  <symbol id="i-correo" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-enlace" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+  <symbol id="i-visto" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+</svg>
+
+<script>
+// Datos de ejemplo: en el sitio salen de la publicación.
+const PUBLICACION = { titulo: 'Título de una publicación del blog (ejemplo)', url: 'https://jjmm.com.pe/blog/ejemplo' }
+
+const conOrigen = (red) => `${PUBLICACION.url}?utm_source=${red}&utm_medium=compartir`
+const DESTINOS = {
+  whatsapp: () => `https://wa.me/?text=${encodeURIComponent(`${PUBLICACION.titulo} ${conOrigen('whatsapp')}`)}`,
+  facebook: () => `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(conOrigen('facebook'))}`,
+  x: () => `https://twitter.com/intent/tweet?text=${encodeURIComponent(PUBLICACION.titulo)}&url=${encodeURIComponent(conOrigen('x'))}`,
+  linkedin: () => `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(conOrigen('linkedin'))}`,
+  correo: () => `mailto:?subject=${encodeURIComponent(PUBLICACION.titulo)}&body=${encodeURIComponent(conOrigen('correo'))}`,
+}
+document.querySelectorAll('[data-red]').forEach((a) => { a.href = DESTINOS[a.dataset.red]() })
+
+const aviso = document.querySelector('[data-aviso]')
+let reloj
+function avisar(texto) {
+  aviso.querySelector('[data-aviso-texto]').textContent = texto
+  aviso.classList.add('visible')
+  clearTimeout(reloj)
+  reloj = setTimeout(() => aviso.classList.remove('visible'), 2200)
+}
+
+async function copiar(boton) {
+  const enlace = conOrigen('enlace')
+  try { await navigator.clipboard.writeText(enlace) } catch { /* al abrir la maqueta como archivo puede no haber permiso */ }
+  const icono = boton.querySelector('use')
+  const texto = boton.querySelector('[data-texto]')
+  boton.classList.add('listo')
+  icono.setAttribute('href', '#i-visto')
+  if (texto) texto.textContent = 'Enlace copiado'
+  avisar('Enlace copiado')
+  setTimeout(() => {
+    boton.classList.remove('listo')
+    icono.setAttribute('href', '#i-enlace')
+    if (texto) texto.textContent = 'Copiar enlace'
+  }, 2200)
+}
+document.querySelectorAll('[data-copiar]').forEach((b) => b.addEventListener('click', () => copiar(b)))
+
+const nativo = document.querySelector('[data-nativo]')
+if (navigator.share) {
+  nativo.classList.add('disponible')
+  nativo.addEventListener('click', () => {
+    navigator.share({ title: PUBLICACION.titulo, url: conOrigen('nativo') }).catch(() => {})
+  })
+}
+</script>
+</body>
+</html>

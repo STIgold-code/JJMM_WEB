@@ -26,10 +26,52 @@ describe('ArticuloDePublicacion', () => {
       migas={migasDeLaPublicacion('Blog', { nombre: 'Tributación', slug: 'tributacion' })}
       etiquetas={[{ nombre: 'SUNAT', slug: 'sunat', color: 'verde' }]}
       fechaDePublicacion="2026-11-27T15:00:00.000Z"
+      urlParaCompartir="https://jjmm.com.pe/blog/que-es-el-igv"
     >
       <p>Contenido del panel</p>
     </ArticuloDePublicacion>,
   )
+  const urlCodificada = encodeURIComponent('https://jjmm.com.pe/blog/que-es-el-igv')
+
+  it('bajo el encabezado lleva el riel de compartir, con un enlace por red y copiar enlace', () => {
+    const riel = /<nav class="[^"]*" aria-label="Compartir esta publicación">(.*?)<\/nav>/.exec(
+      html,
+    )
+
+    expect(riel?.[1]).toContain(
+      `href="https://www.facebook.com/sharer/sharer.php?u=${urlCodificada}"`,
+    )
+    expect(riel?.[1]?.match(/data-red="/g)).toHaveLength(5)
+    expect(riel?.[1]).toContain(
+      '<span class="oculto">Compartir por WhatsApp</span><span class="oculto"> (se abre en una pestaña nueva)</span>',
+    )
+    expect(riel?.[1]).toMatch(
+      /<button type="button"[^>]*>.*<span class="oculto">Copiar enlace<\/span>/,
+    )
+    expect(html.indexOf('Compartir esta publicación')).toBeLessThan(html.indexOf('<img'))
+  })
+
+  it('las redes abren otra pestaña con rel seguro; el correo no', () => {
+    expect(html).toMatch(
+      /href="https:\/\/wa\.me\/\?text=[^"]*" data-red="whatsapp" data-nombre="WhatsApp" target="_blank" rel="noopener noreferrer"/,
+    )
+    expect(html).toMatch(/href="mailto:\?subject=[^"]*" data-red="correo" data-nombre="Correo">/)
+  })
+
+  it('cierra con «¿Te sirvió esta publicación?» y los mismos destinos con su nombre a la vista', () => {
+    const cierre = /<aside class="[^"]*" aria-labelledby="titulo-compartir">(.*?)<\/aside>/.exec(
+      html,
+    )
+
+    expect(cierre?.[1]).toContain('<h2 id="titulo-compartir">¿Te sirvió esta publicación?</h2>')
+    expect(cierre?.[1]?.match(/data-red="/g)).toHaveLength(5)
+    expect(cierre?.[1]).toContain('<span>Copiar enlace</span>')
+    expect(html.indexOf('Contenido del panel')).toBeLessThan(html.indexOf('titulo-compartir'))
+  })
+
+  it('el menú del sistema no se dibuja en el servidor: depende del navegador', () => {
+    expect(html.match(/<button/g)).toHaveLength(2)
+  })
 
   it('es un article con el título como h1, la fecha y las etiquetas', () => {
     expect(html).toMatch(/<article class="[^"]* contenedor">/)

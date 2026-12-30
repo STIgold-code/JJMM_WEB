@@ -7,8 +7,8 @@ import { EVENTO_DE_COPIA } from './portapapeles'
 
 const DURACION = 2200
 
-// Aviso breve «Código 50202306 copiado». Es una región `role="status"`: los lectores de pantalla
-// lo leen sin mover el foco. Va una sola vez en la página.
+// Aviso breve tras copiar («Enlace copiado», «Código 50202306 copiado»). Es una región
+// `role="status"`: los lectores de pantalla lo leen sin mover el foco. Va una sola vez en la página.
 export function AvisoDeCopia() {
   const [texto, setTexto] = useState('')
   const [visible, setVisible] = useState(false)
@@ -17,7 +17,7 @@ export function AvisoDeCopia() {
     let temporizador: ReturnType<typeof setTimeout> | undefined
     const alCopiar = (evento: Event) => {
       if (!(evento instanceof CustomEvent) || typeof evento.detail !== 'string') return
-      setTexto(`Código ${evento.detail} copiado`)
+      setTexto(evento.detail)
       setVisible(true)
       clearTimeout(temporizador)
       temporizador = setTimeout(() => setVisible(false), DURACION)

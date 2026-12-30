@@ -1,4 +1,6 @@
 .articulo {
+  /* Referencia del riel de compartir en escritorio. */
+  position: relative;
   max-width: calc(48rem + 2 * var(--borde));
   padding-block: 3rem 3.5rem;
 }

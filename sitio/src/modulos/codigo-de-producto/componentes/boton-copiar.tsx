@@ -2,9 +2,10 @@
 
 import { useEffect, useState } from 'react'
 
+import { copiarConAviso } from '@/compartido/componentes/portapapeles'
+
 import estilos from './boton-copiar.module.css'
 import { IconoCopiar } from './iconos-del-buscador'
-import { copiarCodigo } from './portapapeles'
 
 const DURACION_DEL_AVISO = 2200
 
@@ -24,7 +25,7 @@ export function BotonCopiar({ codigo, className }: PropsBotonCopiar) {
   }, [copiado])
 
   async function copiar() {
-    await copiarCodigo(codigo)
+    await copiarConAviso(codigo, `Código ${codigo} copiado`)
     setCopiado(true)
   }
 

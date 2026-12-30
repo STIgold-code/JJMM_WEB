@@ -9,6 +9,8 @@ export const ICONOS_DE_ESTRUCTURA = [
   'instagram',
   'linkedin',
   'musica',
+  'compartir',
+  'enlace',
 ] as const
 
 // Íconos de las secciones del inicio (T7).

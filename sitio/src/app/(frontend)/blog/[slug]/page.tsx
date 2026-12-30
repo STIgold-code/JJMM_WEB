@@ -1,11 +1,13 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
+import { urlDelSitio } from '@/compartido/infraestructura/url-del-sitio-configurada'
 import { ArticuloDePublicacion } from '@/modulos/blog/componentes/articulo-de-publicacion'
 import { metadatosDePublicacion } from '@/modulos/blog/componentes/metadatos-del-blog'
 import { obtenerPaginaDelBlog, obtenerPublicacion } from '@/modulos/blog/componentes/obtener-blog'
 import { PublicacionesSimilares } from '@/modulos/blog/componentes/publicaciones-similares'
 import { migasDeLaPublicacion } from '@/modulos/blog/dominio/migas-del-blog'
+import { rutaDePublicacion } from '@/modulos/blog/dominio/rutas-del-blog'
 
 import type { PropsConSlug } from '../parametros-de-ruta'
 import { ContenidoEnriquecido } from './contenido-enriquecido'
@@ -33,6 +35,7 @@ export default async function PaginaDePublicacion({ params }: PropsConSlug) {
         migas={migasDeLaPublicacion(textos?.titulo ?? '', publicacion.categoria)}
         etiquetas={publicacion.etiquetas}
         fechaDePublicacion={publicacion.fechaDePublicacion}
+        urlParaCompartir={new URL(rutaDePublicacion(publicacion.slug), urlDelSitio()).href}
       >
         <ContenidoEnriquecido contenido={publicacion.contenido} />
       </ArticuloDePublicacion>
